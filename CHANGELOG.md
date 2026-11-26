@@ -4,7 +4,7 @@ Newest first. Version numbers follow `modDesc.xml`.
 
 ## Unreleased
 
-- SOIL (beet tare from the sugar mill, defined in the Szalók map): P 1.5, K 3.0 and OM 0.00022 per 1000 l (estimates), OM minimap while spreading. The application rate is set by Precision Farming. Rows are ignored on maps without SOIL.
+- SOIL (beet tare from the sugar mill, defined in the Szalók map): P 3.0, K 6.0 and OM 0.00022 per 1000 l (real-world estimate 1.5 / 3.0; P and K doubled for gameplay balance, like OM), OM minimap while spreading. The application rate is set by Precision Farming. Rows are ignored on maps without SOIL.
 
 ## 1.0.0 (2026-11-19)
 
@@ -26,7 +26,7 @@ First stable release.
 
 ## Kiadás előtt – magyar
 
-- SOIL (a cukorgyár répa melletti földje, a Szalók térkép definiálja): P 1,5, K 3,0 és OM 0,00022 1000 literenként (becslések), szóráskor OM minitérkép. A kijuttatási mennyiséget a Precision Farming állítja. SOIL nélküli térképen a sorok figyelmen kívül maradnak.
+- SOIL (a cukorgyár répa melletti földje, a Szalók térkép definiálja): P 3,0, K 6,0 és OM 0,00022 1000 literenként (valós becslés 1,5 / 3,0; a P és K a játékegyensúly miatt duplázva, mint az OM), szóráskor OM minitérkép. A kijuttatási mennyiséget a Precision Farming állítja. SOIL nélküli térképen a sorok figyelmen kívül maradnak.
 
 ## 1.0.0 (2026-11-19) – magyar
 

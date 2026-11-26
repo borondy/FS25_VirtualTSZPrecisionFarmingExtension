@@ -142,8 +142,8 @@
                 <!-- Nitrosol / UAN is N only. For a liquid NPK set e.g. 100 (10 % per 1000 l at 1.0 t per 1000 l; UAN is 1.275, vinasse 1.26). -->
                 <fillType name="LIQUIDFERTILIZER" value="0"/>
                 <fillType name="CARBOLIME" value="18"/>
-                <!-- SOIL (beet tare, 1.2 t per 1000 l) is an estimate: 1.5 kg P2O5 per t x 1.2 t = 1.8, minus 15 % low availability. No published analysis exists. -->
-                <fillType name="SOIL" value="1.5"/>
+                <!-- SOIL (beet tare, 1.2 t per 1000 l) is an estimate: 1.5 kg P2O5 per t x 1.2 t = 1.8, minus 15 % low availability = 1.5 real-world per 1000 l; doubled for gameplay balance = 3.0. No published analysis exists. -->
+                <fillType name="SOIL" value="3.0"/>
                 <!-- shop products (tools/generate_products.py): per 1000 l = density x 1000 kg x nutrient share -->
                 <fillType name="MAP11_52" value="499.2"/>
                 <fillType name="TSP46" value="506"/>
@@ -237,8 +237,8 @@
                 <!-- Nitrosol / UAN is N only. For a liquid NPK set e.g. 100 (10 % per 1000 l at 1.0 t per 1000 l; UAN is 1.275, vinasse 1.26). -->
                 <fillType name="LIQUIDFERTILIZER" value="0"/>
                 <fillType name="CARBOLIME" value="1.2"/>
-                <!-- SOIL (beet tare) is an estimate: 3 kg K2O per t x 1.2 t = 3.6, minus 15 % low availability. -->
-                <fillType name="SOIL" value="3.0"/>
+                <!-- SOIL (beet tare) is an estimate: 3 kg K2O per t x 1.2 t = 3.6, minus 15 % low availability = 3.0 real-world per 1000 l; doubled for gameplay balance = 6.0. -->
+                <fillType name="SOIL" value="6.0"/>
                 <!-- shop products (tools/generate_products.py): per 1000 l = density x 1000 kg x nutrient share -->
                 <fillType name="KALISO60" value="660"/>
                 <fillType name="PATENTKALI" value="357"/>

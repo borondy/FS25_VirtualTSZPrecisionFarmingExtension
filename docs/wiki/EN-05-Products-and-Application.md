@@ -75,9 +75,9 @@ Precision Farming's organic fertilisers also bring P, K and organic matter. Amou
 | Manure | 7 | 1.75 | 4.2 | 0.0008 |
 | Slurry | 4 | 1.7 | 5.0 | 0.00034 |
 | Digestate | 5.5 | 3.0 | 5.0 | 0.00038 |
-| Soil (beet tare, Szalók map) | about 1.5 per t, see below | 1.5 | 3.0 | 0.00022 |
+| Soil (beet tare, Szalók map) | about 0.76 per t, see below | 3.0 | 6.0 | 0.00022 |
 
-**Soil (beet tare)** is the soil and stones the sugar mill washes off the beet. It comes from the Szalók map together with its spray type and its small Precision Farming nitrogen value (about 1.5 kg N per t, 5 kg N per PF step = 2,750 l/ha), so the application rate is set by PF like for manure and the mod has no rate row for it. The P, K and OM values are estimates (no published analysis of tare exists; 15 % deducted from P and K for low availability). PF does not count soil as manure, so it shows no manure statistic; the mod writes the P, K and OM effect. The minimap shows OM while you spread it. Suggested rate: 5,500 l/ha (2 PF steps), which is what a beet field earns at the mill.
+**Soil (beet tare)** is the soil and stones the sugar mill washes off the beet. It comes from the Szalók map together with its spray type and its small Precision Farming nitrogen value (about 0.76 kg N per t, 5 kg N per PF step = 5,500 l/ha), so the application rate is set by PF like for manure and the mod has no rate row for it. The P, K and OM values are estimates (no published analysis of tare exists; 15 % deducted from P and K for low availability). The real-world estimate is 1.5 kg P2O5 and 3.0 kg K2O per 1000 l; both are doubled for gameplay balance (3.0 and 6.0), like the OM value. PF does not count soil as manure, so it shows no manure statistic; the mod writes the P, K and OM effect. The minimap shows OM while you spread it. Suggested rate: 5,500 l/ha (1 PF step, N about 5 kg/ha), which is what a beet field earns at the mill. At that rate the field gets +16.5 kg P2O5 and +33 kg K2O per ha.
 
 Two examples:
 - **25 000 l/ha slurry:** +100 kg N (written to the nitrogen map by PF), +42 kg P₂O₅, +125 kg K₂O, and +0.0085 percentage points organic matter × 6 (`timeScale`) = +0.051 percentage points.
