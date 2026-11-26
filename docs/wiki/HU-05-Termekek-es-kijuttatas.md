@@ -75,6 +75,9 @@ A Precision Farming trágyái is adnak P-t, K-t és szerves anyagot. A mennyisé
 | Trágya | 7 | 1,75 | 4,2 | 0,0008 |
 | Hígtrágya | 4 | 1,7 | 5,0 | 0,00034 |
 | Fermentált | 5,5 | 3,0 | 5,0 | 0,00038 |
+| Föld (répa melletti föld, Szalók térkép) | kb. 1,5 t-nként, lásd lent | 1,5 | 3,0 | 0,00022 |
+
+A **föld (répa melletti föld)** az a föld és kő, amit a cukorgyár lemos a répáról. A Szalók térkép adja a permetezési típusával és a kis Precision Farming nitrogénértékével együtt (kb. 1,5 kg N tonnánként, 5 kg N PF-lépésenként = 2750 l/ha), ezért a kijuttatási mennyiséget a PF állítja, mint a trágyánál, és a modnak nincs hozzá mennyiségsora. A P-, K- és OM-értékek becslések (nincs közzétett elemzés a répa melletti földről; a P-ből és K-ból 15 % levonva a gyenge felvehetőség miatt). A PF nem számolja trágyának, ezért trágyastatisztikát nem mutat; a P-, K- és OM-hatást a mod írja. Szóráskor a minitérkép az OM-et mutatja. Javasolt mennyiség: 5500 l/ha (2 PF-lépés), ennyit termel egy répatábla a gyárban.
 
 Két példa:
 - **25 000 l/ha hígtrágya:** +100 kg N (ezt a PF írja a nitrogéntérképre), +42 kg P₂O₅, +125 kg K₂O, és +0,0085 %-pont szerves anyag × 6 (`timeScale`) = +0,051 %-pont.

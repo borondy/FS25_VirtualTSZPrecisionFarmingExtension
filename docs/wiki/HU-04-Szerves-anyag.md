@@ -101,6 +101,9 @@ Az alábbi értékek **%-pont / ha, játékbeli értékek** (játékévenként a
 | Fermentált | +0,00228 | 0,00038 | 20 000 l/ha = +0,046 |
 | Élesztővinasz | +0,0168 | 0,0028 | becslés |
 | Carbolime (cukorgyári mésziszap, a Szalók térkép saját terméke) | +0,00216 | 0,00036 | becslés |
+| Föld (répa melletti föld a cukorgyárból, a Szalók térkép saját terméke) | +0,00132 | 0,00022 | 5500 l/ha = +0,007 (becslés) |
+
+A **föld (répa melletti föld)** értéke becslés: nincs közzétett elemzés, és a VDLUFA módszer nem ad humuszjóváírást a répa melletti földre, mert az a tábla saját földje, amit visszaviszel. Az érték 2,5 % OM-mel a talajban, 17,4 kg szénnel 1000 literenként (1,2 t) és a trágyáéval megegyező 0,3-as humifikációs tényezővel számol; ez a fő bizonytalanság. A tervezési alap: a répa hozama 110 000 l/ha, a gyár 100 l répából 5 l földet ad vissza, így egy répatábla 5500 l/ha földet termel. Ugyanarra a táblára visszaszórva ez +0,007 %-pont (játékban), a répa bruttó OM-elvonásának (0,02) kb. 6 %-a és nettó veszteségének (0,006) kb. 20 %-a. 1 %-pont OM kb. 41 t szerves anyag/ha (24 t C / 0,58).
 
 A hígtrágya kevesebb OM-et ad a trágyánál. A műtrágyák (Pétisó, NPK, Kálisó stb.) **nem emelik** az OM-et. A „config-érték" oszlop a configfájl valós éves alapja, a játék ezt szorozza 6-tal. Ugyanezek a termékek a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon is szerepelnek.
 
