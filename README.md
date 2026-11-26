@@ -1,8 +1,8 @@
 # VirtualTSZ Precision Farming Extension
 
 > [!NOTE]
-> **v1.0.0.** Mentés előtt készíts biztonsági másolatot. Változások: [CHANGELOG.md](CHANGELOG.md).
-> **v1.0.0.** Back up your savegame before use. Changes: [CHANGELOG.md](CHANGELOG.md).
+> **v1.0.1.** Mentés előtt készíts biztonsági másolatot. Változások: [CHANGELOG.md](CHANGELOG.md).
+> **v1.0.1.** Back up your savegame before use. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 > [!NOTE]
 > **Mesterséges intelligencia:** a mod és a dokumentáció is jelentős részben MI (Claude) bevonásával készült.
