@@ -34,6 +34,8 @@
         <product fillType="MANURE" map="N"/>
         <product fillType="LIQUIDMANURE" map="N"/>
         <product fillType="DIGESTATE" map="N"/>
+        <!-- SOIL (beet tare from the sugar mill, defined in the Szalók map): tiny N, so the default would be K; show OM, its main effect. -->
+        <product fillType="SOIL" map="OM"/>
     </minimap>
 
     <!-- Default base nutrient of the automatic rate per product (N / P / K). Without an entry the nutrient with the largest content per
@@ -140,6 +142,8 @@
                 <!-- Nitrosol / UAN is N only. For a liquid NPK set e.g. 100 (10 % per 1000 l at 1.0 t per 1000 l; UAN is 1.275, vinasse 1.26). -->
                 <fillType name="LIQUIDFERTILIZER" value="0"/>
                 <fillType name="CARBOLIME" value="18"/>
+                <!-- SOIL (beet tare, 1.2 t per 1000 l) is an estimate: 1.5 kg P2O5 per t x 1.2 t = 1.8, minus 15 % low availability. No published analysis exists. -->
+                <fillType name="SOIL" value="1.5"/>
                 <!-- shop products (tools/generate_products.py): per 1000 l = density x 1000 kg x nutrient share -->
                 <fillType name="MAP11_52" value="499.2"/>
                 <fillType name="TSP46" value="506"/>
@@ -233,6 +237,8 @@
                 <!-- Nitrosol / UAN is N only. For a liquid NPK set e.g. 100 (10 % per 1000 l at 1.0 t per 1000 l; UAN is 1.275, vinasse 1.26). -->
                 <fillType name="LIQUIDFERTILIZER" value="0"/>
                 <fillType name="CARBOLIME" value="1.2"/>
+                <!-- SOIL (beet tare) is an estimate: 3 kg K2O per t x 1.2 t = 3.6, minus 15 % low availability. -->
+                <fillType name="SOIL" value="3.0"/>
                 <!-- shop products (tools/generate_products.py): per 1000 l = density x 1000 kg x nutrient share -->
                 <fillType name="KALISO60" value="660"/>
                 <fillType name="PATENTKALI" value="357"/>
@@ -377,6 +383,9 @@
                 <fillType name="LIQUIDMANURE" value="0.00034"/>
                 <fillType name="DIGESTATE" value="0.00038"/>
                 <fillType name="CARBOLIME" value="0.00036"/>
+                <!-- SOIL (beet tare, 1.2 t per 1000 l) is an estimate: 2.5 % OM x 0.58 C = 17.4 kg C per 1000 l, humification 0.3 as for manure = 5.2 Haeq.
+                     VDLUFA gives no humus credit for tare (it is the field's own soil), so this is a game-balance value. -->
+                <fillType name="SOIL" value="0.00022"/>
                 <!-- shop products (tools/generate_products.py): per 1000 l = density x 1000 kg x nutrient share -->
                 <fillType name="ELESZTOVINASZ" value="0.0028"/>
             </fillTypes>
