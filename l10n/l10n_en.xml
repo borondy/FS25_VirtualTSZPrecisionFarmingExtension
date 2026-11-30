@@ -6,6 +6,9 @@
         <text name="vtsz_map_K" text="K2O"/>
         <text name="vtsz_map_OM" text="OM"/>
         <!-- Field info box -->
+        <text name="vtsz_fieldInfo_P" text="Phosphorus (P2O5, vs. target)"/>
+        <text name="vtsz_fieldInfo_K" text="Potassium (K2O, vs. target)"/>
+        <text name="vtsz_fieldInfo_OM" text="Organic matter (vs. target)"/>
         <!-- Help page: crop requirements (built by scripts/VtszHelp.lua) -->
         <text name="vtsz_help_header" text="VirtualTSZ nutrients"/>
         <text name="vtsz_help_cropReq" text="Crop nutrient removal"/>
@@ -23,9 +26,6 @@
         <text name="vtsz_help_fert_npk" text="N %s | P2O5 %s | K2O %s kg/1000 l"/>
         <text name="vtsz_help_fert_om" text="OM +%s %%-pt/1000 l/ha"/>
         <text name="vtsz_help_fert_ph" text="pH +%s per 1000 l/ha"/>
-        <text name="vtsz_fieldInfo_P" text="Phosphorus (P2O5, vs. target)"/>
-        <text name="vtsz_fieldInfo_K" text="Potassium (K2O, vs. target)"/>
-        <text name="vtsz_fieldInfo_OM" text="Organic matter (vs. target)"/>
         <text name="vtsz_level_low" text="low"/>
         <text name="vtsz_level_veryLow" text="very low"/>
         <text name="vtsz_level_ph" text="low availability (pH)"/>
