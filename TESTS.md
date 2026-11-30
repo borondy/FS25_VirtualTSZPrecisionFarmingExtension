@@ -54,6 +54,8 @@ Mindegyiknél: `vtszNutrientSet` kezdőérték, majd kijuttatás, mintavétel/r�
 - [ ] 4.4b FERTILIZER, `<baseFertilizer enabled="true"/>` (config vagy map.xml): P 120, K 120 / 1000 l, a HUD és a súgó mutatja; 300 l/ha ≈ +36 P2O5 és +36 K2O
 - [ ] 4.4c Játékban: FERTILIZER szórása kikapcsolt kapcsolóval, `vtszNutrientDebug on`: a `spray fillType=FERTILIZER` sor nem ír P/K-t; mentésből betöltve is így marad
 - [x] 4.5 CARBOLIME: P 18, K 1.2, OM 0.00036 _(auto)_
+- [ ] 4.5b SOIL (répa melletti föld, a Szalók térkép adja): P 3.0, K 6.0 (játékegyensúly miatt duplázva), OM 0.00022 / 1000 l _(auto: `vtszSelfTest spray`)_; szóráskor a terméklistában látszik, PF 1 lépés = 5500 l/ha (N kb. 5 kg/ha), ennyi szórásakor (+16,5 kg P2O5, +33 kg K2O) a P, K, OM térkép a táblázat szerint változik (`vtszNutrientDebug on`), a minitérkép az OM réteget mutatja; mentés és újratöltés után nincs változás; MP: késői csatlakozó ugyanazt látja
+- [ ] 4.5c Hiányzó fill type teszt: SOIL és CARBOLIME nélküli térképen (alapjáték-térkép, vagy a Szalók mindkettő ideiglenes eltávolításával) a játék betölt, a logban csak `[VTSZ-NUT] ... does not exist on this map, ignored` sorok (fejlesztői naplószint), nincs Lua hiba, a többi termék működik, a súgóoldalak megnyílnak, `vtszSelfTest` csak WARN-t ír (`not registered on this map, ignored`)
 - [x] 4.6 LIQUIDFERTILIZER: P/K nem változik (csak N) _(auto)_
 - [x] 4.7 Pétisó 27 és Karbamid 46: csak N, P/K nem változik
 - [x] 4.8 MAP 11-52-0: P +499.2 / 1000 l _(auto)_

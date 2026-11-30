@@ -22,12 +22,13 @@ A mod két másik modra épül, mindkettő kell hozzá: a **Precision Farming** 
 
 - **A config értékei Szalókra készültek**: négy talajtípus (1 = agyagos homok, 2 = homokos vályog, 3 = vályog, 4 = iszapos agyag) célértékei és kezdőértékei, és a Szalókon termesztett növények elvonásai. Az N-célok és az N-elvonás nem a modból jön, hanem a térkép PF-blokkjából.
 - **CARBOLIME** a Szalók saját terméke (cukorgyári mésziszap). Más térképen ez a configsor figyelmen kívül marad.
+- **SOIL** (a cukorgyár répa melletti földje) a Szalók térképen van definiálva a permetezési típusával és a PF nitrogénértékeivel. A kiegészítőben csak a P-, K- és OM-sora (becslések) és egy OM `<minimap>` bejegyzés van; saját permetezési típust és mennyiségsort nem ad hozzá. Más térképen ezek a sorok figyelmen kívül maradnak.
 - **Évi 3 vágás** a fűnél, a lucernánál és a herénél (a szerveren így termesztjük): ezeknél az elvonás és az OM-nyereség vágásonkénti érték. Ha a te térképeden más a vágásszám, számold át (lásd lent).
 - **`timeScale` 6** az OM-nál: a VirtualTSZ szerveren kb. 6 játékév telik el egy valós év alatt, és a szerves anyag ehhez igazodik.
 
 Amit a mod más térképen **automatikusan átugrik**:
 
-- olyan termék a configban (`fillType`), amely nem létezik azon a térképen (például CARBOLIME),
+- olyan termék a configban (`fillType`), amely nem létezik azon a térképen (például CARBOLIME vagy SOIL),
 - olyan növény (`fruitRequirement`), amelyet a térkép nem ismer,
 - olyan takarónövény a `catchCrops` listában, amely nincs a térképen.
 
@@ -265,7 +266,7 @@ A kimosódás csak a talajtípus célján (relatív térképen a 0-n) vagy föl�
 | `<autoRate>` | `maxLitersPerHa` | 2500 | az automatikus P/K mennyiség felső korlátja (l/ha). A mennyiség maga a mezőinfóban látható célig tartó hiány, építési idő és a betakarítás elvonásának pótlása nélkül |
 | `<baseFertilizer>` | `enabled` | false | az alapjáték FERTILIZER P és K tartalma |
 | `<catchCrops>` | `fruitTypes` | OILSEEDRADISH MUSTARD HUMUSACTIVE FLOWERINGCATCHCROP | a takarónövények listája (szóközzel elválasztva) |
-| `<minimap>` | `product`: `fillType`, `map` (`N`, `P`, `K`, `OM`) | MANURE, LIQUIDMANURE, DIGESTATE → N | a minitérkép rétege szóráskor; az alap a termék legnagyobb tartalmú tápanyaga |
+| `<minimap>` | `product`: `fillType`, `map` (`N`, `P`, `K`, `OM`) | MANURE, LIQUIDMANURE, DIGESTATE → N, SOIL → OM | a minitérkép rétege szóráskor; az alap a termék legnagyobb tartalmú tápanyaga |
 | `<autoBaseDefault>` | `product`: `fillType`, `base` (`N`, `P`, `K`) | MANURE, LIQUIDMANURE, DIGESTATE → N | az automatikus mennyiség alap tápanyaga |
 | `<rateControl>` | `product`: `fillType`, `default`, `step`, `min`, `max` (l/ha) | TSP46 230/25/10/800, SSP18 240/25/10/800, KALISO60 230/25/10/450, PATENTKALI 210/25/10/800 | saját kijuttatási mennyiség az N nélküli termékeknek |
 

@@ -22,12 +22,13 @@ The mod needs two other mods, both required: **Precision Farming** (`FS25_precis
 
 - **The config values were made for Szalók**: targets and starting values for four soil types (1 = Loamy Sand, 2 = sandy loam, 3 = loam, 4 = silty clay), and removal values for the crops grown on Szalók. The nitrogen targets and nitrogen removal do not come from the mod, they come from the map's own Precision Farming block.
 - **CARBOLIME** is a Szalók product (sugar factory lime sludge). On other maps its config row is ignored.
+- **SOIL** (beet tare from the sugar mill) is defined in the Szalók map with its spray type and PF nitrogen values. The extension only holds its P, K and OM rows (estimates) and an OM `<minimap>` entry; it adds no spray type of its own and no rate row. On other maps these rows are ignored.
 - **3 cuts a year** for grass, alfalfa and clover (that is how we farm on the server). For these crops, removal and OM gain are per-cut values. If your map uses a different number of cuts, recalculate (see below).
 - **`timeScale` 6** for organic matter: on the VirtualTSZ server about 6 game years pass per real year, and the OM values are scaled to match.
 
 What the mod **skips automatically** on other maps:
 
-- a product in the config (`fillType`) that does not exist on that map (for example CARBOLIME),
+- a product in the config (`fillType`) that does not exist on that map (for example CARBOLIME or SOIL),
 - a crop (`fruitRequirement`) that the map does not know,
 - a catch crop in the `catchCrops` list that is not on the map.
 
@@ -265,7 +266,7 @@ Leaching only affects content at or above the soil type target (0 or more on the
 | `<autoRate>` | `maxLitersPerHa` | 2500 | upper limit of the automatic P/K rate (l/ha). The rate itself is the gap to the target shown in the field info box, with no build-up time and no harvest removal |
 | `<baseFertilizer>` | `enabled` | false | P and K content of the base game FERTILIZER |
 | `<catchCrops>` | `fruitTypes` | OILSEEDRADISH MUSTARD HUMUSACTIVE FLOWERINGCATCHCROP | list of catch crops (separated by spaces) |
-| `<minimap>` | `product`: `fillType`, `map` (`N`, `P`, `K`, `OM`) | MANURE, LIQUIDMANURE, DIGESTATE → N | minimap layer while spreading; by default the nutrient with the largest content in the product |
+| `<minimap>` | `product`: `fillType`, `map` (`N`, `P`, `K`, `OM`) | MANURE, LIQUIDMANURE, DIGESTATE → N, SOIL → OM | minimap layer while spreading; by default the nutrient with the largest content in the product |
 | `<autoBaseDefault>` | `product`: `fillType`, `base` (`N`, `P`, `K`) | MANURE, LIQUIDMANURE, DIGESTATE → N | base nutrient of the automatic rate |
 | `<rateControl>` | `product`: `fillType`, `default`, `step`, `min`, `max` (l/ha) | TSP46 230/25/10/800, SSP18 240/25/10/800, KALISO60 230/25/10/450, PATENTKALI 210/25/10/800 | own application rate for products without nitrogen |
 

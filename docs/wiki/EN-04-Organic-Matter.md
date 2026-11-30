@@ -101,6 +101,9 @@ The values below are **percentage points per ha, in-game values** (per game year
 | Digestate | +0.00228 | 0.00038 | 20,000 l/ha = +0.046 |
 | Yeast vinasse (3-0.5-5) (Élesztővinasz in the Hungarian game) | +0.0168 | 0.0028 | estimate |
 | Carbolime (sugar factory lime, the Szalók map's own product) | +0.00216 | 0.00036 | estimate |
+| Soil (beet tare from the sugar mill, the Szalók map's own product) | +0.00132 | 0.00022 | 5,500 l/ha = +0.007 (estimate) |
+
+**Soil (beet tare)** is an estimate: no published analysis exists and the VDLUFA method gives no humus credit for tare, because it is the field's own soil moved back. The value assumes 2.5 % OM in the soil, 17.4 kg carbon per 1000 l (1.2 t) and a humification factor of 0.3 as for manure, which is the main uncertainty. Design basis: beet yields 110,000 l/ha and the mill returns 5 l of soil per 100 l of beet, so a beet field earns 5,500 l soil per ha. Spread back on the same field that gives +0.007 percentage points (in game), about 6 % of the beet's gross OM removal (0.02) and about 20 % of its net drain (0.006). 1 percentage point of OM is about 41 t organic matter per ha (24 t C / 0.58).
 
 Slurry gives less OM than solid manure. Mineral fertilisers (CAN 27, NPK, Potassium chloride 60 MOP and the rest) do **not** raise OM. The "config value" column is the real-world annual basis in the config file; the game multiplies it by 6. The same products are on [Products and application](EN-05-Products-and-Application).
 
