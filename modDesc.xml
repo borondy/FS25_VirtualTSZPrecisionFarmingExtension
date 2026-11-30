@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="108">
-    <author>Hunor</author>
-    <version>1.0.1.0</version>
+    <author>VirtualTSZ,</author>
+    <version>1.0.1.1</version>
+    <cedits>Grzesiek2202 for Polish translation</cedits>
     <title>
+		<pl>Rozszerzenie VirtualTSZ do rolnictwa precyzyjnego</pl>
         <en>VirtualTSZ Precision Farming Extension</en>
         <hu>VirtualTSZ Precision Farming kiegészítő</hu>
     </title>
     <description>
+		<pl><![CDATA[Rozszerza zakres rolnictwa precyzyjnego o fosfor (P), potas (K) oraz organiczny materiał. Rozrzucanie obornika, gnojowicy, pofermentu oraz nawozów uzupełnia zasoby składników w warstwach gleby, zbiory powodują ich usunięcie, a niski poziom tych składników prowadzi do spadku plonów (nigdy wiecej, na co pozwala rolnictwo precyzyjne). Wymaga dodatku Precyzyjne Rolnictwo oraz [TR] Konfigurator Rolnictwa Precyzyjnego (2048 x 2048 maps).]]></pl>
         <en><![CDATA[Extends Precision Farming with phosphorus (P), potassium (K) and organic matter maps. Spreading manure, slurry, digestate and fertilizers updates the layers, harvest removes nutrients, and a low level lowers the yield (never above what Precision Farming allows). Requires Precision Farming and the [TR] Precision Farming Configurator (2048 x 2048 maps).]]></en>
         <hu><![CDATA[A Precision Farming-et foszfor (P), kálium (K) és szervesanyag térképekkel bővíti. A trágya, hígtrágya, biogáz-iszap és műtrágyák kijuttatása frissíti a rétegeket, a betakarítás tápanyagot von el, az alacsony szint pedig csökkenti a termést (a Precision Farming által engedett érték fölé soha nem megy). Kell hozzá a Precision Farming és a [TR] Precision Farming Configurator (2048 x 2048 térképek).]]></hu>
     </description>
