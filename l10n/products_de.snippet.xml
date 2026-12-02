@@ -4,11 +4,11 @@
         <text name="vtsz_ft_MAP11_52" text="MAP (11-52-0)"/>
         <text name="vtsz_ft_TSP46" text="Triplesuperphosphat (0-46-0)"/>
         <text name="vtsz_ft_SSP18" text="Einfachsuperphosphat (0-18-0)"/>
-        <text name="vtsz_ft_KALISO60" text="Kaliumchlorid 60 MOP (0-0-60)"/>
+        <text name="vtsz_ft_KALISO60" text="Kali 60 (Kaliumchlorid, 0-0-60)"/>
         <text name="vtsz_ft_PATENTKALI" text="Patentkali (0-0-30)"/>
         <text name="vtsz_ft_NPK15_15_15" text="NPK (15-15-15)"/>
         <text name="vtsz_ft_NPK8_24_24" text="NPK (8-24-24)"/>
         <text name="vtsz_ft_NITROSOL30" text="Nitrosol AHL (30-0-0)"/>
         <text name="vtsz_ft_ELESZTOVINASZ" text="Hefeschlempe (3-0.5-5)"/>
-        <text name="vtsz_function_bag" text="Big Bag Dünger für Düngerstreuer."/>
+        <text name="vtsz_function_bag" text="Big Bag mit Dünger für Düngerstreuer."/>
         <text name="vtsz_function_ibc" text="1000-l-IBC mit Flüssigdünger für Feldspritzen."/>

@@ -14,7 +14,7 @@
         <text name="vtsz_help_cropReq" text="Nährstoffentzug der Kulturen"/>
         <text name="vtsz_help_cropReq_intro_static" text="Diese Liste wird aus der geladenen Karte erstellt, wenn du die Hilfe öffnest."/>
         <text name="vtsz_help_cropReq_introTitle" text="So liest du sie"/>
-        <text name="vtsz_help_cropReq_intro" text="Jede Kultur zeigt, was eine durchschnittliche Ernte dem Boden entzieht, in kg/ha: N, P2O5, K2O. Die erste Zeile ist eine Körnerernte mit gehäckseltem Stroh, das auf dem Feld bleibt. Wird das Stroh gepresst oder Futter geerntet, wird es ebenfalls entzogen; diese Summen stehen dort, wo sie abweichen. Die Karten zeigen den Abstand zum Soll der Bodenart, deshalb stehen hier keine Sollwerte. Der Basisspiel-DÜNGER liefert nur N, außer baseFertilizer ist in der Konfiguration aktiviert."/>
+        <text name="vtsz_help_cropReq_intro" text="Jede Kultur zeigt, was eine durchschnittliche Ernte dem Boden entzieht, in kg/ha: N, P2O5, K2O. Die erste Zeile ist eine Körnerernte mit gehäckseltem Stroh, das auf dem Feld bleibt. Wird das Stroh gepresst oder Futter geerntet, wird es ebenfalls entzogen; diese Summen stehen dort, wo sie abweichen. Die Karten zeigen den Abstand zum Soll der Bodenart, deshalb stehen hier keine Sollwerte. Der Basisspiel-Dünger (FERTILIZER) liefert nur N, außer baseFertilizer ist in der Konfiguration aktiviert."/>
         <text name="vtsz_help_om_title" text="Organische Substanz"/>
         <text name="vtsz_help_om" text="Der Boden verliert jeden Monat organische Substanz (OM). Silage, Feldhäcksler- oder Mähschnitte (Erntegut und Stroh verlassen das Feld) und Hackfrüchte entziehen mehr. Ausgleichen kannst du mit Mist, gehäckseltem Stroh, untergepflügten Zwischenfrüchten oder einer Gras-/Luzerne-Pause. Dünger erhöht die OM nicht. Die OM ändert sich %sx schneller als in der Realität, ein echtes Jahr entspricht also etwa sechs Spieljahren."/>
         <text name="vtsz_help_cropReq_removal" text="Entzug: N %s | P2O5 %d | K2O %d kg/ha"/>
@@ -22,7 +22,7 @@
         <text name="vtsz_help_cropReq_forage" text="Futterernte: N %s | P2O5 %d | K2O %d kg/ha"/>
         <text name="vtsz_help_fert" text="Düngergehalt"/>
         <text name="vtsz_help_fert_introTitle" text="So liest du sie"/>
-        <text name="vtsz_help_fert_intro" text="Jedes Produkt zeigt seinen Gehalt pro 1000 Liter: N, P2O5, K2O in kg. Was auf das Feld kommt, ist die Menge in l/ha mal dieser Wert geteilt durch 1000. OM ist der Zuwachs an organischer Substanz in Prozentpunkten pro 1000 l/ha (die OM-Karte ändert sich %sx schneller als in der Realität). Kalk zeigt den pH-Anstieg pro 1000 l/ha. Der Basisspiel-DÜNGER liefert nur N, außer baseFertilizer ist in der Konfiguration aktiviert."/>
+        <text name="vtsz_help_fert_intro" text="Jedes Produkt zeigt seinen Gehalt pro 1000 Liter: N, P2O5, K2O in kg. Was auf das Feld kommt, ist die Menge in l/ha mal dieser Wert geteilt durch 1000. OM ist der Zuwachs an organischer Substanz in Prozentpunkten pro 1000 l/ha (die OM-Karte ändert sich %sx schneller als in der Realität). Kalk zeigt den pH-Anstieg pro 1000 l/ha. Der Basisspiel-Dünger (FERTILIZER) liefert nur N, außer baseFertilizer ist in der Konfiguration aktiviert."/>
         <text name="vtsz_help_fert_npk" text="N %s | P2O5 %s | K2O %s kg/1000 l"/>
         <text name="vtsz_help_fert_om" text="OM +%s %%-Pkt/1000 l/ha"/>
         <text name="vtsz_help_fert_ph" text="pH +%s pro 1000 l/ha"/>
@@ -35,13 +35,13 @@
         <text name="vtsz_ft_MAP11_52" text="MAP (11-52-0)"/>
         <text name="vtsz_ft_TSP46" text="Triplesuperphosphat (0-46-0)"/>
         <text name="vtsz_ft_SSP18" text="Einfachsuperphosphat (0-18-0)"/>
-        <text name="vtsz_ft_KALISO60" text="Kaliumchlorid 60 MOP (0-0-60)"/>
+        <text name="vtsz_ft_KALISO60" text="Kali 60 (Kaliumchlorid, 0-0-60)"/>
         <text name="vtsz_ft_PATENTKALI" text="Patentkali (0-0-30)"/>
         <text name="vtsz_ft_NPK15_15_15" text="NPK (15-15-15)"/>
         <text name="vtsz_ft_NPK8_24_24" text="NPK (8-24-24)"/>
         <text name="vtsz_ft_NITROSOL30" text="Nitrosol AHL (30-0-0)"/>
         <text name="vtsz_ft_ELESZTOVINASZ" text="Hefeschlempe (3-0.5-5)"/>
-        <text name="vtsz_function_bag" text="Big Bag Dünger für Düngerstreuer."/>
+        <text name="vtsz_function_bag" text="Big Bag mit Dünger für Düngerstreuer."/>
         <text name="vtsz_function_ibc" text="1000-l-IBC mit Flüssigdünger für Feldspritzen."/>
         <text name="vtsz_action_rate" text="Ausbringmenge +/-"/>
         <text name="vtsz_hud_rate" text="%s: %d l/ha"/>
@@ -80,7 +80,7 @@
         <text name="vtsz_help_guide_organic_t" text="Mist, Gülle, Gärrest, Schlempe"/>
         <text name="vtsz_help_guide_organic" text="Mist: die wichtigste Humusquelle. Im Herbst auf die Stoppel, sofort eingearbeitet, vor Mais, Rüben und Silomais. Beispiel: 20000 l/ha = +140 N, +35 P2O5, +84 K2O.&#10;Gülle: zeitig im Frühjahr vor der Saat oder im Herbst auf die Stoppel. Viel N und K, wenig P und Humus. Beispiel: 25000 l/ha = +100 N, +42 P2O5, +125 K2O.&#10;Gärrest: wie Gülle, schneller N, wenig Humus.&#10;Hefeschlempe: günstiges K, wenig N, etwas organische Substanz. Etwa 1600-2500 l/ha (die automatische Menge endet bei 2500).&#10;Der N des organischen Düngers begrenzt die Gabe: zu viel N senkt den Ertrag."/>
         <text name="vtsz_help_guide_lime_t" text="Kalk: Carbokalk"/>
-        <text name="vtsz_help_guide_lime" text="Carbokalk (Carbonatationskalk der Zuckerfabrik) hebt den pH, sodass Phosphor besser wirkt. Im Herbst auf die Stoppel saurer Felder. Übliche Praxis sind 5-10 t/ha, je nach pH. Im Spiel liefert er je 1000 l auch 18 kg P2O5 und 1,2 kg K2O. Nicht jede Karte hat ihn."/>
+        <text name="vtsz_help_guide_lime" text="Carbokalk (Carbonatationskalk der Zuckerfabrik) hebt den pH, sodass Phosphor besser wirkt. Im Herbst auf die Stoppel saurer Felder. Üblich sind 5-10 t/ha, je nach pH. Im Spiel liefert er je 1000 l auch 18 kg P2O5 und 1,2 kg K2O. Nicht jede Karte hat ihn."/>
         <text name="vtsz_help_guide_calA_t" text="Kalender: Sommer und Herbst"/>
         <text name="vtsz_help_guide_calA" text="Juli-August (nach der Ernte): Mist, Gülle, Schlempe und Carbokalk auf die Stoppel. P- und K-Grunddüngung für die Winterungen (NPK 8-24-24, TSP, MOP).&#10;September-Oktober: NPK 8-24-24 oder MAP ins Saatbett von Weizen, Gerste und Raps. P, K und Mist auf die Felder der Sommerungen, vor dem Pflügen.&#10;November: MOP und P/K-Grunddüngung vor dem Pflügen, wenn der Boden nicht gefroren ist. In stehende Winterungen höchstens MOP, kein N.&#10;Dezember bis Mitte Februar: nichts (siehe Hausregeln)."/>
         <text name="vtsz_help_guide_calB_t" text="Kalender: Spätwinter und Frühjahr"/>
@@ -96,9 +96,9 @@
         <text name="vtsz_help_guide_rulesA_t" text="Spielregeln: Produkte"/>
         <text name="vtsz_help_guide_rulesA" text="Produktsperre: dasselbe Produkt zählt einmal je Pixel, bis Bodenbearbeitung, Saat oder Ernte es freigibt. Die volle Menge in einer Überfahrt ausbringen. Zwei verschiedene Produkte zählen beide auf der P-, K- und OM-Karte.&#10;N-Grenze: Eine auf P oder K basierende automatische Menge bringt nie mehr N aus, als Precision Farming es täte. Mit einem N-reichen Produkt (MAP, NPK, Schlempe, organische Dünger) lässt sich eine P- oder K-Lücke oft nicht füllen: nimm TSP, SSP, MOP oder Patentkali.&#10;Zwei N-Produkte hintereinander: Der N des zweiten erreicht die Stickstoffkarte von Precision Farming ohne Bodenbearbeitung dazwischen nicht (bekannte Einschränkung)."/>
         <text name="vtsz_help_guide_rulesB_t" text="Spielregeln: Grenzen"/>
-        <text name="vtsz_help_guide_rulesB" text="MOP: höchstens 450 l/ha je Überfahrt (etwa 297 kg K2O). Für eine größere Lücke Patentkali dazunehmen oder nach Bodenbearbeitung, Saat oder Ernte erneut überfahren.&#10;Phosphor: weiche Grenze bei +300 kg/ha über dem Soll. Was darüber liegt, geht verloren.&#10;Kalium über dem Soll wird langsam ausgewaschen, stärker auf leichten Böden und in nassen, kühlen Monaten. Ab etwa +200 beginnt ein leichter Ertragsabschlag (0,97 bei +400). K aufzubauen ist ein Verlust.&#10;Gepresstes Stroh entzieht 90 (Weizen) oder 120 (Gerste) kg K2O/ha. Gehäckseltes Stroh lässt es auf dem Feld."/>
+        <text name="vtsz_help_guide_rulesB" text="MOP: höchstens 450 l/ha je Überfahrt (etwa 297 kg K2O). Für eine größere Lücke Patentkali dazunehmen oder nach Bodenbearbeitung, Saat oder Ernte erneut überfahren.&#10;Phosphor: weiche Grenze bei +300 kg/ha über dem Soll. Was darüber liegt, geht verloren.&#10;Kalium über dem Soll wird langsam ausgewaschen, stärker auf leichten Böden und in nassen, kühlen Monaten. Ab etwa +200 beginnt ein leichter Ertragsabschlag (0,97 bei +400). Kalium über das Soll hinaus aufzubauen ist Verschwendung.&#10;Gepresstes Stroh entzieht 90 (Weizen) oder 120 (Gerste) kg K2O/ha. Gehäckseltes Stroh lässt es auf dem Feld."/>
         <text name="vtsz_help_guide_rulesC_t" text="Spielregeln: Ertrag und Menge"/>
-        <text name="vtsz_help_guide_rulesC" text="Ertrag: von P und K zählt der niedrigere Faktor (Gesetz des Minimums). Die organische Substanz multipliziert darauf.&#10;Automatische Menge: Linke Alt + , für Produkte ohne N, sonst die Precision-Farming-Taste. Sie funktioniert nur auf bodenbeprobten Pixeln, sonst gilt die manuelle Menge (Linke Alt + K / M).&#10;Die automatische Menge füllt jedes Jahr genau bis zum Soll auf. Nach einer Ernte zeigt die Feldinfo die neue Lücke."/>
+        <text name="vtsz_help_guide_rulesC" text="Ertrag: von P und K zählt der niedrigere Faktor (Gesetz des Minimums). Die organische Substanz multipliziert darauf.&#10;Automatische Menge: Linke Alt-Taste + , für Produkte ohne N, sonst die Precision-Farming-Taste. Sie funktioniert nur auf bodenbeprobten Pixeln, sonst gilt die manuelle Menge (Linke Alt-Taste + K / M).&#10;Die automatische Menge füllt jedes Jahr genau bis zum Soll auf. Nach einer Ernte zeigt die Feldinfo die neue Lücke."/>
         <text name="vtsz_help_guide_houseA_t" text="Vorgeschlagene Hausregeln (1)"/>
         <text name="vtsz_help_guide_houseA" text="Der Mod bestraft schlechtes Timing nicht, halte den Realismus daher mit Serverregeln. Das sind Vorschläge, kein Verhalten des Mods.&#10;P nur vor der Saat oder Bodenbearbeitung, nicht in den stehenden Bestand (Oberflächen-P wirkt in der Realität langsam).&#10;Kein Ausbringen vom 1. Dezember bis 15. Februar (allgemeine Richtlinie aus dem Gedächtnis: prüfe die örtliche Düngeverordnung).&#10;Mist am selben Spieltag einarbeiten."/>
         <text name="vtsz_help_guide_houseB_t" text="Vorgeschlagene Hausregeln (2)"/>
