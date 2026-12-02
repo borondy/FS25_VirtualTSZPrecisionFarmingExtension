@@ -146,6 +146,8 @@ Amounts are per 1000 l of product (K₂O). The mod works out the nutrient from t
 | Yeast vinasse (3-0.5-5) | 37.8 | by-product |
 | Slurry | 5.0 | |
 | Digestate | 5.0 | |
+| Separated manure (solid fraction of cattle slurry) | 2.0 | only if another mod provides it; most K stays in the liquid part |
+| Compost | 4.9 | only if another mod provides it |
 | Manure | 4.2 | |
 | Carbolime (sugar factory lime sludge, Szalók's own product) | 1.2 | practically zero |
 

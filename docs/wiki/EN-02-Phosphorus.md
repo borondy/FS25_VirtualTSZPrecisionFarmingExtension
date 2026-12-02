@@ -125,6 +125,8 @@ The mod writes phosphorus to the map from the litres of product you spread. The 
 | NPK (15-15-15) | 157.5 | |
 | Carbolime (sugar factory lime sludge, the Szalók map's own product) | 18 | |
 | Digestate | 3.0 | |
+| Separated manure (solid fraction of cattle slurry) | 1.5 | only if another mod provides it |
+| Compost | 2.3 | only if another mod provides it |
 | Manure | 1.75 | |
 | Slurry | 1.7 | |
 | Yeast vinasse (3-0.5-5) | 3.78 | |

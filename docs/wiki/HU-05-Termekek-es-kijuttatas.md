@@ -75,7 +75,11 @@ A Precision Farming trágyái is adnak P-t, K-t és szerves anyagot. A mennyisé
 | Trágya | 7 | 1,75 | 4,2 | 0,0008 |
 | Hígtrágya | 4 | 1,7 | 5,0 | 0,00034 |
 | Fermentált | 5,5 | 3,0 | 5,0 | 0,00038 |
+| Szeparált trágya (marhahígtrágya szilárd fázisa) | nem ez a mod adja | 1,5 | 2,0 | 0,00084 |
+| Komposzt | nem ez a mod adja | 2,3 | 4,9 | 0,0022 |
 | Föld (répa melletti föld, Szalók térkép) | kb. 0,76 t-nként, lásd lent | 3,0 | 6,0 | 0,00022 |
+
+A **szeparált trágya és a komposzt** kompatibilitási bejegyzés. A mod nem ad hozzá terméket vagy fill type-ot: ha másik mod vagy térkép `SEPARATED_MANURE` vagy `COMPOST` nevű fill type-ot ad, a mod szóráskor a fenti P-, K- és OM-értékeket írja, egyébként a bejegyzés figyelmen kívül marad. A nitrogénértéket, a permetezési típust és a sűrűséget az a mod vagy térkép adja, amelyik a terméket hozza, és a térkép a saját `<vtszNutrients>` blokkjában felülírhatja az értékeinket. Az értékek becslések 0,65 t / 1000 l (szeparált trágya) és 0,7 (komposzt) sűrűségre: a szeparált trágya a marhahígtrágya szilárd fázisa (kb. 25 % szárazanyag, a kálium nagy része a híg részben marad), a komposzt érett komposzt erős humuszhatással és kevés felvehető N-nel. Források: [Források](HU-11-Forrasok).
 
 A **föld (répa melletti föld)** az a föld és kő, amit a cukorgyár lemos a répáról. A Szalók térkép adja a permetezési típusával és a kis Precision Farming nitrogénértékével együtt (kb. 0,76 kg N tonnánként, 5 kg N PF-lépésenként = 5500 l/ha), ezért a kijuttatási mennyiséget a PF állítja, mint a trágyánál, és a modnak nincs hozzá mennyiségsora. A P-, K- és OM-értékek becslések (nincs közzétett elemzés a répa melletti földről; a P-ből és K-ból 15 % levonva a gyenge felvehetőség miatt). A valós becslés 1,5 kg P2O5 és 3,0 kg K2O 1000 literenként; mindkettőt a játékegyensúly miatt megduplázzuk (3,0 és 6,0), mint az OM-értéket. A PF nem számolja trágyának, ezért trágyastatisztikát nem mutat; a P-, K- és OM-hatást a mod írja. Szóráskor a minitérkép az OM-et mutatja. Javasolt mennyiség: 5500 l/ha (1 PF-lépés, N kb. 5 kg/ha), ennyit termel egy répatábla a gyárban. Ennyi kijuttatásakor a tábla +16,5 kg P2O5-öt és +33 kg K2O-t kap hektáronként.
 
@@ -180,4 +184,5 @@ Mind átköthető a játék billentyűbeállításaiban. A mod saját akciókat 
 - [Foszfor](HU-02-Foszfor) és [Kálium](HU-03-Kalium): mit okoz a hiány
 - [Szerves anyag](HU-04-Szerves-anyag): a trágyák hatása a humuszra
 - [Vetésforgók](HU-06-Vetesforgok): példák a termékek használatára
+- [Minden termék tápanyagtartalma](HU-12-Tapanyag-osszesito): egy táblázat az összes termékről
 - [Ismert korlátok](HU-10-Ismert-korlatok)

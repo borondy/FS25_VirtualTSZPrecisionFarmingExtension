@@ -99,6 +99,8 @@ The values below are **percentage points per ha, in-game values** (per game year
 | Manure | +0.0048 | 0.0008 | 20,000 l/ha = +0.096 |
 | Slurry | +0.00204 | 0.00034 | 25,000 l/ha = +0.051 |
 | Digestate | +0.00228 | 0.00038 | 20,000 l/ha = +0.046 |
+| Separated manure (solid fraction of cattle slurry) | +0.00504 | 0.00084 | 20,000 l/ha = +0.101 (estimate, only if another mod provides it) |
+| Compost | +0.0132 | 0.0022 | 20,000 l/ha = +0.264 (estimate, only if another mod provides it) |
 | Yeast vinasse (3-0.5-5) (Élesztővinasz in the Hungarian game) | +0.0168 | 0.0028 | estimate |
 | Carbolime (sugar factory lime, the Szalók map's own product) | +0.00216 | 0.00036 | estimate |
 | Soil (beet tare from the sugar mill, the Szalók map's own product) | +0.00132 | 0.00022 | 5,500 l/ha = +0.007 (estimate) |
@@ -203,6 +205,8 @@ The mod uses the German VDLUFA "Humusbilanzierung" (2014) method: every crop and
 | Solid manure (20 % dry matter) | 28 Häq/t | 0.0008 percentage points / 1000 l |
 | Slurry (7 % dry matter) | 9 Häq/t | 0.00034 percentage points / 1000 l |
 | Biogas digestate | about 10 Häq/t (rough) | 0.00038 percentage points / 1000 l |
+| Separated manure (solid part of cattle slurry, about 25 % dry matter) | about 31 Häq/t (estimate, no VDLUFA value) | 0.00084 percentage points / 1000 l |
+| Finished compost | about 75 Häq/t (BGK humus-C) | 0.0022 percentage points / 1000 l |
 
 1 % OM = 24 t C/ha, so 1 Häq = 0.0000417 percentage points. For straw the mod uses the long-term trial value of 55 Häq/t (the VDLUFA default would be 100), so chopped cereal straw roughly covers only the cereal's own humus demand and builds hardly any humus. There is no separate source for maize stover; that is an assumption. No humus balance table for Hungarian soils was available, so the German method was taken over. Sources: [Sources](EN-11-Sources).
 </details>

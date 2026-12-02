@@ -20,6 +20,7 @@ A források címei a mod forráselemzéséből származnak. Linket csak ott adun
 ## P és K elvonás, szerves trágyák tartalma
 
 - **LfL Bayern, Basisdaten (2025):** gabonák, kukorica, repce, napraforgó, répa és burgonya elvonása; az 5a. táblázat a trágyák tápanyagtartalma; a 2. táblázat a fű (0,81 kg P₂O₅ és 3,28 kg K₂O / dt szárazanyag, 80 dt SZ/ha, legalább 3 vágás).
+- **Szeparált trágya és komposzt (kompatibilitási értékek):** a marhahígtrágya szilárd fázisa: LfL Bayern (Basisdaten 5a. táblázat, mobil szeparálási útmutató), Brauckmann (2012, Alsó-Szászország), LWK NRW (Haus Riswick, 2013) és AGES; érett komposzt: BGK / RAL-GZ 251 vizsgálati bizonyítványok (Würzburg, Hamm, Münster; P₂O₅ 2,6–5,9, K₂O 5–11,5 kg/t, humusz-C 60–103 kg/t). Magyar táblázat nem állt rendelkezésre; a szeparált trágya OM-értéke becslés (nincs VDLUFA-érték).
 - **Szója:** IPNI / Ohio State (29–39 kg P₂O₅, kb. 57 kg K₂O 3 t/ha termésnél); LfL (15 és 17 kg/t).
 - **Cirok:** Embrapa (silókukorica és cirok mérlege, kb. 5,2 kg P₂O₅ és 15,7 kg K₂O / t szárazanyag). A mod értéke silókukoricából származtatott (E).
 - **Lucerna, here:** kb. 6 kg P₂O₅ és 28–30 kg K₂O / t széna, 10 t széna évente, 3 vágás (E).
