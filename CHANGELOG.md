@@ -2,6 +2,12 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
+## 1.0.1.2 (2026-12-02)
+
+Translation update.
+
+- New languages: French and German (UI texts, mod title and description, product names). Polish (thanks to grzesiek2202) was added in 1.0.1.1.
+
 ## 1.0.1.0 (2026-11-26)
 
 - SOIL (beet tare from the sugar mill, defined in the Szalók map): P 3.0, K 6.0 and OM 0.00022 per 1000 l (real-world estimate 1.5 / 3.0; P and K doubled for gameplay balance, like OM), OM minimap while spreading. The application rate is set by Precision Farming. Rows are ignored on maps without SOIL.
@@ -29,6 +35,12 @@ First stable release.
 - Documentation: full player wiki in English and Hungarian.
 
 ---
+
+## 1.0.1.2 (2026-12-02) – magyar
+
+Fordítási frissítés.
+
+- Új nyelvek: francia és német (felület, mod cím és leírás, terméknevek). A lengyel (köszönet grzesiek2202-nek) az 1.0.1.1-ben került be.
 
 ## 1.0.1 (2026-11-26) – magyar
 
