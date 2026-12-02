@@ -2,6 +2,12 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
+## 1.0.2.1 (2026-12-02)
+
+Translation update.
+
+- New languages: French and German (UI texts, mod title and description, product names). Polish (thanks to grzesiek2202) was added in 1.0.1.1.
+
 ## 1.0.2.0 (2026-12-02)
 
 - Compatibility for separated manure (`SEPARATED_MANURE`) and compost (`COMPOST`) from other mods or maps: when such a fill type exists, spreading it now changes the maps per 1000 l: separated manure P 1.5, K 2.0, OM 0.00084; compost P 2.3, K 4.9, OM 0.0022 (estimates). The mod adds no product itself; without such a fill type nothing changes.
@@ -35,6 +41,12 @@ First stable release.
 - Documentation: full player wiki in English and Hungarian.
 
 ---
+
+## 1.0.2.1 (2026-12-02) – magyar
+
+Fordítási frissítés.
+
+- Új nyelvek: francia és német (felület, mod cím és leírás, terméknevek). A lengyel (köszönet grzesiek2202-nek) az 1.0.1.1-ben került be.
 
 ## 1.0.2.0 (2026-12-02) – magyar
 
