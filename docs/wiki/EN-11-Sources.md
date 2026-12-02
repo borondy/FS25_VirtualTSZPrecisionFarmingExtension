@@ -20,6 +20,7 @@ The titles below come from the mod's own source notes. We add a link only where 
 ## P and K removal, manure contents
 
 - **LfL Bayern, Basisdaten (2025):** removal by cereals, maize, rapeseed, sunflower, beet and potato; table 5a gives manure nutrient contents; table 2 gives grass (0.81 kg P₂O₅ and 3.28 kg K₂O per dt dry matter, 80 dt DM/ha, at least 3 cuts).
+- **Separated manure and compost (compatibility values):** solid fraction of cattle slurry from LfL Bayern (Basisdaten table 5a, mobile separation guide), Brauckmann (2012, Niedersachsen), LWK NRW (Haus Riswick, 2013) and AGES; finished compost from BGK / RAL-GZ 251 test certificates (Würzburg, Hamm, Münster; P₂O₅ 2.6–5.9, K₂O 5–11.5 kg/t, humus-C 60–103 kg/t). No Hungarian table was found; the OM value of separated manure is an estimate (no VDLUFA value).
 - **Soybean:** IPNI / Ohio State (29–39 kg P₂O₅, about 57 kg K₂O at 3 t/ha yield); LfL (15 and 17 kg/t).
 - **Sorghum:** Embrapa (silage maize and sorghum balance, about 5.2 kg P₂O₅ and 15.7 kg K₂O per t dry matter). The mod's value is derived from silage maize (E).
 - **Alfalfa, clover:** about 6 kg P₂O₅ and 28–30 kg K₂O per t hay, 10 t hay per year, 3 cuts (E).

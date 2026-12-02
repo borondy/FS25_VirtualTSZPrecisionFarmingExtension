@@ -75,7 +75,11 @@ Precision Farming's organic fertilisers also bring P, K and organic matter. Amou
 | Manure | 7 | 1.75 | 4.2 | 0.0008 |
 | Slurry | 4 | 1.7 | 5.0 | 0.00034 |
 | Digestate | 5.5 | 3.0 | 5.0 | 0.00038 |
+| Separated manure (solid fraction of cattle slurry) | not set by this mod | 1.5 | 2.0 | 0.00084 |
+| Compost | not set by this mod | 2.3 | 4.9 | 0.0022 |
 | Soil (beet tare, Szalók map) | about 0.76 per t, see below | 3.0 | 6.0 | 0.00022 |
+
+**Separated manure and compost** are compatibility entries. The mod adds no product for them and no fill type: if another mod or map provides a fill type named `SEPARATED_MANURE` or `COMPOST`, the mod writes the P, K and OM values above when you spread it; otherwise the entries are ignored. The nitrogen value, the spray type and the density come from the mod or map that provides the product, and a map can replace our values in its `<vtszNutrients>`. The values are estimates for a density of 0.65 t per 1000 l (separated manure) and 0.7 (compost): separated manure is the solid fraction of cattle slurry (about 25 % dry matter; most potassium stays in the liquid part), compost is finished compost with a strong humus effect and little plant-available N. Sources: [Sources](EN-11-Sources).
 
 **Soil (beet tare)** is the soil and stones the sugar mill washes off the beet. It comes from the Szalók map together with its spray type and its small Precision Farming nitrogen value (about 0.76 kg N per t, 5 kg N per PF step = 5,500 l/ha), so the application rate is set by PF like for manure and the mod has no rate row for it. The P, K and OM values are estimates (no published analysis of tare exists; 15 % deducted from P and K for low availability). The real-world estimate is 1.5 kg P2O5 and 3.0 kg K2O per 1000 l; both are doubled for gameplay balance (3.0 and 6.0), like the OM value. PF does not count soil as manure, so it shows no manure statistic; the mod writes the P, K and OM effect. The minimap shows OM while you spread it. Suggested rate: 5,500 l/ha (1 PF step, N about 5 kg/ha), which is what a beet field earns at the mill. At that rate the field gets +16.5 kg P2O5 and +33 kg K2O per ha.
 
@@ -182,4 +186,5 @@ All of them can be rebound in the game's key settings. The mod uses its own acti
 - [Phosphorus](EN-02-Phosphorus) and [Potassium](EN-03-Potassium): what a shortage does
 - [Organic matter](EN-04-Organic-Matter): what manure does for humus
 - [Crop rotations](EN-06-Crop-Rotations): examples of using the products
+- [Nutrient content of every product](EN-12-Nutrient-Summary): one table for all products
 - [Known limitations](EN-10-Known-Limitations)

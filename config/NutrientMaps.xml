@@ -8,7 +8,7 @@
 
     fillType value: map units gained per 1000 liters of product (FS fill type liters, as in the game) applied per ha.
     P and K: kg nutrient per 1000 l of product. OM: percent points per 1000 l per ha.
-    Convert from per-tonne data with the fill type density (t per 1000 l: MANURE 0.7, LIQUIDMANURE 0.9, FERTILIZER 0.8, LIME / CARBOLIME 1.2).
+    Convert from per-tonne data with the fill type density (t per 1000 l: MANURE 0.7, COMPOST 0.7, SEPARATED_MANURE 0.65, LIQUIDMANURE 0.9, FERTILIZER 0.8, LIME / CARBOLIME 1.2).
     fruitRequirement removal: map units removed by a harvest of the main product at a typical yield,
     removalStraw: extra removal when the straw leaves the field (not chopped).
 -->
@@ -138,6 +138,12 @@
                 <fillType name="MANURE" value="1.75"/>
                 <fillType name="LIQUIDMANURE" value="1.7"/>
                 <fillType name="DIGESTATE" value="3.0"/>
+                <!-- Compatibility entries: used only when another mod or map provides the fill type (ignored otherwise, no fill type is added here).
+                     Density: SEPARATED_MANURE 0.65 t per 1000 l, COMPOST 0.7 (assumed). SEPARATED_MANURE = solid fraction of cattle slurry, screw press, about 25 % DM:
+                     2.3 kg P2O5 per t x 0.65 = 1.5 (LfL Bayern; Brauckmann 2012; LWK NRW 2013). COMPOST = finished compost:
+                     3.3 kg P2O5 per t x 0.7 = 2.3 (BGK / RAL-GZ 251 certificates, range 2.6-5.9 per t). -->
+                <fillType name="SEPARATED_MANURE" value="1.5"/>
+                <fillType name="COMPOST" value="2.3"/>
                 <fillType name="FERTILIZER" value="120"/>
                 <!-- Nitrosol / UAN is N only. For a liquid NPK set e.g. 100 (10 % per 1000 l at 1.0 t per 1000 l; UAN is 1.275, vinasse 1.26). -->
                 <fillType name="LIQUIDFERTILIZER" value="0"/>
@@ -233,6 +239,10 @@
                 <fillType name="MANURE" value="4.2"/>
                 <fillType name="LIQUIDMANURE" value="5.0"/>
                 <fillType name="DIGESTATE" value="5.0"/>
+                <!-- Compatibility entries (see P). SEPARATED_MANURE: K stays mostly in the liquid fraction, about 3.0 kg K2O per t x 0.65 = 2.0.
+                     COMPOST: 7 kg K2O per t x 0.7 = 4.9 (range 5-11.5 per t). -->
+                <fillType name="SEPARATED_MANURE" value="2.0"/>
+                <fillType name="COMPOST" value="4.9"/>
                 <fillType name="FERTILIZER" value="120"/>
                 <!-- Nitrosol / UAN is N only. For a liquid NPK set e.g. 100 (10 % per 1000 l at 1.0 t per 1000 l; UAN is 1.275, vinasse 1.26). -->
                 <fillType name="LIQUIDFERTILIZER" value="0"/>
@@ -382,6 +392,10 @@
                 <fillType name="MANURE" value="0.0008"/>
                 <fillType name="LIQUIDMANURE" value="0.00034"/>
                 <fillType name="DIGESTATE" value="0.00038"/>
+                <!-- Compatibility entries (see P), estimates. SEPARATED_MANURE: solids 25 % DM, no VDLUFA value, proxy of the manure / slurry ratio of
+                     1.3-1.4 Haeq per % DM = about 31 Haeq per t x 0.65 = 20 Haeq. COMPOST: BGK humus-C about 75 kg per t = 75 Haeq x 0.7 = 52 Haeq. -->
+                <fillType name="SEPARATED_MANURE" value="0.00084"/>
+                <fillType name="COMPOST" value="0.0022"/>
                 <fillType name="CARBOLIME" value="0.00036"/>
                 <!-- SOIL (beet tare, 1.2 t per 1000 l) is an estimate: 2.5 % OM x 0.58 C = 17.4 kg C per 1000 l, humification 0.3 as for manure = 5.2 Haeq.
                      VDLUFA gives no humus credit for tare (it is the field's own soil), so this is a game-balance value. -->

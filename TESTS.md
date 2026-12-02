@@ -50,6 +50,7 @@ Mindegyiknél: `vtszNutrientSet` kezdőérték, majd kijuttatás, mintavétel/r�
 - [x] 4.1 MANURE (trágyaszóró): P +1.75, K +4.2 kg / 1000 l, OM +0.0008 % / 1000 l _(auto)_
 - [x] 4.2 LIQUIDMANURE (hígtrágya): P 1.7, K 5.0, OM 0.00034 _(auto)_
 - [x] 4.3 DIGESTATE: P 3.0, K 5.0, OM 0.00038 _(auto)_
+- [ ] 4.3b SEPARATED_MANURE (P 1.5, K 2.0, OM 0.00084) és COMPOST (P 2.3, K 4.9, OM 0.0022) / 1000 l, csak kompatibilitás: a mod nem ad hozzá fill type-ot. Ha másik mod adja, szóráskor a P, K, OM térkép a táblázat szerint változik (`vtszNutrientDebug on`), a súgó listázza _(auto: `vtszSelfTest spray`)_; ha nincs ilyen fill type, a logban csak a `does not exist on this map, ignored` sor, a `vtszSelfTest` csak WARN
 - [x] 4.4 FERTILIZER, `baseFertilizer` ki (alap): P és K nem változik, csak a PF N; a HUD sorban nincs P/K érték _(auto: `vtszSelfTest spray`)_
 - [ ] 4.4b FERTILIZER, `<baseFertilizer enabled="true"/>` (config vagy map.xml): P 120, K 120 / 1000 l, a HUD és a súgó mutatja; 300 l/ha ≈ +36 P2O5 és +36 K2O
 - [ ] 4.4c Játékban: FERTILIZER szórása kikapcsolt kapcsolóval, `vtszNutrientDebug on`: a `spray fillType=FERTILIZER` sor nem ír P/K-t; mentésből betöltve is így marad

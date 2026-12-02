@@ -2,11 +2,17 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
-## 1.0.1.2 (2026-12-02)
+## 1.0.2.1 (2026-12-02)
 
 Translation update.
 
 - New languages: French and German (UI texts, mod title and description, product names). Polish (thanks to grzesiek2202) was added in 1.0.1.1.
+
+## 1.0.2.0 (2026-12-02)
+
+- Compatibility for separated manure (`SEPARATED_MANURE`) and compost (`COMPOST`) from other mods or maps: when such a fill type exists, spreading it now changes the maps per 1000 l: separated manure P 1.5, K 2.0, OM 0.00084; compost P 2.3, K 4.9, OM 0.0022 (estimates). The mod adds no product itself; without such a fill type nothing changes.
+- Help page "Fertilizer content" lists separated manure and compost when the map has them.
+- Wiki: new page "Nutrient content of every product" with N, P₂O₅, K₂O, OM and spreader type for all fertilisers, manures, compost, soil and lime (English and Hungarian).
 
 ## 1.0.1.0 (2026-11-26)
 
@@ -36,11 +42,17 @@ First stable release.
 
 ---
 
-## 1.0.1.2 (2026-12-02) – magyar
+## 1.0.2.1 (2026-12-02) – magyar
 
 Fordítási frissítés.
 
 - Új nyelvek: francia és német (felület, mod cím és leírás, terméknevek). A lengyel (köszönet grzesiek2202-nek) az 1.0.1.1-ben került be.
+
+## 1.0.2.0 (2026-12-02) – magyar
+
+- Kompatibilitás a szeparált trágyával (`SEPARATED_MANURE`) és a komposzttal (`COMPOST`) más modokból vagy térképekről: ha van ilyen fill type, szóráskor a térképek 1000 literenként változnak: szeparált trágya P 1,5, K 2,0, OM 0,00084; komposzt P 2,3, K 4,9, OM 0,0022 (becslések). A mod maga nem ad hozzá terméket; ilyen fill type nélkül semmi sem változik.
+- A „Fertilizer content” súgóoldal listázza a szeparált trágyát és a komposztot, ha a térképen van.
+- Wiki: új oldal „Minden termék tápanyagtartalma” az összes műtrágya, trágya, komposzt, föld és mész N, P₂O₅, K₂O, OM értékével és szóró típusával (angolul és magyarul).
 
 ## 1.0.1 (2026-11-26) – magyar
 
