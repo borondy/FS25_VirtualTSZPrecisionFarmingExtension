@@ -99,6 +99,8 @@ Az alábbi értékek **%-pont / ha, játékbeli értékek** (játékévenként a
 | Trágya | +0,0048 | 0,0008 | 20 000 l/ha = +0,096 |
 | Hígtrágya | +0,00204 | 0,00034 | 25 000 l/ha = +0,051 |
 | Fermentált | +0,00228 | 0,00038 | 20 000 l/ha = +0,046 |
+| Szeparált trágya (marhahígtrágya szilárd fázisa) | +0,00504 | 0,00084 | 20 000 l/ha = +0,101 (becslés, csak ha másik mod adja) |
+| Komposzt | +0,0132 | 0,0022 | 20 000 l/ha = +0,264 (becslés, csak ha másik mod adja) |
 | Élesztővinasz | +0,0168 | 0,0028 | becslés |
 | Carbolime (cukorgyári mésziszap, a Szalók térkép saját terméke) | +0,00216 | 0,00036 | becslés |
 | Föld (répa melletti föld a cukorgyárból, a Szalók térkép saját terméke) | +0,00132 | 0,00022 | 5500 l/ha = +0,007 (becslés) |
@@ -203,6 +205,8 @@ A mod a német VDLUFA „Humusbilanzierung" (2014) módszerét használja: minde
 | Szilárd trágya (20 % szárazanyag) | 28 Häq/t | 0,0008 %-pont / 1000 l |
 | Hígtrágya (7 % szárazanyag) | 9 Häq/t | 0,00034 %-pont / 1000 l |
 | Biogáz-iszap | kb. 10 Häq/t (durva) | 0,00038 %-pont / 1000 l |
+| Szeparált trágya (marhahígtrágya szilárd fázisa, kb. 25 % szárazanyag) | kb. 31 Häq/t (becslés, nincs VDLUFA-érték) | 0,00084 %-pont / 1000 l |
+| Érett komposzt | kb. 75 Häq/t (BGK humusz-C) | 0,0022 %-pont / 1000 l |
 
 1 % OM = 24 t C/ha, tehát 1 Häq = 0,0000417 %-pont. A szalma értékéhez a mod a hosszú távú kísérletek 55 Häq/t értékét használja (a VDLUFA alapérték 100 lenne), ezért az aprított gabonaszalma nagyjából csak a gabona saját humuszigényét fedezi, humuszt alig épít. A kukoricaszárra nincs külön forrás, ez feltételezés. Magyar talajokra külön humuszmérleg-táblázat nem volt elérhető, a német módszert vettük át. Források: [Források](HU-11-Forrasok).
 </details>

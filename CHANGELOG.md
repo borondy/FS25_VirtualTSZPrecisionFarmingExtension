@@ -2,6 +2,12 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
+## 1.0.2.0 (2026-12-02)
+
+- Compatibility for separated manure (`SEPARATED_MANURE`) and compost (`COMPOST`) from other mods or maps: when such a fill type exists, spreading it now changes the maps per 1000 l: separated manure P 1.5, K 2.0, OM 0.00084; compost P 2.3, K 4.9, OM 0.0022 (estimates). The mod adds no product itself; without such a fill type nothing changes.
+- Help page "Fertilizer content" lists separated manure and compost when the map has them.
+- Wiki: new page "Nutrient content of every product" with N, P₂O₅, K₂O, OM and spreader type for all fertilisers, manures, compost, soil and lime (English and Hungarian).
+
 ## 1.0.1.0 (2026-11-26)
 
 - SOIL (beet tare from the sugar mill, defined in the Szalók map): P 3.0, K 6.0 and OM 0.00022 per 1000 l (real-world estimate 1.5 / 3.0; P and K doubled for gameplay balance, like OM), OM minimap while spreading. The application rate is set by Precision Farming. Rows are ignored on maps without SOIL.
@@ -29,6 +35,12 @@ First stable release.
 - Documentation: full player wiki in English and Hungarian.
 
 ---
+
+## 1.0.2.0 (2026-12-02) – magyar
+
+- Kompatibilitás a szeparált trágyával (`SEPARATED_MANURE`) és a komposzttal (`COMPOST`) más modokból vagy térképekről: ha van ilyen fill type, szóráskor a térképek 1000 literenként változnak: szeparált trágya P 1,5, K 2,0, OM 0,00084; komposzt P 2,3, K 4,9, OM 0,0022 (becslések). A mod maga nem ad hozzá terméket; ilyen fill type nélkül semmi sem változik.
+- A „Fertilizer content” súgóoldal listázza a szeparált trágyát és a komposztot, ha a térképen van.
+- Wiki: új oldal „Minden termék tápanyagtartalma” az összes műtrágya, trágya, komposzt, föld és mész N, P₂O₅, K₂O, OM értékével és szóró típusával (angolul és magyarul).
 
 ## 1.0.1 (2026-11-26) – magyar
 

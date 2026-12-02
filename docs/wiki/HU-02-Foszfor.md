@@ -125,6 +125,8 @@ A mod a kijuttatott termék literei alapján írja a foszfort a térképre. Egy 
 | NPK (15-15-15) | 157,5 | |
 | Carbolime (cukorgyári mésziszap, a Szalók térkép saját terméke) | 18 | |
 | Fermentált | 3,0 | |
+| Szeparált trágya (marhahígtrágya szilárd fázisa) | 1,5 | csak ha másik mod adja |
+| Komposzt | 2,3 | csak ha másik mod adja |
 | Trágya | 1,75 | |
 | Hígtrágya | 1,7 | |
 | Élesztővinasz (3-0,5-5) | 3,78 | |

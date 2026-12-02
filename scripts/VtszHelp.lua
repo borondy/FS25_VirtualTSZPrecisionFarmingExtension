@@ -153,7 +153,7 @@ end
 -- display order only (shop products first, then base game); every other fill type with data follows, sorted by title
 VtszHelp.FERTILIZER_ORDER = {
 	"PETISO27", "KARBAMID46", "MAP11_52", "TSP46", "SSP18", "KALISO60", "PATENTKALI", "NPK15_15_15", "NPK8_24_24", "NITROSOL30", "ELESZTOVINASZ",
-	"FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE", "DIGESTATE", "SOLIDDIGESTATE", "CARBOLIME", "LIME",
+	"FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE", "DIGESTATE", "SOLIDDIGESTATE", "SEPARATED_MANURE", "COMPOST", "CARBOLIME", "LIME",
 }
 
 local function formatAmount(value)

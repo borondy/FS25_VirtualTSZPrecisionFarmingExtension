@@ -146,6 +146,8 @@ Az értékek 1000 literenként értendők (K₂O). A mod a kijuttatott literekb�
 | Élesztővinasz (3-0,5-5) | 37,8 | melléktermék |
 | Hígtrágya | 5,0 | |
 | Fermentált (biogáz-iszap) | 5,0 | |
+| Szeparált trágya (marhahígtrágya szilárd fázisa) | 2,0 | csak ha másik mod adja; a K nagy része a híg fázisban marad |
+| Komposzt | 4,9 | csak ha másik mod adja |
 | Trágya | 4,2 | |
 | Carbolime (cukorgyári mésziszap, a Szalók saját terméke) | 1,2 | gyakorlatilag nulla |
 
