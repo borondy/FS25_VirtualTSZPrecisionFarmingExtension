@@ -15,13 +15,16 @@ VtszMinimapPlusCompat = {
 
 local FIELDS_ID = "FIELDS" -- MiniMap+ "no overlay" page (MMapPlusMapIDs.FIELDS)
 
-local function isMinimapPlusLoaded()
+-- Every mod runs in its own environment: the MiniMap+ globals (MMapPlusPF, getMMapOverlayLabel, ...) live in _G[<mod name>].
+local env = nil
+
+local function findMinimapPlusEnv()
 	for modName, loaded in pairs(g_modIsLoaded) do
 		if loaded and string.lower(modName) == "fs25_minimapplus" then
-			return true
+			return _G[modName], true
 		end
 	end
-	return false
+	return nil, false
 end
 
 local function getOurIds()
@@ -53,8 +56,8 @@ end
 -- same steps as the end of MiniMap+ cycleSelectedOverlayType
 local function selectOverlay(generator, id)
 	generator.mMapPlusSelectedOverlayType = id
-	MMapPlusLocalSettings.selectedOverlay = id
-	saveMMapLocalSettings()
+	env.MMapPlusLocalSettings.selectedOverlay = id
+	env.saveMMapLocalSettings()
 	generator:generateSelectedOverlay(true)
 end
 
@@ -99,16 +102,19 @@ local function generate(generator, superFunc, forcedUpdate)
 end
 
 function VtszMinimapPlusCompat.install()
+	if type(env) ~= "table" then
+		return false
+	end
 	local checks = {
 		MapOverlayGenerator ~= nil,
 		MapOverlayGenerator ~= nil and type(MapOverlayGenerator.cycleSelectedOverlayType) == "function",
 		MapOverlayGenerator ~= nil and type(MapOverlayGenerator.generateSelectedOverlay) == "function",
 		MapOverlayGenerator ~= nil and type(MapOverlayGenerator.updatePFOverlay) == "function",
 		MapOverlayGenerator ~= nil and type(MapOverlayGenerator.getSelectedPFValueMap) == "function",
-		type(getMMapOverlayLabel) == "function",
-		type(saveMMapLocalSettings) == "function",
-		type(MMapPlusLocalSettings) == "table",
-		MMapPlusPF ~= nil,
+		type(env.getMMapOverlayLabel) == "function",
+		type(env.saveMMapLocalSettings) == "function",
+		type(env.MMapPlusLocalSettings) == "table",
+		env.MMapPlusPF ~= nil,
 		#VtszNutrients.maps > 0,
 	}
 	for _, ok in ipairs(checks) do
@@ -120,8 +126,8 @@ function VtszMinimapPlusCompat.install()
 	MapOverlayGenerator.cycleSelectedOverlayType = Utils.overwrittenFunction(MapOverlayGenerator.cycleSelectedOverlayType, cycle)
 	MapOverlayGenerator.generateSelectedOverlay = Utils.overwrittenFunction(MapOverlayGenerator.generateSelectedOverlay, generate)
 
-	local oldLabel = getMMapOverlayLabel
-	getMMapOverlayLabel = function(overlayType)
+	local oldLabel = env.getMMapOverlayLabel
+	env.getMMapOverlayLabel = function(overlayType)
 		local map = getOurMap(overlayType)
 		if map ~= nil then
 			return map:getOverviewLabel()
@@ -136,7 +142,9 @@ function VtszMinimapPlusCompat:update(dt)
 		return
 	end
 	self.state = "off"
-	if not isMinimapPlusLoaded() then
+	local loaded
+	env, loaded = findMinimapPlusEnv()
+	if not loaded then
 		Logging.devInfo("[VTSZ-NUT] MiniMap+ not loaded, no minimap overlay integration")
 		return
 	end
@@ -145,6 +153,6 @@ function VtszMinimapPlusCompat:update(dt)
 		self.state = "active"
 		Logging.info("[VTSZ-NUT] MiniMap+ found: P / K / OM added to its overlay cycle")
 	else
-		Logging.info("[VTSZ-NUT] MiniMap+ found but its internals differ (%s), minimap overlay integration skipped", ok and "missing function" or tostring(installed))
+		Logging.info("[VTSZ-NUT] MiniMap+ found but its internals differ (%s), minimap overlay integration skipped", ok and "missing function or environment" or tostring(installed))
 	end
 end
