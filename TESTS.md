@@ -283,8 +283,8 @@ Az alábbi OM-értékek valós idejűek (VDLUFA); a játékban az OM `timeScale`
 
 ## 17. MiniMap+ kompatibilitás (FS25_minimapPlus, nem kötelező)
 - [ ] 17.1 MiniMap+ nélkül: viselkedés változatlan, log.txt tiszta (csak devInfo sor)
-- [ ] 17.2 MiniMap+ mellett: log "MiniMap+ found: P / K / OM added", Alt+9 körben a PF oldalak után P, K, OM, majd "nincs overlay"
-- [ ] 17.3 Ctrl+9 visszafelé: nincs overlay › OM › K › P › utolsó MiniMap+ oldal
-- [ ] 17.4 Kerek, négyzet és nagy minimap: réteg, felirat és jelmagyarázat látszik; zoom (Shift+9) működik
-- [ ] 17.5 Mentés/betöltés: a kiválasztott P/K/OM oldal megmarad
+- [x] 17.2 MiniMap+ mellett: log "MiniMap+ found: P / K / OM added", Alt+9 körben a PF oldalak után P, K, OM, majd "nincs overlay"
+- [x] 17.3 Ctrl+9 visszafelé: nincs overlay › OM › K › P › utolsó MiniMap+ oldal
+- [x] 17.4 Kerek, négyzet és nagy minimap: réteg, felirat és jelmagyarázat látszik; zoom (Shift+9) működik
+- [x] 17.5 Mentés/betöltés: a kiválasztott P/K/OM oldal megmarad
 - [ ] 17.6 Multiplayer kliens, Courseplay mellett: nincs hiba a log.txt-ben

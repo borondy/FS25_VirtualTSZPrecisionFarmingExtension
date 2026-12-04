@@ -2,7 +2,7 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
-## Unreleased
+## 1.0.3.0 (2026-12-04)
 
 - Optional MiniMap+ (FS25_minimapPlus) support: the P2O5, K2O and OM maps join its overlay cycle (`Alt + 9` / `Ctrl + 9`), after the Precision Farming pages. MiniMap+ is not required and none of its files are changed; without it nothing happens. Not yet tried in game.
 
@@ -45,6 +45,10 @@ First stable release.
 - Documentation: full player wiki in English and Hungarian.
 
 ---
+
+## 1.0.3.0 (2026-12-04) – magyar
+
+- Opcionális MiniMap+ (FS25_minimapPlus) támogatás: a P2O5, K2O és OM térképek bekerülnek az overlay-körbe (`Alt + 9` / `Ctrl + 9`), a Precision Farming oldalak után. A MiniMap+ nem kötelező, a fájljait nem módosítjuk; nélküle nem történik semmi. Játékban még nem próbáltuk.
 
 ## 1.0.2.1 (2026-12-02) – magyar
 
