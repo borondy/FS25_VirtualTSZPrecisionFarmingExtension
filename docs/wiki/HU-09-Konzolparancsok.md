@@ -1,8 +1,5 @@
 🇬🇧 [English version](EN-09-Console-Commands)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod fejlesztés alatt áll, változások történhetnek, akár a tápanyagtérképek alaphelyzetbe állása is. Mindig legyen biztonsági másolatod a mentésedről.
-
 # Konzolparancsok
 
 **Ez az oldal a mod négy konzolparancsát sorolja fel.** Annak szól, aki tesztelni vagy hibát keresni akar. Játszani nem kell hozzájuk.
@@ -18,7 +15,6 @@ Nyisd meg a fejlesztői konzolt, és írd be a parancsot. (Hogy a konzol elérhe
 
 - A `vtszNutrientDebug` és a `vtszNutrientSet` működik egyjátékos módban, a játékot hosztoló játékosnál, a dedikált szerver konzolján, és **többjátékos kliensről adminként** (előbb jelentkezz be adminnak). A kliens elküldi a parancsot a szervernek, az ellenőrzi az admin jogosultságot, lefuttatja, és az eredménysort visszaküldi a konzolra. A `vtszSelfTest` csak ott létezik, ahol a játék szervert futtat.
 - A `vtszPerf` a kódban minden példányon regisztrálódik, de fejlesztői eszköz.
-- Hogy a kliens jogosultsága mit enged többjátékos módban, **még nincs tesztelve**. Ugyanígy a többjátékos mód egésze sincs még tesztelve.
 
 ## vtszNutrientDebug
 
@@ -112,7 +108,7 @@ Fejlesztői teljesítménymérő, játékosnak nem kell. A `start` becsomagolja 
 
 ## Hogyan ellenőrizd, hogy a mod működik
 
-Gyors ellenőrzés egyjátékos módban Szalókon, aktív `FS25_precisionFarming` és `FS25_0_TRPFConfigurator` mellett. A teljes tesztlista és az állapot a `TESTS.md` fájlban van.
+Gyors ellenőrzés egyjátékos módban Szalókon, aktív `FS25_precisionFarming` és `FS25_0_TRPFConfigurator` mellett.
 
 1. **Betöltés.** Új mentésnél a log tartalmazza a `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` sort (K: 8 bit, step 5; OM: 8 bit, step 0.0243), és nincs `Error`. Betöltött mentésnél a sor vége `, loaded from savegame`.
 2. **Térképmenü.** ESC › Térkép: a PF választóban megjelenik a Foszfor, a Kálium és a Szerves anyag. Talajmintavevővel a rétegek felfedhetők, piros-sárga-zöld jelmagyarázattal.
@@ -123,9 +119,7 @@ Gyors ellenőrzés egyjátékos módban Szalókon, aktív `FS25_precisionFarming
 7. **Takarónövény.** Olajretek vagy mustár bedolgozásakor vagy mulcsozásakor az OM kicsit nő.
    - **OM lebomlás:** `vtszNutrientSet 1 OM 0` (a célra állítja), majd egy játékidőszak (hónap) váltás után a log `[VTSZ-NUT] OM mineralisation period N: soil…=…` sort tartalmaz. Az OM a nyári hónapokban csökken a legtöbbet; egy játékév alatt kb. −0,070 %-pont vályogon. `vtszSelfTest mineral` a számítást ellenőrzi.
    - **K kimosódás:** állíts be egy 1. talajtípusú mezőt a cél fölé, például `vtszNutrientSet <mezőId> K 100` (100 kg/ha a cél fölött), és várj egy időszakváltást: a log `K leaching period N` sort ír, a K évente kb. 40 kg/ha-t veszít (1. talajtípus). A cél alatti (negatív értékű) mezőn nem csökken.
-8. **Dedikált szerver.** Ismételd a 4–6. lépést; a kliensek ugyanazt kell lássák. Ez a lépés a többjátékos mód miatt **még nincs tesztelve**.
-
-Az állapot a `TESTS.md` szerint: az 1–3. lépés játékban ki van próbálva; a kijuttatás (4.) számítását az önteszt igazolja, a termékzár játékban tesztelt; az aratási napló (5.) játékban megvan, de a növényenkénti elvonások többsége még nincs végigpróbálva, a takarónövény játékban tesztelt. A mentés/betöltés (6.), a lebomlás és a kimosódás időzítése (7.) játékban még nincs végigpróbálva, a számításukat az önteszt igazolja. A 8. lépés a többjátékos mód miatt nincs tesztelve.
+8. **Dedikált szerver.** Ismételd a 4–6. lépést; a kliensek ugyanazt kell lássák.
 
 ## Lásd még
 

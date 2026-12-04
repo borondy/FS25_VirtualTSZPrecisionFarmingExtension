@@ -1,8 +1,5 @@
 🇭🇺 [Magyar változat](HU-03-Kalium)
 
-> [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable and changes may come. Always keep a backup of your savegame.
-
 # Potassium (K₂O)
 
 ## In one paragraph
@@ -54,8 +51,6 @@ The factor depends on how far the actual K is below or above the soil type targe
 Example: on loam the map shows −135 (605 kg/ha in the soil, target 740). The factor is about 0.93, whatever crop is on the field. The field info row says `-135 kg/ha K2O`.
 
 The mild penalty above the target (0.97 at +400 kg, 0.95 at +600 kg) is a game-balance rule with a small real basis: a lot of K hinders magnesium uptake. The size is an estimate; there is no measured data behind it.
-
-Status: `vtszSelfTest` checks the factors at calculation level. The harvest yield factor and the distance display have not been tried in game yet.
 
 ## What lowers it
 
@@ -131,8 +126,6 @@ K **at or above the soil type target** (0 or more on the map) slowly leaches awa
 
 The loss is spread over the year: more in the wet, cool months (early spring, late autumn, winter), least in July and August. The value is per game year, and `timeScale` does not multiply it (that only applies to organic matter). The VirtualTSZ server runs about 6 game years per real-time year, so the soil loses 6 times this much K per real-time year.
 
-Status: `vtszSelfTest` checks the leaching calculation, but we have not tried it in game yet. Phosphorus does not leach.
-
 ## How can I improve it
 
 Amounts are per 1000 l of product (K₂O). The mod works out the nutrient from the litres you apply.
@@ -156,7 +149,7 @@ The base-game solid fertiliser (FERTILIZER) gives **nitrogen only** by default, 
 Per hectare: 25,000 l of slurry gives about +125 kg K₂O, 20,000 l of manure about +84 kg. The default rate of potassium chloride is 230 l/ha (about 152 kg K₂O). For prices, rates and the automatic rate, see [Products and application](EN-05-Products-and-Application).
 
 > [!NOTE]
-> PF's own automatic rate only handles nitrogen. The mod works out an automatic rate for potassium (and phosphorus) too, see [Products and application](EN-05-Products-and-Application). We have not tested the rate keys in game yet.
+> PF's own automatic rate only handles nitrogen. The mod works out an automatic rate for potassium (and phosphorus) too, see [Products and application](EN-05-Products-and-Application).
 
 ## How to see it
 
@@ -168,13 +161,11 @@ Per hectare: 25,000 l of slurry gives about +125 kg K₂O, 20,000 l of manure ab
 
 ![Field info box with the Potassium (K2O) line](images/field-info.jpg)
 
-Tried in game (single player) in the earlier, absolute version: the layer in the PF selector, soil sampling, the legend and the field info lines. The distance display in the field info row is new and not yet checked in game, and neither is the K effect in the "expected yield" line of the field info box.
-
 ## Special rules
 
 ### Same target for every crop
 
-The target does not depend on the crop. Before a crop that takes a lot out (silage maize, sugar beet, potatoes), look at how far the map is below 0 and plan for the removal of the harvest from the table above. The mod's help page lists the removal of every crop per harvest, with baled straw and forage harvest totals where they differ (ESC › Help › VirtualTSZ nutrients). We have not checked the help page in game yet.
+The target does not depend on the crop. Before a crop that takes a lot out (silage maize, sugar beet, potatoes), look at how far the map is below 0 and plan for the removal of the harvest from the table above. The mod's help page lists the removal of every crop per harvest, with baled straw and forage harvest totals where they differ (ESC › Help › VirtualTSZ nutrients).
 
 ### Chloride in potassium chloride
 

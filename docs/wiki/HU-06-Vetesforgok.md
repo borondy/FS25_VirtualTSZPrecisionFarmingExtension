@@ -1,8 +1,5 @@
 🇬🇧 [English version](EN-06-Crop-Rotations)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
-
 # Vetésforgók
 
 **Öt kiszámolt vetésforgó mutatja meg, merre viszi a foszfort, a káliumot és a szerves anyagot a gazdálkodásod, évekkel előre.**
@@ -25,7 +22,7 @@
 | D | tehenészet, silóforgó, trágya minden silókukorica után | 6 év |
 | E | tehenészet, mint D, de lucernás szünettel | 8 év |
 
-Ezek **szimulációk tipikus hozamokkal**, nem játékbeli mérések. Egy lehetséges gazdálkodást mutatnak, nem az egyetlen jót: az adagokból azt tanulod meg, mire figyelj, nem kell lemásolnod őket. A számok szabályait (elvonás, lebomlás, hozamtényező) a `vtszSelfTest` konzolparancs számítási szinten ellenőrzi.
+Ezek **szimulációk tipikus hozamokkal**, nem játékbeli mérések. Egy lehetséges gazdálkodást mutatnak, nem az egyetlen jót: az adagokból azt tanulod meg, mire figyelj, nem kell lemásolnod őket.
 
 A képeken négy sáv van egymás alatt: nitrogén, foszfor, kálium és szerves anyag.
 
@@ -455,13 +452,6 @@ A példák növényeinek **%-pont/ha** OM-változása egy betakarításkor, tipi
 <!-- /gen:omtable -->
 
 Mit jelent ez a gyakorlatban: egy silókukorica-betakarítás ugyanannyit visz el (−0,070), amennyit egy szemes kukorica szára vagy az aprított árpaszalma visszaad (+0,068, +0,067). A szecskázás és a kasza a gabonánál mindent levisz a földről, ezért az árpánál és a búzánál itt −0,035 van az aprított szalma +0,067, illetve +0,088 értéke helyett. Ha a hozam a tipikus fölött vagy alatt van, az OM-változás a hozameltérésnek csak a felét követi. `timeScale` 1-gyel minden érték hatod akkora (a valós éves érték).
-
-## Számold ki te is
-
-A szimulációt magad is lefuttathatod (kell hozzá a Python 3 és a tároló):
-
-- `python tools/rotation_sim/gen.py --wiki`: újraépíti a képeket és a táblázatokat.
-- `python tools/rotation_sim/check_config.py`: összeveti a szimulációt a configgal. Amíg a Szalók térkép nem frissül, 4 `N MISMATCH` sort ír (a repce, a napraforgó, a silókukorica és a kukorica nitrogéncélja).
 
 További részletek: [Technikai részletek](HU-08-Technikai-reszletek).
 

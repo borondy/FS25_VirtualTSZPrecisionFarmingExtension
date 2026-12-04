@@ -1,8 +1,5 @@
 🇬🇧 [English version](EN-08-Technical-Details)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod fejlesztés alatt áll, változások történhetnek, akár a tápanyagtérképek alaphelyzetbe állása is. Mindig legyen biztonsági másolatod a mentésedről.
-
 # Technikai részletek
 
 **Ez az oldal azt magyarázza, miért viselkedik úgy a mod, ahogy látod.** Térképkészítőknek és a logot olvasóknak szól. Játszani nem kell hozzá.
@@ -42,13 +39,13 @@ A három tápanyagtérkép **mérete mindig a Precision Farming talajtérképén
 Egy pixel **termékenként csak egyszer változik egy menetben**. Így nem duplázódik a kijuttatás, ha kétszer mész át ugyanazon a soron.
 
 - A pixel zárt, ha a talajon van permetezési típus (spray type réteg), **és** az utolsó kijuttatott termék ugyanaz volt.
-- A zárat a **talajművelés, a vetés vagy az aratás** oldja fel (játékban tesztelve). Addig ugyanaz a termék másodszor nem módosítja a P, K és OM térképet.
+- A zárat a **talajművelés, a vetés vagy az aratás** oldja fel. Addig ugyanaz a termék másodszor nem módosítja a P, K és OM térképet.
 - Két **különböző** termék egymás után mindkettő számít a mod saját (P, K, OM) térképein.
 - Az alapjáték minden bolti terméket ugyanazzal a `FERTILIZER` talajtípussal jelöl, ezért a mod pixelenként tárolja az utolsó terméket is, egy 5 bites térképen (`vtsz_productMap.grle`, a mentéssel együtt, csak a szerveren). Ez legfeljebb **31 terméket** tud megkülönböztetni; ennél többre hibasor kerül a logba.
 - **Termék felvétele vagy törlése eltolja a termékazonosítókat** (a termékek név szerint rendezett sorszáma számít). A mentett térkép a régi azonosítókat tartalmazza, ezért egy menetre a zár tévedhet: egy pixel eggyel több vagy kevesebb kijuttatást kaphat. Új termék hozzáadása után ezt ne tévesszd össze hibával.
 
 > [!NOTE]
-> **Ismert korlát (szándékos): a Precision Farming nitrogéntérképe más szabály szerint zár.** A PF N térképe a talaj spray típusa szerint zár, és a bolti termékek ugyanazt a `FERTILIZER` típust használják. Ha két különböző, nitrogént tartalmazó terméket szórsz egymás után **talajművelés nélkül**, a második termék nitrogénje várhatóan nem kerül a PF N térképére. A P, K és OM ettől még mindkét terméknél rendben számít. Külön talajtípus minden termékhez sokat rontana a futásteljesítményen, ezért nem oldottuk meg. A [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) mod leírása szerint a `clearFertilizerState [mezőId]` admin parancsa törli a mező műtrágya-permetezési típusát, és ezzel a mod saját zárát is oldja (multiplayerben csak admin használhatja). Magát a cleaner modot ezen az oldalon nem teszteltük.
+> **Ismert korlát (szándékos): a Precision Farming nitrogéntérképe más szabály szerint zár.** A PF N térképe a talaj spray típusa szerint zár, és a bolti termékek ugyanazt a `FERTILIZER` típust használják. Ha két különböző, nitrogént tartalmazó terméket szórsz egymás után **talajművelés nélkül**, a második termék nitrogénje várhatóan nem kerül a PF N térképére. A P, K és OM ettől még mindkét terméknél rendben számít. Külön talajtípus minden termékhez sokat rontana a futásteljesítményen, ezért nem oldottuk meg. A [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) mod leírása szerint a `clearFertilizerState [mezőId]` admin parancsa törli a mező műtrágya-permetezési típusát, és ezzel a mod saját zárát is oldja (multiplayerben csak admin használhatja).
 
 ## Véletlen kerekítés (miért térnek el a pixelek)
 
@@ -109,7 +106,7 @@ Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamté
 - Mindhárom sor a **céltól való távolságot** mutatja: P és K `%+d kg/ha`, például `-100 kg/ha K2O`, OM `%+.2f %`, például −0,32 %.
 - A P sora is egyetlen szám. A pH nem változtatja, de a sor színében és a hozamtényezőben benne van; az automatikus mennyiség az egyszerű távolságot használja, a pH-t nem. Az OM soránál sincs második szám. Ha a kurzor alatt nincs növény vagy talajtípus, a sor csak az aktuális értéket mutatja.
 - **A felfedetlen (nem mintavételezett) talajt csak a felület rejti el**: a mezőinfó, a térkép és az automatikus mennyiség nem lát belőle semmit. A kijuttatás, az aratás és a hozamtényező mindig a **valós értékkel** számol, mintavétel nélkül is.
-- A mod nem ír saját hozamadatot a PF mezőinfó dobozába (a PF ott csak N-adatot kezel). A tényező ettől még eljut a mezőinfó „várható hozam" sorába; ezt a sort játékban még nem ellenőriztük.
+- A mod nem ír saját hozamadatot a PF mezőinfó dobozába (a PF ott csak N-adatot kezel). A tényező ettől még eljut a mezőinfó „várható hozam" sorába.
 
 ## Minitérkép
 
@@ -119,7 +116,6 @@ Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamté
 - A réteget az irányított jármű láncának **első, termékkel teli permetezője** választja, **mezőn**. Lapozás után 3 másodpercig „Minitérkép réteg: …" üzenet látszik.
 - Szórás közben a minitérkép a mod rétegét tartja, nem ugrál vissza a PF N vagy pH rétegére. Mezőről kilépve vagy a permetező lecsatolásakor a rétegek felszabadulnak.
 - Ez kliens oldali: a minitérkép és a HUD a saját gépeden működik.
-- Állapot: a réteg követi a terméket (hígtrágyás szórásnál játékban tesztelve). A minitérkép többi viselkedése, köztük az ismert hiba (NPK 8-24-24 és Élesztővinasz szórásakor a térkép ne váltogasson N és más réteg között), még nincs lefuttatva.
 
 ## Havi folyamatok: lebomlás, kimosódás, nitrogén-felszabadulás
 
@@ -136,15 +132,11 @@ Ezek **játékidőszakonként (havonta)**, a hónapváltáskor futnak le, **csak
 - A lebomlás, a kimosódás és a nitrogén-felszabadulás a `balance removalScale` értékével skálázódik; a lebomlás ezen felül az OM `timeScale` értékével (alap 6, a VirtualTSZ szerveren kb. 6 játékév telik el egy valós év alatt). A nitrogén játékévenként számol, nem skálázódik `timeScale`-lel.
 - A számok és a háttér a [Szerves anyag](HU-04-Szerves-anyag) és a [Kálium](HU-03-Kalium) oldalon vannak.
 - A log sorai, ha figyeled őket: `OM mineralisation period N: …`, `K leaching period N: …`, `OM nitrogen release into the N map: …`.
-- Állapot: a lebomlás és a nitrogén-felszabadulás számítását az önteszt (`vtszSelfTest mineral`) igazolja. A játékbeli időzítés (a log sorai, az éves csökkenés, az N térkép növekedése) még nincs végigtesztelve.
 
 ## Többjátékos mód és szinkron
 
-> [!WARNING]
-> **A többjátékos mód még nincs tesztelve** (lásd `TESTS.md`). A mod úgy van megírva, hogy működjön, de játékbeli bizonyíték még nincs rá. Ami itt áll, az a kódból olvasott működés.
-
 - **Számítás a szerveren:** kijuttatás, aratás, takarónövény-bedolgozás, lebomlás, kimosódás és nitrogén-felszabadulás csak a szerveren fut. A termékzár térképe is csak a szerveren él.
-- **Térképek szinkronja:** a P, K és OM térképet a PF saját térképszinkronizálója viszi a kliensekhez. A késői csatlakozó ugyanazt kell hogy lássa; ez még nincs tesztelve.
+- **Térképek szinkronja:** a P, K és OM térképet a PF saját térképszinkronizálója viszi a kliensekhez. A késői csatlakozó ugyanazt kell hogy lássa.
 - **Szóróbeállítások:** két saját üzenet szinkronizál. A `VtszSprayerRateEvent` az N nélküli termékek kijuttatási mennyiségét viszi (l/ha). A `VtszSprayerAutoEvent` az automatikus mennyiség be/ki állapotát és az alap tápanyagot viszi. Késői csatlakozónál ezek a szóró állapotával együtt mennek át.
 - **Kliens oldalon marad:** a HUD és a minitérkép-réteg.
 - **A mennyiség nincs mentve:** mentés és betöltés után a szóró visszaáll a termék alapértelmezett mennyiségére (szándékos).
@@ -164,7 +156,6 @@ A mentési mappában (a `.grle` fájlok):
 - A nem 5 bites térkép fájlnevében szerepel a bitmélység. A P és K térkép korábban 5 bites volt (`vtsz_pMap.grle`, `vtsz_kMap.grle`), az új relatív változat 8 bites. A régi fájlt a mod nem tölti be, ezért a korábbi mentésben a P és K a kezdőértékekről indul újra. Ha egy térképnél megváltoztatják a bitmélységet (térképkészítői beállítás), **új térkép indul a kezdőértékekből**, a régi fájl figyelmen kívül marad. Lásd a [Térképkészítőknek](HU-07-Terkepkeszitoknek) oldalt.
 - Ha a mentett térkép mérete eltér a PF talajtérképétől, a mod figyelmeztet, és a kezdőértékekből újraépíti.
 - Új mentésnél (vagy ha a mod egy meglévő mentéshez kerül) a térkép a kezdőértékekből indul, talajtípusonként 4 zajszinttel.
-- A mod eltávolításának és a fájlok sérülésének kezelése még nincs tesztelve.
 
 ## Lásd még
 

@@ -1,8 +1,5 @@
 🇭🇺 [Magyar változat](HU-08-Technikai-reszletek)
 
-> [!WARNING]
-> **In development (v0.1, testing).** The mod is still being built and may change, even reset the nutrient maps. Always keep a backup of your savegame.
-
 # Technical details
 
 **This page explains why the mod behaves the way you see it.** It is for map makers and anyone reading the log. You do not need it to play.
@@ -41,13 +38,13 @@ The size of the three nutrient maps **always follows the size of the Precision F
 A pixel changes **only once per product in one pass**. That is what stops a double application when you drive the same row twice.
 
 - A pixel is locked if the ground has a spray type (the spray type layer) **and** the last product applied there was the same one.
-- The lock is released by **tillage, sowing or harvest** (tested in game). Until then the same product does not change the P, K and OM maps a second time.
+- The lock is released by **tillage, sowing or harvest**. Until then the same product does not change the P, K and OM maps a second time.
 - Two **different** products one after the other both count on the mod's own (P, K, OM) maps.
 - The base game marks every shop product with the same `FERTILIZER` spray type, so the mod also stores the last product per pixel, in a 5-bit map (`vtsz_productMap.grle`, saved with the savegame, server only). It can tell **31 products** apart; more than that writes an error line to the log.
 - **Adding or removing a product shifts the product IDs** (the rank of the product names, sorted by name). The saved map holds the old IDs, so for one pass the lock can be wrong: a pixel may get one application too many or too few. Do not mistake this for a bug after you add a product.
 
 > [!NOTE]
-> **Known limitation (deliberate): the Precision Farming nitrogen map locks by a different rule.** The PF N map locks by the ground spray type, and the shop products all use the same `FERTILIZER` type. If you spread two different products that contain nitrogen one after the other **without tilling in between**, the second product's nitrogen is expected not to reach the PF N map. P, K and OM still count correctly for both. A separate spray type per product would cost a lot of performance, so we did not solve it. According to the description of the [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) mod, its admin command `clearFertilizerState [fieldId]` clears the field's fertiliser spray type and also releases this mod's lock (in multiplayer only an admin can use it). This page has not tested the cleaner mod itself.
+> **Known limitation (deliberate): the Precision Farming nitrogen map locks by a different rule.** The PF N map locks by the ground spray type, and the shop products all use the same `FERTILIZER` type. If you spread two different products that contain nitrogen one after the other **without tilling in between**, the second product's nitrogen is expected not to reach the PF N map. P, K and OM still count correctly for both. A separate spray type per product would cost a lot of performance, so we did not solve it. According to the description of the [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) mod, its admin command `clearFertilizerState [fieldId]` clears the field's fertiliser spray type and also releases this mod's lock (in multiplayer only an admin can use it).
 
 ## Random rounding (why pixels differ)
 
@@ -108,7 +105,7 @@ A harvest does three things: it removes from the map, it works out the **yield f
 - The P and K lines show the **distance from the soil type target** (`%+d kg/ha`, for example −100 kg/ha K₂O). Both rows show one number only. The pH does not change it, but the line colour and the yield factor include it; the automatic rate uses the plain distance and ignores the pH. The OM line shows the **distance from the target** (`%+.2f %`, for example −0.32 %). If there is no crop or soil type under the cursor, the line shows only the current value.
 - The map shows the soil only. The K target is the soil type target for every crop; the pH effect on P lives in the yield factor, the line colour and the "low availability (pH)" text.
 - **Unsampled (uncovered) soil is only hidden in the interface**: the field info box, the map and the automatic rate see nothing of it. Application, harvest and the yield factor always use the **real value**, sampled or not.
-- The mod does not write its own yield data into the PF field info box (PF handles only nitrogen data there). The factor still reaches the "expected yield" line of the info box; that line has not been checked in game yet.
+- The mod does not write its own yield data into the PF field info box (PF handles only nitrogen data there). The factor still reaches the "expected yield" line of the info box.
 
 ## Minimap
 
@@ -118,7 +115,6 @@ A harvest does three things: it removes from the map, it works out the **yield f
 - The layer is chosen by the **first sprayer in the controlled vehicle chain that holds a product**, **on a field**. After paging, a "Minimap layer: …" message shows for 3 seconds.
 - While you spread, the minimap keeps the mod's layer instead of flickering back to PF's N or pH layer. The layers are released when you leave the field or detach the sprayer.
 - This is client side: the minimap and the HUD work on your own machine.
-- Status: the layer follows the product (tested in game while spreading slurry). The rest of the minimap behaviour, including the known issue (when spreading NPK 8-24-24 or Yeast vinasse the map should not switch back and forth between N and another layer), have not been run yet.
 
 ## Monthly processes: decomposition, leaching, nitrogen release
 
@@ -135,15 +131,11 @@ These run **once per game period (month)**, at the period change, **on the serve
 - Decomposition, leaching and nitrogen release are scaled by `balance removalScale`; decomposition is also scaled by the OM `timeScale` (default 6, because about 6 game years pass per real year on the VirtualTSZ server). Nitrogen is counted per game year and is not scaled by `timeScale`.
 - Numbers and background are on the [Organic matter](EN-04-Organic-Matter) and [Potassium](EN-03-Potassium) pages.
 - Log lines to look for: `OM mineralisation period N: …`, `K leaching period N: …`, `OM nitrogen release into the N map: …`.
-- Status: the self-test (`vtszSelfTest mineral`) confirms the calculation of decomposition and nitrogen release. The in-game timing (the log lines, the yearly drop, the growth of the N map) has not been fully tested yet.
 
 ## Multiplayer and sync
 
-> [!WARNING]
-> **Multiplayer is not tested yet** (see `TESTS.md`). The mod is written to work, but there is no in-game proof. What follows is behaviour read from the code.
-
 - **Calculated on the server:** application, harvest, catch crop incorporation, decomposition, leaching and nitrogen release run on the server only. The product lock map exists only on the server.
-- **Map sync:** the P, K and OM maps are sent to clients by PF's own map syncer. A late-joining client should see the same map; this is untested.
+- **Map sync:** the P, K and OM maps are sent to clients by PF's own map syncer. A late-joining client should see the same map.
 - **Sprayer settings:** two of the mod's own messages sync. `VtszSprayerRateEvent` carries the application rate (l/ha) for products without nitrogen. `VtszSprayerAutoEvent` carries the automatic rate on/off state and the base nutrient. For a late joiner they travel with the sprayer's state.
 - **Stays on the client:** the HUD and the minimap layer.
 - **The rate is not saved:** after saving and loading, a sprayer returns to the product's default rate (deliberate).
@@ -164,7 +156,6 @@ In the savegame folder (the `.grle` files):
 - Earlier versions stored P and K as absolute values at 5 bit (`vtsz_pMap.grle`, `vtsz_kMap.grle`). With the relative maps those files are ignored, and a savegame from an older version starts P and K again from the starting values. Organic matter is not affected.
 - If the saved map has a different size from the PF soil map, the mod warns and rebuilds it from the starting values.
 - On a new savegame (or when the mod is added to an existing one) the map starts from the starting values, with 4 noise levels per soil type.
-- Removing the mod, and damaged or missing files, have not been tested yet.
 
 ## See also
 

@@ -1,7 +1,7 @@
 🇬🇧 [English version](EN-01-Getting-Started)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1).** Változások történhetnek, és a tápanyagtérképek alaphelyzetbe állhatnak. Mindig legyen biztonsági másolatod a mentésedről.
+> [!NOTE]
+> Mindig készíts biztonsági másolatot a mentésedről, mielőtt a mod új verzióját kipróbálod.
 
 # Első lépések
 
@@ -11,19 +11,18 @@
 - Új mentésen a térképek a talajtípus kezdőértékeiről indulnak.
 - A rétegeket talajmintavétel után látod a térképmenüben és a mezőinfóban.
 - A mezőinfó színe megmondja, mennyit ront a termésen az adott tápanyag.
-- A mentés és a betöltés a játékban még nincs tesztelve.
 - Folytasd itt: [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas)
 
 ## Telepítés
 
-1. Töltsd le a modot: https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
+1. Töltsd le a modot: [GitHub releases](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases)
 2. Tedd a zip fájlt a játék `mods` mappájába. Ne csomagold ki.
 3. Kapcsold be a mentésed mod-listáján a modot **és a két előfeltételét**:
    - Precision Farming DLC (`FS25_precisionFarming`)
    - [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`)
 4. Dedikált szerveren a zipet a szerverre **és minden kliensre** fel kell tenni, ahogy a Precision Farmingot is.
 
-Más térképen a mod elvileg működik, de nem teszteltük. Lásd: [Térképkészítőknek](HU-07-Terkepkeszitoknek).
+Térképkészítőknek lásd: [Térképkészítőknek](HU-07-Terkepkeszitoknek).
 
 ## Mi történik az első indításkor
 
@@ -31,7 +30,7 @@ A mod három új térképet hoz létre (foszfor, kálium, szerves anyag), a Prec
 
 - **Új mentésen** a három térkép a kezdőértékekből indul.
 - **Meglévő mentésen**, amelyben a mod még nem járt, ugyanez történik: a mod nem talál mentett térképet, ezért a kezdőértékekből készíti el őket. A mentésed addigi története (korábbi betakarítások, trágyázás) nem számít bele. A mező úgy indul, mintha most kezdődne a mod.
-- **Már használt mentésen** a mod a mentett térképeket tölti be (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`). A foszfor és a kálium régi, 5 bites térképfájlját (`vtsz_pMap.grle`, `vtsz_kMap.grle`) a mod nem tölti be, ezért az ilyen mentésben a P és K újra a kezdőértékekről indul. A mentés és a betöltés a játékban még **nincs tesztelve** (egyjátékos módban és multiplayerben sem).
+- **Már használt mentésen** a mod a mentett térképeket tölti be (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`). A foszfor és a kálium régi, 5 bites térképfájlját (`vtsz_pMap.grle`, `vtsz_kMap.grle`) a mod nem tölti be, ezért az ilyen mentésben a P és K újra a kezdőértékekről indul.
 
 Ha azt akarod tudni, betöltődött-e a mod, keresd a `[VTSZ-NUT]` sorokat a `log.txt`-ben (a játék felhasználói mappájában):
 
@@ -54,7 +53,7 @@ A három réteg addig rejtve marad, amíg nem veszel talajmintát, ugyanúgy, mi
 
 Nyisd meg az ESC menü Térkép oldalát, és válaszd ki a Precision Farming rétegválasztójában a **P2O5**, **K2O** vagy **SzA** (szerves anyag) réteget. A három bejegyzés a Vetőmag-mennyiség után áll. A jelmagyarázat minden sora a sáv felső határát és a hozam hozzávetőleges változását mutatja, például `-80 kg/ha  -4 %`. **A százalék a sáv közepén érvényes érték, nem a sáv minimuma vagy maximuma**: a sáv szélén álló mező kicsit többet vagy kevesebbet veszít. Növény- és pH-korrekció nélkül számol; a pontos értéket a mezőinfó mutatja.
 
-![Képernyőkép hamarosan: PF térképmenü, a Foszfor, Kálium és Szerves anyag bejegyzéssel a réteg-választóban](images/placeholder-getting-started-map-menu.jpg)
+![PF térképmenü, a Foszfor, Kálium és Szerves anyag bejegyzéssel a réteg-választóban](images/getting-started-map-menu.jpg)
 
 A színek piros-sárga-zöld átmenetet adnak: piros a kevés, zöld a sok. Színtévesztő módban a játék a Precision Farming saját színtévesztő átmenetét használja. A jelmagyarázat ablaka rétegenként ennyit mutat:
 
@@ -62,9 +61,9 @@ A színek piros-sárga-zöld átmenetet adnak: piros a kevés, zöld a sok. Szí
 |---|---|
 | Foszfor | −300 … +100 kg/ha P₂O₅ a céltól |
 | Kálium | −600 … +300 kg/ha K₂O a céltól (+200-ig zöld, csak fölötte kék, ahol a túltrágyázás már hozamot visz) |
-| Szerves anyag | −1,4 … +0,2 %-pont a céltól (mind a négy talajtípuson játékban még nincs ellenőrizve) |
+| Szerves anyag | −1,4 … +0,2 %-pont a céltól |
 
-**Mindhárom térkép relatív**: nem a talaj tartalmát mutatja, hanem azt, hogy a talajtípus célértékétől mennyire vagy távol. A **0 minden talajtípuson a célérték**, a **mínusz hiány**, a **plusz többlet**. A piros a mély hiányt jelzi. (A szerves anyagnál a kb. −0,6-nál lévő sárga és a kb. −1,2-nél lévő piros játékban még nincs ellenőrizve.) Így a színek ugyanazt jelentik agyagos homokon és iszapos agyagon is. A foszfor és a kálium relatív térképe az új változatban játékban még nincs végigpróbálva. Részletek: [Foszfor](HU-02-Foszfor), [Kálium](HU-03-Kalium), [Szerves anyag](HU-04-Szerves-anyag).
+**Mindhárom térkép relatív**: nem a talaj tartalmát mutatja, hanem azt, hogy a talajtípus célértékétől mennyire vagy távol. A **0 minden talajtípuson a célérték**, a **mínusz hiány**, a **plusz többlet**. A piros a mély hiányt jelzi. Így a színek ugyanazt jelentik agyagos homokon és iszapos agyagon is. Részletek: [Foszfor](HU-02-Foszfor), [Kálium](HU-03-Kalium), [Szerves anyag](HU-04-Szerves-anyag).
 
 > [!NOTE]
 > A térkép csak a **talaj** állapotát mutatja. A kálium célja minden növénynél ugyanaz. A foszfornál a savanyú vagy lúgos talaj csökkenti a hozamtényezőt, ezt a sor színe és a mezőinfó szövege mutatja (lásd lent).

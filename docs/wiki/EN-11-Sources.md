@@ -1,15 +1,12 @@
 🇭🇺 [Magyar változat](HU-11-Forrasok)
 
-> [!WARNING]
-> **In development (v0.1, testing).** The mod is still being built and may change, even reset the nutrient maps. Always keep a backup of your savegame.
-
 # Sources
 
 **This page shows where the mod's numbers come from.** It is for anyone who wants to check them.
 
 They are simplified for the game, so values are **estimates (±20–30 %)** unless marked otherwise. **(E)** marks an estimate without a source. The Hungarian manure and removal tables (Nitrát kézikönyv, 59/2008 FVM, Műtrágyázási irányelvek) were not available, so German values are used.
 
-The titles below come from the mod's own source notes. We add a link only where we have a real, stable address. No source URLs have been collected yet, so the entries below are titles only.
+The titles below come from the mod's own source notes. We add a link only where we have a real, stable address.
 
 ## Humus and organic matter
 

@@ -8,7 +8,6 @@
 **In short:**
 - Here you find what the mod does **not** do, and answers to the most common questions.
 - Numbers are estimates (±20–30 %) unless marked otherwise.
-- Several things are not tested yet (multiplayer, adding and removing the mod).
 - Sources: [Sources](EN-11-Sources).
 
 **Quick guide**
@@ -66,13 +65,13 @@ The product IDs shift, and the saved product lock holds the old IDs. One pass ma
 ## Savegame, multiplayer, other maps
 
 ### Will it break my savegame?
-Not likely, but we cannot rule it out. The mod writes its own map files into the savegame folder (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`, `vtsz_productMap.grle`) and affects yield. Phosphorus and potassium used to be stored in a different format (`vtsz_pMap.grle`, `vtsz_kMap.grle`); a savegame from such an older version starts the P and K maps again from the starting values. Adding the mod to an existing savegame and removing it again are not tested yet. A later version may reset the maps. Do not use it on a valuable savegame without a backup.
+Not likely, but we cannot rule it out. The mod writes its own map files into the savegame folder (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`, `vtsz_productMap.grle`) and affects yield. Phosphorus and potassium used to be stored in a different format (`vtsz_pMap.grle`, `vtsz_kMap.grle`); a savegame from such an older version starts the P and K maps again from the starting values. A later version may reset the maps. Do not use it on a valuable savegame without a backup.
 
 ### Does it work in multiplayer?
-By design yes: only the server calculates and clients see the same maps. According to `TESTS.md` this has not been checked in game yet, and client permissions for console commands are untested too. Expect bugs.
+By design yes: only the server calculates and clients see the same maps.
 
 ### Can I use it on another map?
-In principle yes, but we have not tried another map yet. The mod takes the map size from the PF soil map and skips unknown crops and products. Values tuned for Szalók (targets, 3 cuts per year) need a review: [For map makers](EN-07-For-Map-Makers).
+In principle yes. The mod takes the map size from the PF soil map and skips unknown crops and products. Values tuned for Szalók (targets, 3 cuts per year) need a review: [For map makers](EN-07-For-Map-Makers).
 
 ### How do I check that the mod works?
 If the new nutrients appear in the Precision Farming view and in the field info, the mod probably works. For the command-level test see the [Console commands](EN-09-Console-Commands) page.
@@ -103,12 +102,6 @@ Here the mod deliberately differs from reality so the game works.
 - **Map caps.** For the upper limits of the P, K and OM maps see the FAQ above. Anything beyond them is lost.
 - **The 220 kg N/ha ceiling of the nitrogen map.** On Szalók the PF nitrogen target is at most 220 kg N/ha and more nitrogen does not fit on the map. In the manure examples this limits how much manure is useful (see [Crop rotations](EN-06-Crop-Rotations)).
 - **The fast time scale of the server.** The numbers are tuned for the VirtualTSZ server's `timeScale` 6, and the balance has not been reviewed with server experience yet. The numbers may change.
-
-## What is still open
-
-- **Multiplayer** and client permissions for console commands: not fully tested yet.
-- **Adding and removing the mod** on an existing savegame: not tested.
-- **Part of the test list is still open.** Application, harvest and most calculations are confirmed by `vtszSelfTest`, but many in-game checks (for example save and load, removing the mod, products in the shop) have not been run yet.
 
 ---
 See also: [Phosphorus](EN-02-Phosphorus) · [Products and application](EN-05-Products-and-Application) · [Technical details](EN-08-Technical-Details) · [Sources](EN-11-Sources)

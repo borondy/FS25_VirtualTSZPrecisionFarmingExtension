@@ -1,8 +1,5 @@
 🇬🇧 [English version](EN-03-Potassium)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod instabil, változások történhetnek. Mindig legyen biztonsági másolatod a mentésedről.
-
 # Kálium (K₂O)
 
 ## Dióhéjban
@@ -54,8 +51,6 @@ A tényező attól függ, mennyivel van a tényleges K a talajtípus célja alat
 Példa: vályogon a térkép −135-öt mutat (605 kg/ha a talajban, a cél 740). A tényező kb. 0,93, bármilyen növény áll a mezőn. A mezőinfó sora: `-135 kg/ha K2O`.
 
 A cél fölötti enyhe büntetés (+400 kg-nál 0,97, +600 kg-nál 0,95) játékegyensúlyi szabály, kis valós alappal: a sok K akadályozza a magnézium felvételét. A mértéke becslés, mért adat nincs rá.
-
-Állapot: a tényezőket számítás szintjén ellenőrzi a `vtszSelfTest`. Az aratási hozamtényezőt játékban még nem próbáltuk ki.
 
 ## Mitől csökken
 
@@ -131,8 +126,6 @@ A K, amely a **talajtípus célján (a térképen 0) vagy fölötte** van, lassa
 
 A veszteség szétoszlik az év során: a nedves, hűvös hónapokban (tavasz elején, késő ősszel, télen) több, nyáron (július–augusztus) a legkevesebb. Az érték játékévre szól, a `timeScale` nem szorozza (az csak a szerves anyagra hat). A VirtualTSZ szerveren egy valós évre kb. 6 játékév jut, ezért a talaj valós évenként 6-szor ennyi K-t veszít.
 
-Állapot: a kimosódás számítását ellenőrzi a `vtszSelfTest`, játékban még nem próbáltuk ki. A foszfor nem mosódik ki.
-
 ## Hogyan javíthatom
 
 Az értékek 1000 literenként értendők (K₂O). A mod a kijuttatott literekből számolja, mennyi K kerül a talajba.
@@ -156,7 +149,7 @@ Az alapjáték szilárd műtrágyája (FERTILIZER) alapból **csak nitrogént** 
 Hektáronként: 25 000 l hígtrágya kb. +125 kg K₂O, 20 000 l trágya kb. +84 kg. A Kálisó alapadagja 230 l/ha (kb. 152 kg K₂O). A termékek árát, a kijuttatást és az automatikus mennyiséget a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldal írja le.
 
 > [!NOTE]
-> A PF saját automatikus mennyisége csak a nitrogént kezeli. A mod a káliumra (és a foszforra) is számol automatikus mennyiséget, lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas). A mennyiségváltó billentyűket játékban még nem teszteltük.
+> A PF saját automatikus mennyisége csak a nitrogént kezeli. A mod a káliumra (és a foszforra) is számol automatikus mennyiséget, lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
 
 ## Hogyan látod?
 
@@ -168,13 +161,11 @@ Hektáronként: 25 000 l hígtrágya kb. +125 kg K₂O, 20 000 l trágya kb. +84
 
 ![Mezőinfó a Kálium (K2O, a céltól) sorral](images/field-info.jpg)
 
-Egyjátékos módban az eredeti (abszolút) térképpel játékban kipróbáltuk: a réteg a PF választóban, a mintavétel, a jelmagyarázat és a mezőinfó sorok. A relatív változatot a mezőinfóban játékban még nem próbáltuk végig. A K hatását a mezőinfó "várható hozam" sorában még nem ellenőriztük.
-
 ## Különleges szabályok
 
 ### Minden növénynél ugyanaz a cél
 
-A cél nem függ a növénytől. Sokat elvivő növény (silókukorica, cukorrépa, burgonya) előtt nézd meg, mennyivel van a térkép 0 alatt, és számolj az aratás elvonásával a fenti táblából. A mod súgója minden növény betakarításonkénti elvitelét listázza, bálázott szalmával és szecskázással is, ahol az eltér (ESC › Súgó › VirtualTSZ tápanyagok). A súgóoldalt játékban még nem ellenőriztük.
+A cél nem függ a növénytől. Sokat elvivő növény (silókukorica, cukorrépa, burgonya) előtt nézd meg, mennyivel van a térkép 0 alatt, és számolj az aratás elvonásával a fenti táblából. A mod súgója minden növény betakarításonkénti elvitelét listázza, bálázott szalmával és szecskázással is, ahol az eltér (ESC › Súgó › VirtualTSZ tápanyagok).
 
 ### A Kálisó klórtartalma
 

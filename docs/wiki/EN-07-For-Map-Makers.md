@@ -1,15 +1,11 @@
 🇭🇺 [Magyar változat](HU-07-Terkepkeszitoknek)
 
-> [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
-
 # For map makers
 
 **You can override the mod's settings from your map's `map.xml`, without editing the mod's own files.**
 
 - Write only what differs from the defaults; everything else comes from the mod.
 - You can change targets, starting values, crop removal and the nutrient content of products.
-- It has not been tried on other maps: Szalók is the only tested map.
 - Do not change the bit depth on a savegame that has already been played.
 
 As a player you do not need this page: [Getting started](EN-01-Getting-Started) is enough.
@@ -18,7 +14,7 @@ As a player you do not need this page: [Getting started](EN-01-Getting-Started) 
 
 The mod needs two other mods, both required: **Precision Farming** (`FS25_precisionFarming`) and the **TR PF Configurator** (`FS25_0_TRPFConfigurator`). The mod takes the map size from the Precision Farming soil map and has no fixed size built in. If the soil map is not 2048 × 2048, the mod uses that size and writes a warning to the log (2048 is the expected size with TR).
 
-**It is tested on one map only: Szalók.** We have not tried any other map, so expect bugs and unknown behaviour there. What is specific to Szalók:
+**The mod is built and balanced for Szalók.** What is specific to Szalók:
 
 - **The config values were made for Szalók**: targets and starting values for four soil types (1 = Loamy Sand, 2 = sandy loam, 3 = loam, 4 = silty clay), and removal values for the crops grown on Szalók. The nitrogen targets and nitrogen removal do not come from the mod, they come from the map's own Precision Farming block.
 - **CARBOLIME** is a Szalók product (sugar factory lime sludge). On other maps its config row is ignored.
@@ -124,7 +120,7 @@ Targets are under `targets`, per soil type (P and K in kg/ha, OM in %). Starting
 - The `target` is still needed: it is the zero of the map, and it drives the pH effect on P, the OM decomposition and the nitrogen release. Changing a target moves what `0` means in soil content.
 - The config keeps the worst start at −150 kg/ha for P and −180 kg/ha for K (yield factor about 0.91 for both) and at −0.8 percentage points for OM (0.92), so no map starts below 0.90.
 - The stored range is −600 … +675 kg/ha for P and K (256 levels of 5 kg, `levelOffset` 120). The −600 end is where the yield factor reaches its floor of 0.65. P also has a soft cap, `maxUnits` 300: spreading never raises a pixel above +300. Keep it above +260, because loam at pH 5.0 needs +257.
-- Give a `target` row for every soil type index your map uses. The code treats a missing target as "no value"; what exactly happens for a soil type you left out is not tested.
+- Give a `target` row for every soil type index your map uses. The code treats a missing target as "no value".
 
 ### Removal for crops your map adds
 
@@ -290,7 +286,7 @@ The file name depends on the bit depth: `vtsz_<id>Map.grle` at 5 bit, `vtsz_<id>
 > [!WARNING]
 > Changing `numChannels` **starts a new map**: the mod does not find the old file saved at the old depth, so the map starts from the `initialValues` and the players' P/K/OM state is lost. The same happens if the saved map has a different size from the Precision Farming soil map: the mod rebuilds the map from the starting values. Do not change the bit depth on a savegame that has been played.
 
-![Screenshot coming soon: log.txt excerpt with the three [VTSZ-NUT] map lines (P, K, OM) at map load](images/placeholder-map-makers-log-lines.jpg)
+![log.txt excerpt with the three [VTSZ-NUT] map lines (P, K, OM) at map load](images/map-makers-log-lines.jpg)
 
 On loading you should see three lines in `log.txt`, one per map, for example `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (new map) or ending in `loaded from savegame`.
 

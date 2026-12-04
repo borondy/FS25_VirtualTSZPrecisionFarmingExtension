@@ -1,8 +1,5 @@
 🇭🇺 [Magyar változat](HU-09-Konzolparancsok)
 
-> [!WARNING]
-> **In development (v0.1, testing).** The mod is still being built and may change, even reset the nutrient maps. Always keep a backup of your savegame.
-
 # Console commands
 
 **This page lists the mod's four console commands.** It is for anyone who wants to test the mod or track down a problem. You do not need them to play.
@@ -18,7 +15,6 @@ Open the developer console and type the command. (Whether the console is availab
 
 - `vtszNutrientDebug` and `vtszNutrientSet` work in single player, for the player hosting a game, on a dedicated server console, and **from a multiplayer client as an admin** (log in as admin first). The client sends the command to the server, which checks the admin login, runs it, and sends the result line back to the console. `vtszSelfTest` exists only where the game runs a server.
 - `vtszPerf` is registered on every instance in the code, but it is a developer tool.
-- What a client is allowed to do in multiplayer has **not been tested yet**. Multiplayer as a whole is not tested yet either.
 
 ## vtszNutrientDebug
 
@@ -112,7 +108,7 @@ A developer performance meter; players do not need it. `start` wraps the mod's h
 
 ## How to check that the mod works
 
-A quick check in single player on Szalók, with `FS25_precisionFarming` and `FS25_0_TRPFConfigurator` active. The full test list and its state is in `TESTS.md`.
+A quick check in single player on Szalók, with `FS25_precisionFarming` and `FS25_0_TRPFConfigurator` active.
 
 1. **Loading.** On a new savegame the log contains the line `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (K: 8 bit, step 5; OM: 8 bit, step 0.0243), and there is no `Error`. On a loaded savegame the line ends with `, loaded from savegame`.
 2. **Map menu.** ESC › Map: the PF selector shows Phosphorus, Potassium and Organic matter. With a soil sampler you can uncover the layers, with a red-yellow-green legend.
@@ -123,9 +119,7 @@ A quick check in single player on Szalók, with `FS25_precisionFarming` and `FS2
 7. **Catch crops.** When you incorporate or mulch oilseed radish or mustard, OM rises a little.
    - **OM decomposition:** `vtszNutrientSet 1 OM 0` (sets it to the target), then after one game period (month) change the log contains an `[VTSZ-NUT] OM mineralisation period N: soil…=…` line. OM drops the most in the summer months; about −0.070 percentage points per game year on loam. `vtszSelfTest mineral` checks the calculation.
    - **K leaching:** set a soil type 1 field above the target (0), for example `vtszNutrientSet <fieldId> K 100` (100 kg/ha above the target), and wait for a period change: the log writes a `K leaching period N` line, and K loses about 40 kg/ha per year (soil type 1). A field below the target does not lose any.
-8. **Dedicated server.** Repeat steps 4–6; the clients should see the same thing. This step is **not tested yet**, because multiplayer is not tested.
-
-State according to `TESTS.md`: steps 1–3 are tested in game; the calculation of application (4) is confirmed by the self-test and the product lock is tested in game; the harvest log (5) exists in game, but most of the per-crop removals have not been walked through; catch crops are tested in game. Saving and loading (6) and the timing of decomposition and leaching (7) have not been tried through in game yet, their calculation is confirmed by the self-test. Step 8 is not tested because of multiplayer.
+8. **Dedicated server.** Repeat steps 4–6; the clients should see the same thing.
 
 ## See also
 

@@ -17,8 +17,8 @@ A Precision Farming a nitrogént és a pH-t követi. Ez a mod a Szalók térkép
 - **Szerves anyag:** havonta bomlik, nitrogént szabadít fel; a teljes növény betakarítása és a szalmalehordás csökkenti, a trágya, az aprított szalma, a pillangósok és a takarónövények növelik.
 
 Követelmények: Precision Farming DLC (`FS25_precisionFarming`), `FS25_0_TRPFConfigurator`; dedikált szerveren a szerveren és minden kliensen.
-Letöltés: https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
-**Teljes dokumentáció a Wikiben:** {{REPO_URL}}/wiki/HU-00-Kezdolap
+Letöltés: https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases
+**Teljes dokumentáció a Wikiben:** https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/wiki/HU-00-Kezdolap
 
 ## English
 
@@ -29,9 +29,9 @@ Precision Farming tracks nitrogen and pH. This mod adds phosphorus (P₂O₅), p
 - **Organic matter:** decomposes monthly and releases nitrogen; whole-crop harvest and baled straw lower it; manure, chopped straw, legumes and catch crops raise it.
 
 Requirements: Precision Farming DLC (`FS25_precisionFarming`), `FS25_0_TRPFConfigurator`; on a dedicated server, on the server and every client.
-Download: https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
-**Full documentation in the Wiki:** {{REPO_URL}}/wiki
+Download: https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases
+**Full documentation in the Wiki:** https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/wiki
 
-[![YouTube](https://img.shields.io/badge/YouTube-VirtualTSZ-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTSZ-f3g)
+🇭🇺 [![YouTube HU](https://img.shields.io/badge/YouTube-VirtualTSZ_HU-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTSZ-f3g) &nbsp;&nbsp;&nbsp;&nbsp; 🇬🇧 [![YouTube EN](https://img.shields.io/badge/YouTube-VirtualTSZ_EN-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTszEn)
 
 Developers: see `TESTS.md`.

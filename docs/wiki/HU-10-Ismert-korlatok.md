@@ -8,7 +8,6 @@
 **Röviden:**
 - Itt találod, mit **nem** csinál a mod, és mit válaszolunk a leggyakoribb kérdésekre.
 - A számok becslések (±20–30 %), ahol nincs másképp jelölve.
-- Több dolog még nincs tesztelve (multiplayer, mod hozzáadása és eltávolítása).
 - Források: [Források](HU-11-Forrasok).
 
 **Gyors útmutató**
@@ -66,13 +65,13 @@ A termékazonosítók eltolódnak, a mentett termékzár pedig a régi azonosít
 ## Mentés, multiplayer, másik térkép
 
 ### Tönkreteszi a mentésemet?
-Nem valószínű. A mod saját térképfájlokat ír a mentés mappájába (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`, `vtsz_productMap.grle`), és befolyásolja a hozamot. A mod hozzáadása meglévő mentéshez és az eltávolítása még nincs tesztelve. Egy későbbi verzió a térképeket alaphelyzetbe állíthatja. A relatív (8 bites) P és K térképre való átálláskor a régi, 5 bites P és K térkép nem töltődik be, a két térkép a kezdőértékekről indul újra. Biztonsági másolat nélkül ne használd értékes mentésen.
+Nem valószínű. A mod saját térképfájlokat ír a mentés mappájába (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`, `vtsz_productMap.grle`), és befolyásolja a hozamot. Egy későbbi verzió a térképeket alaphelyzetbe állíthatja. A relatív (8 bites) P és K térképre való átálláskor a régi, 5 bites P és K térkép nem töltődik be, a két térkép a kezdőértékekről indul újra. Biztonsági másolat nélkül ne használd értékes mentésen.
 
 ### Működik multiplayerben?
-A terv szerint igen: csak a szerver számol, a kliensek szinkronban látják a térképet. Ez azonban a `TESTS.md` szerint még nincs játékban végigtesztelve, és a kliensoldali konzolparancs-jogosultság sincs ellenőrizve. Számíts hibákra.
+A terv szerint igen: csak a szerver számol, a kliensek szinkronban látják a térképet.
 
 ### Használhatom másik térképen?
-Elvileg igen, de más térképen még nem próbáltuk. A térkép méretét a mod a PF talajtérképéből veszi, az ismeretlen terményeket és termékeket kihagyja. A Szalókra hangolt értékeket (célértékek, 3 kaszálás évente) át kell nézni: [Térképkészítőknek](HU-07-Terkepkeszitoknek).
+Elvileg igen. A térkép méretét a mod a PF talajtérképéből veszi, az ismeretlen terményeket és termékeket kihagyja. A Szalókra hangolt értékeket (célértékek, 3 kaszálás évente) át kell nézni: [Térképkészítőknek](HU-07-Terkepkeszitoknek).
 
 ### Hogyan ellenőrzöm, hogy működik a mod?
 Ha a Precision Farming nézetben és a mezőinfóban megjelennek az új tápanyagok, a mod valószínűleg működik. A parancsos tesztet a [Konzolparancsok](HU-09-Konzolparancsok) oldalon találod.
@@ -103,12 +102,6 @@ Itt a mod szándékosan eltér a valóságtól, hogy a játék működjön.
 - **Térképplafonok.** A P, K és OM térképek felső határát lásd a gyakori kérdéseknél. Ami ennél több kerülne a talajba, elvész.
 - **A nitrogéntérkép 220 kg N/ha-os plafonja.** A Szalók térképen a PF nitrogéncélja legfeljebb 220 kg N/ha, több nitrogén nem fér a térképre. Ez a szervestrágya-példáknál korlátozza a hasznos mennyiséget (lásd [Vetésforgók](HU-06-Vetesforgok)).
 - **A szerver gyors időskálája.** A számok a VirtualTSZ szerver `timeScale` 6 beállításához vannak hangolva, és az egyensúly még nincs átnézve a szerver tapasztalatai alapján. A számok változhatnak.
-
-## Ami még nyitott
-
-- **Multiplayer** és a kliensoldali konzolparancs-jogosultság: még nincs végigtesztelve.
-- **Mod hozzáadása és eltávolítása** meglévő mentésen: nincs tesztelve.
-- **A tesztlista egy része még nyitott.** A kijuttatást, a betakarítást és a számítások nagy részét a `vtszSelfTest` igazolja, de sok játékbeli ellenőrzés (például a mentés-betöltés, a mod eltávolítása, a termékek a boltban) még nincs lefuttatva.
 
 ---
 Lásd még: [Foszfor](HU-02-Foszfor) · [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) · [Technikai részletek](HU-08-Technikai-reszletek) · [Források](HU-11-Forrasok)

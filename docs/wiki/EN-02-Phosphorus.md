@@ -1,8 +1,5 @@
 🇭🇺 [Magyar változat](HU-02-Foszfor)
 
-> [!WARNING]
-> **In development (v0.1).** The mod is in development and things may change. Always keep a backup of your savegame.
-
 # Phosphorus (P₂O₅)
 
 **Every harvest takes phosphorus out of your field, and when the level falls below the target, your yield drops.**
@@ -43,8 +40,6 @@ The yield factor comes from the distance to the target (the map value, corrected
 The 0.65 floor is a game balance decision: long-term trials without phosphorus lose 20–40 %, and things run faster on the server than in reality.
 
 **The key rule:** of phosphorus and potassium, **the scarcer one limits the yield** (Liebig's law of the minimum). If both give a factor of 0.95, the result is 0.95, not 0.90. Organic matter is a separate multiplier. The mod only takes yield away when the soil is short of something: it **never raises yield** above what Precision Farming (PF) would give.
-
-Status: the yield curve is verified at calculation level (self-test), not yet measured in game.
 
 ## What takes phosphorus out
 
@@ -104,13 +99,11 @@ For cereals, baled (removed) straw takes extra phosphorus, chopped straw does no
 
 ### Forage harvesting and mowing
 
-Whole-crop cereal harvest takes the straw as well, so the phosphorus loss equals a harvest with baled straw. This has not been checked in game yet.
+Whole-crop cereal harvest takes the straw as well, so the phosphorus loss equals a harvest with baled straw.
 
 ### No leaching
 
 Phosphorus does not leach and does not decompose: its level changes only with application and harvest. A field you leave alone keeps its phosphorus.
-
-Status: the mower and combine removal looks right in the log; most crop values are not measured in game yet.
 
 ## How to put it back
 
@@ -135,8 +128,6 @@ The base game's solid fertiliser (FERTILIZER) gives only nitrogen by default, no
 
 Example: 25,000 l/ha of slurry gives +42 kg P₂O₅/ha. Manures hold little phosphorus, so you do not fix a phosphorus shortage with them.
 
-Status: the phosphorus content of the products is verified at calculation level (self-test), and the spreading rules (once per product and pass) work in game. The shop products have not been tried in game yet.
-
 ## How to check it
 
 1. **Soil sampling.** Like PF's nitrogen and pH layers, the phosphorus layer is hidden until you sample the field. Without a sample the map is empty.
@@ -149,7 +140,7 @@ There is only this one number. The yield factor behind the colour also includes 
 
 ![Field info box with the phosphorus line (distance from the target, "low" warning)](images/field-info.jpg)
 
-Soil sampling, the layer and the legend were tried in game in the earlier (absolute) version. The distance display in the field info row is new and not yet checked in game. More in [Getting started](EN-01-Getting-Started).
+More in [Getting started](EN-01-Getting-Started).
 
 ## Special rules for phosphorus
 
@@ -175,9 +166,7 @@ Example: on loam the target is 600 kg/ha. At pH 5.5 you need 600 / 0.85 = 706 kg
 
 **What it asks for at the worst pH.** At pH 5.0 (availability 70 %) the yield factor needs a stock above the map's zero by: Loamy Sand +180, Sandy Loam +214, Silty Clay +197, Loam +257 kg P₂O₅/ha. Spreading stops at +300 (see below) and the pH-adjusted target behind the yield factor is never set above that cap minus one step, so a fully fertilised field can always reach a yield factor of 1.0. Even loam at pH 5.0 (+257) stays below the cap.
 
-At harvest the mod uses the pH of the pixel under the machine, so no soil sample is needed. PF's own pH yield factor (the effect of lime) stays separate. Whether the two effects overlap too much is not yet checked in game.
-
-Status: the pH rule is verified at calculation level (self-test), not yet in game.
+At harvest the mod uses the pH of the pixel under the machine, so no soil sample is needed. PF's own pH yield factor (the effect of lime) stays separate.
 
 > [!TIP]
 > Before you blame phosphorus for a weak field, look at its pH. On acid or calcareous soil the same phosphorus level gives less yield, and the field info row can say "low availability (pH)".
