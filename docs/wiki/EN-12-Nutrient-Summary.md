@@ -1,8 +1,5 @@
 🇭🇺 [Magyar változat](HU-12-Tapanyag-osszesito)
 
-> [!WARNING]
-> **In development (v0.1).** Things may change, and the nutrient maps in your save may reset. Always keep a backup of your savegame.
-
 # Nutrient content of every product
 
 **One table: what each fertiliser, manure, compost and soil puts into the ground per 1000 litres, and which machine spreads it.**

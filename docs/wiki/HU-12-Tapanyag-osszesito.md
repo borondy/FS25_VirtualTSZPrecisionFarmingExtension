@@ -1,8 +1,5 @@
 🇬🇧 [English version](EN-12-Nutrient-Summary)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1).** Változások történhetnek, és a mentésedben a tápanyagtérképek alaphelyzetbe állhatnak. Mindig legyen biztonsági másolatod a mentésedről.
-
 # Minden termék tápanyagtartalma
 
 **Egy táblázat: mit visz a talajba 1000 liter trágya, műtrágya, komposzt vagy föld, és melyik géppel szórható.**

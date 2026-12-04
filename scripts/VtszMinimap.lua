@@ -95,7 +95,15 @@ function VtszMinimap:getLayerText(layerId)
 	return VtszNutrients:getText("vtsz_minimap_" .. layerId, DEFAULT_TEXTS[layerId] or layerId)
 end
 
+-- MiniMap+ owns the minimap while its integration is active (VtszMinimapPlusCompat): our layer switching is off.
+function VtszMinimap.isSuppressed()
+	return VtszMinimapPlusCompat ~= nil and VtszMinimapPlusCompat.state == "active"
+end
+
 function VtszMinimap:cycle()
+	if VtszMinimap.isSuppressed() then
+		return
+	end
 	self.index = self.index % #self.ORDER + 1
 	self.messageTimer = 3000
 end
@@ -121,6 +129,18 @@ end
 function VtszMinimap:update(dt)
 	local pf = VtszNutrients.pf
 	if pf == nil then
+		return
+	end
+	if VtszMinimap.isSuppressed() then
+		-- hand the minimap over: release what we switched on, stop blocking PF's own layers, show no message
+		VtszMinimap.blockPFLayers = false
+		self.messageTimer = 0
+		if self.lastVehicle ~= nil then
+			for _, map in ipairs(VtszNutrients.maps) do
+				map:setRequireMinimapDisplay(false, self.lastVehicle)
+			end
+			self.lastVehicle = nil
+		end
 		return
 	end
 	if pf.nitrogenMap ~= nil and pf.pHMap ~= nil then

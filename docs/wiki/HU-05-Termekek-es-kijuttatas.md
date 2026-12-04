@@ -1,8 +1,5 @@
 🇬🇧 [English version](EN-05-Products-and-Application)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1).** Változások történhetnek, és a tápanyagtérképek alaphelyzetbe állhatnak. Mindig legyen biztonsági másolatod a mentésedről.
-
 # Termékek és kijuttatás
 
 **A boltban 11 új műtrágyát találsz, és te döntöd el, mennyit szórjon a gép: kézzel, vagy a térkép alapján automatikusan.**
@@ -12,7 +9,6 @@
 - A foszfor és a kálium automatikus mennyiségét a mod számolja a felfedett térképből: pontosan a célig hiányzó mennyiséget juttatja ki.
 - Ugyanaz a termék ugyanarra a pixelre egy menetben számít, ezért egyben szórd ki a teljes mennyiséget.
 - A HUD, a minitérkép és a súgó megmutatja, mi kerül a talajba.
-- A kézi és az automatikus mennyiség még nincs végig tesztelve játékban: ahol ez számít, jelezzük.
 - Ha még nem vettél talajmintát: [Első lépések](HU-01-Elso-lepesek)
 
 ## Mit vehetsz
@@ -102,7 +98,7 @@ A Precision Farming csak a nitrogént tartalmazó termékek mennyiségét kezeli
 | Kálisó 60 (0-0-60) | 230 | 25 | 10 | 450 |
 | Patentkali (0-0-30) | 210 | 25 | 10 | 800 |
 
-Az alapértékek kb. 250 kg/ha terméknek felelnek meg. Billentyűk: `Bal Alt + K` növel, `Bal Alt + M` csökkent (átköthetők). A mennyiség járművenként külön érvényes, multiplayerben szinkronizál (multiplayerben még nem teszteltük), és nem kerül a mentésbe: betöltés után az alapértékre áll.
+Az alapértékek kb. 250 kg/ha terméknek felelnek meg. Billentyűk: `Bal Alt + K` növel, `Bal Alt + M` csökkent (átköthetők). A mennyiség járművenként külön érvényes, multiplayerben szinkronizál, és nem kerül a mentésbe: betöltés után az alapértékre áll.
 
 **Miért csak 450 l/ha a Kálisó?** A Kálisó 60 kálium-klorid, a klorid pedig bizonyos növényeknek (burgonya, zöldségek) árt. 450 l/ha kb. 495 kg terméket, 297 kg K₂O-t és kb. 230 kg kloridot jelent menetenként. A források szezononkénti határokat adnak (a klorid-érzékeny növények kb. 675 kg Cl/ha-t viselnek el, a szokásos növények kb. 140 kg Cl/ha-ig nem mutatnak kárt), de **egyetlen forrás sem ad kemény egyszeri határt**, ezért a 450 l/ha engedékeny, becsült korlát. Nagyobb igényt oszd két menetre (ehhez kell talajművelés, vetés vagy betakarítás a menetek között, lásd a termékzárat lent), vagy használj Patentkalit. A mod nem modellez növényenkénti kloridérzékenységet.
 
@@ -138,36 +134,33 @@ A P vagy K alapú mennyiség sosem juttat ki több nitrogént, mint amennyit a P
 
 - A PF a nitrogént 5 kg N/ha-os lépcsőkben kezeli, ezért az N-t tartalmazó termékeknél a mennyiség is lépcsőzik: az NPK (15-15-15)-nél egy lépcső kb. 32 l/ha, az NPK (8-24-24)-nél kb. 60 l/ha. Az eredmény így a kívánt értéktől kb. ±16–30 l/ha-ral térhet el. A nitrogénmentes termékeknél nincs ilyen kerekítés.
 - Ahol nincs adat (a talajminta még nincs felfedve, vagy a gép a táblán kívül van), a mod P/K automatája nem ad értéket. P vagy K alap esetén a gép ilyenkor nem szór (nitrogénmentes termékeknél a HUD: „nincs adat, nem szór”). Először mintavételezz: [Első lépések](HU-01-Elso-lepesek).
-- A bekapcsolt állapot és az alap tápanyag multiplayerben szinkronizál; ezt még nem teszteltük multiplayerben.
 
 ## Termékzár
 
-Egy pixel termékenként csak egyszer változik, amíg talajművelés, vetés vagy betakarítás nem oldja a zárat (ezt játékban teszteltük). Ugyanaz a termék ugyanarra a pixelre tehát második menetben nem számít. Ha többet akarsz kijuttatni, egy menetben állítsd be a teljes mennyiséget.
+Egy pixel termékenként csak egyszer változik, amíg talajművelés, vetés vagy betakarítás nem oldja a zárat. Ugyanaz a termék ugyanarra a pixelre tehát második menetben nem számít. Ha többet akarsz kijuttatni, egy menetben állítsd be a teljes mennyiséget.
 
 Két *különböző* termék egymás után a mod saját térképein (P, K, OM) mindkettő számít. A Precision Farming nitrogéntérképe viszont a talaj permetezési típusa szerint zár, és a mod termékei mind ugyanazt a típust használják. Egy második termék nitrogénje ezért ugyanarra a pixelre művelés nélkül várhatóan nem kerül a PF nitrogéntérképére. Ez **ismert korlát, és nem tervezzük megoldani**: külön talajtípus minden termékhez sokat rontana a futásteljesítményen.
 
-Ha két különböző, nitrogént tartalmazó terméket akarsz egymás után szórni, a két menet közt használhatod a [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) modot. A cleaner mod leírása szerint az admin konzolparancsa, a `clearFertilizerState [mezőId]` törli a mező műtrágya-permetezési típusát (a trágyát és a meszet nem bántja; multiplayerben csak admin használhatja). A parancs a mod saját zárát is oldja, tehát utána ugyanaz a termék is újra számít. Magát a cleaner modot ezen az oldalon nem teszteltük.
+Ha két különböző, nitrogént tartalmazó terméket akarsz egymás után szórni, a két menet közt használhatod a [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) modot. A cleaner mod leírása szerint az admin konzolparancsa, a `clearFertilizerState [mezőId]` törli a mező műtrágya-permetezési típusát (a trágyát és a meszet nem bántja; multiplayerben csak admin használhatja). A parancs a mod saját zárát is oldja, tehát utána ugyanaz a termék is újra számít.
 
 > [!TIP]
 > Jellemzően akkor kell tisztítani, ha az előző menet is nitrogént tartalmazó bolti terméket szórt (Pétisó, Karbamid, MAP, NPK, Nitrosol, Élesztővinasz), és azóta nem volt vetés, betakarítás vagy talajművelés. Nem kell tisztítani a trágyák (saját típusuk van) és a nitrogénmentes termékek (Kálisó, Tripleszuperfoszfát, Szuperfoszfát, Patentkali) mellett.
 
 ## HUD, minitérkép, súgó
 
-**HUD.** Szórás közben a Precision Farming permetezőpanelének alján két sor látszik: a termék és a l/ha, alatta `N | P2O5 | K2O kg/ha`, vagyis hogy mennyi tápanyagot juttatsz ki hektáronként. Az alapjáték műtrágyájánál a P és K csak bekapcsolt `baseFertilizer` mellett látszik. Bekapcsolt automatánál a HUD-sor az alap tápanyaggal kezdődik, például `AUTO K | NPK (8-24-24): 60 l/ha`. A HUD-sort, valamint a HUD értéke és a ténylegesen kijuttatott mennyiség egyezését játékban még nem teszteltük.
+**HUD.** Szórás közben a Precision Farming permetezőpanelének alján két sor látszik: a termék és a l/ha, alatta `N | P2O5 | K2O kg/ha`, vagyis hogy mennyi tápanyagot juttatsz ki hektáronként. Az alapjáték műtrágyájánál a P és K csak bekapcsolt `baseFertilizer` mellett látszik. Bekapcsolt automatánál a HUD-sor az alap tápanyaggal kezdődik, például `AUTO K | NPK (8-24-24): 60 l/ha`.
 
-**Műtrágyatartályos vetőgépek** (műtrágyázó vetőgépek) úgy működnek, mint a permetezők: a HUD, a kézi és az automata mennyiség gombjai és az alap tápanyag választása azonos, a tápanyag vetés közben kerül a térképekbe. Játékban még nem tesztelt.
+**Műtrágyatartályos vetőgépek** (műtrágyázó vetőgépek) úgy működnek, mint a permetezők: a HUD, a kézi és az automata mennyiség gombjai és az alap tápanyag választása azonos, a tápanyag vetés közben kerül a térképekbe.
 
 ![A permetezőpanel NPK (8-24-24) szórása közben: kijuttatási mennyiség, 416 L/HA, és az N 35 | P2O5 105 | K2O 105 KG/HA sor](images/sprayer-hud.jpg)
 
-**Minitérkép.** Ha mezőn vagy, és a gépben termék van, a minitérkép automatikusan a termék legnagyobb tartalmú tápanyagának rétegére vált: a MAP, a Tripleszuperfoszfát és az NPK (8-24-24) a P-t, a Kálisó és a Patentkali a K-t, a trágyák az N-t mutatják. `Bal Alt + .` lapoz a rétegek között: Automatikus › Nitrogén › Foszfor › Kálium › Szerves anyag. Terméket váltva visszaáll az automatikusra. Játékban eddig csak hígtrágya szórásánál próbáltuk (a réteg követte a terméket); a többit még nem teszteltük.
+**Minitérkép.** Ha mezőn vagy, és a gépben termék van, a minitérkép automatikusan a termék legnagyobb tartalmú tápanyagának rétegére vált: a MAP, a Tripleszuperfoszfát és az NPK (8-24-24) a P-t, a Kálisó és a Patentkali a K-t, a trágyák az N-t mutatják. `Bal Alt + .` lapoz a rétegek között: Automatikus › Nitrogén › Foszfor › Kálium › Szerves anyag. Terméket váltva visszaáll az automatikusra.
 
-**MiniMap+.** Ha az opcionális MiniMap+ mod telepítve van, a P2O5, K2O és OM térképek az overlay-körének is oldalai (`Alt + 9` előre, `Ctrl + 9` vissza), a Precision Farming oldalak után, a „Nincs overlay” előtt. MiniMap+ nélkül semmi nem változik. Játékban még nem próbáltuk.
+**MiniMap+.** Ha az opcionális MiniMap+ mod telepítve van, a P2O5, K2O és OM térképek az overlay-körének is oldalai (`Alt + 9` előre, `Ctrl + 9` vissza), a Precision Farming oldalak után, a „Nincs overlay” előtt. MiniMap+ nélkül semmi nem változik.
 
 ![A minitérkép rétegei abban a sorrendben, ahogy a Bal Alt + . váltja őket: nitrogén, P2O5, K2O és OM, mindegyik jelmagyarázattal](images/minimap-layers.png)
 
-**Súgó.** ESC › Súgó › VirtualTSZ tápanyagok: itt minden növénynél azt találod, mennyit visz el a talajból egy betakarítás (N, P₂O₅, K₂O kg/ha-ban; szemestermés-betakarítás, a szalma aprítva a földön marad). A gabonáknál és azoknál a növényeknél, ahol számít, egy második sorban ott van az összeg bálázott szalmával, illetve szecskázással is. Célértékeket nem mutat, mert a térképek a talajtípus céljától való távolságot mutatják. Egy második súgóoldal, a "Műtrágyák tartalma", felsorolja a betöltött térkép minden műtrágyáját és mészét az 1000 literenkénti tartalmával (N, P₂O₅, K₂O kg-ban; az OM-növekedés százalékpontban és a pH-emelkedés csak ott, ahol a terméknek van ilyen hatása). Egy harmadik súgóoldal, a "Műtrágyák használata", sima szöveg: a munkarend, az egyes műtrágyacsoportok jellemző használata és l/ha sávja, éves naptár, növényenkénti tanácsok, a figyelendő játékszabályok és javasolt szerver házi szabályok. A rajta lévő valósághű tanácsok általános gyakorlatot jelentenek, nem a mod működését; a mod nem modellezi a bedolgozást, a kloridkárt és a felszíni veszteségeket. Az első két súgóoldal az adatokat megnyitáskor a betöltött térképből olvassa, ezért követi a konfigot és a map.xml-t. A súgóoldalakat játékban még nem teszteltük.
-
-![Képernyőkép hamarosan: Játékbeli súgó: ESC > Súgó > VirtualTSZ tápanyagok, növényenkénti elvitel listája](images/placeholder-products-help.svg)
+**Súgó.** ESC › Súgó › VirtualTSZ tápanyagok: itt minden növénynél azt találod, mennyit visz el a talajból egy betakarítás (N, P₂O₅, K₂O kg/ha-ban; szemestermés-betakarítás, a szalma aprítva a földön marad). A gabonáknál és azoknál a növényeknél, ahol számít, egy második sorban ott van az összeg bálázott szalmával, illetve szecskázással is. Célértékeket nem mutat, mert a térképek a talajtípus céljától való távolságot mutatják. Egy második súgóoldal, a "Műtrágyák tartalma", felsorolja a betöltött térkép minden műtrágyáját és mészét az 1000 literenkénti tartalmával (N, P₂O₅, K₂O kg-ban; az OM-növekedés százalékpontban és a pH-emelkedés csak ott, ahol a terméknek van ilyen hatása). Egy harmadik súgóoldal, a "Műtrágyák használata", sima szöveg: a munkarend, az egyes műtrágyacsoportok jellemző használata és l/ha sávja, éves naptár, növényenkénti tanácsok, a figyelendő játékszabályok és javasolt szerver házi szabályok. A rajta lévő valósághű tanácsok általános gyakorlatot jelentenek, nem a mod működését; a mod nem modellezi a bedolgozást, a kloridkárt és a felszíni veszteségeket. Az első két súgóoldal az adatokat megnyitáskor a betöltött térképből olvassa, ezért követi a konfigot és a map.xml-t.
 
 ## Billentyűk
 

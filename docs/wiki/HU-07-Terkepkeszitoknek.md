@@ -1,15 +1,11 @@
 🇬🇧 [English version](EN-07-For-Map-Makers)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
-
 # Térképkészítőknek
 
 **A mod beállításait a térkép `map.xml` fájljából írhatod felül, a mod fájljainak szerkesztése nélkül.**
 
 - Csak azt kell beleírned, ami eltér az alapértéktől; a többi a modból jön.
 - Átírhatod a célértékeket, a kezdőértékeket, a növények elvonását és a termékek tápanyagtartalmát.
-- Más térképen még nem próbáltuk, a Szalók az egyetlen tesztelt térkép.
 - A mentésfájlok és a bitmélység nem módosíthatók már játszott mentésen.
 
 Játékosként nem kell ismerned ezt az oldalt: a hétköznapi használathoz az [Első lépések](HU-01-Elso-lepesek) elég.
@@ -18,7 +14,7 @@ Játékosként nem kell ismerned ezt az oldalt: a hétköznapi használathoz az 
 
 A mod két másik modra épül, mindkettő kell hozzá: a **Precision Farming** (`FS25_precisionFarming`) és a **TR PF Configurator** (`FS25_0_TRPFConfigurator`). A térkép méretét a mod a PF talajtérképéből veszi, nem tartalmaz beégetett méretet. Ha a talajtérkép nem 2048 × 2048, a mod azt a méretet használja, és figyelmeztetést ír a logba (a TR-rel együtt 2048 a várt méret).
 
-**Egyetlen térképen van tesztelve: a Szalókon.** Más térképen még nem próbáltuk, ezért ott hibára és ismeretlen viselkedésre számíts. Ami Szalók-specifikus:
+**A mod a Szalók térképre készült és arra van hangolva.** Ami Szalók-specifikus:
 
 - **A config értékei Szalókra készültek**: négy talajtípus (1 = agyagos homok, 2 = homokos vályog, 3 = vályog, 4 = iszapos agyag) célértékei és kezdőértékei, és a Szalókon termesztett növények elvonásai. Az N-célok és az N-elvonás nem a modból jön, hanem a térkép PF-blokkjából.
 - **CARBOLIME** a Szalók saját terméke (cukorgyári mésziszap). Más térképen ez a configsor figyelmen kívül marad.
@@ -124,7 +120,7 @@ A célértékek a `targets` alatt vannak talajtípusonként (P és K kg/ha, OM %
 - A `targets` a relatív térképnél is kell: a pH-hatás, a lebomlás és a nitrogén-felszabadulás ezt használja. Nem a térkép értéke, hanem a „0” helye.
 - A P és K legrosszabb kezdőértéke −150, illetve −180 kg/ha (mindkettőnél a hozamtényező kb. 0,91). Az OM-nál −0,8 %-pont, hogy az OM-tényező új térképen sem esik 0,92 alá.
 - A térkép tárolási tartománya a céltól: P és K −600 … +675 kg/ha (8 bit, 5 kg-os lépés, `levelOffset` 120). A P térkép kijuttatása +300-nál megáll (`maxUnits`). Ezt ne állítsd +260 alá, mert a vályog pH 5,0-nál +257-et kér.
-- Minden talajtípus-indexhez, amelyet a térképed használ, adj `target` sort. A hiányzó célt a kód "nincs érték"-ként kezeli; mi történik pontosan egy kihagyott talajtípusnál, nincs tesztelve.
+- Minden talajtípus-indexhez, amelyet a térképed használ, adj `target` sort. A hiányzó célt a kód "nincs érték"-ként kezeli.
 
 ### Elvonás a térképed saját növényeihez
 
@@ -290,7 +286,7 @@ A fájlnév a bitmélységtől függ: 5 bit esetén `vtsz_<id>Map.grle`, bármel
 > [!WARNING]
 > A `numChannels` megváltoztatása **új térképet indít**: a mentésben lévő régi mélységű fájlt a mod nem találja meg (így járnak a régi, 5 bites P és K térképet tartalmazó mentések is: a mod az új, 8 bites fájlt keresi, ezért a P és K a kezdőértékekről indul), ezért a térkép az `initialValues` kezdőértékeiről indul, a játékos addigi P/K/OM állapota elvész. Ugyanez történik, ha a mentett térkép mérete eltér a PF talajtérképétől: a mod újraépíti a térképet a kezdőértékekből. Egy már játszott mentésen ne változtasd a bitmélységet.
 
-![Képernyőkép hamarosan: log.txt részlet a három [VTSZ-NUT] térképsorral (P, K, OM) betöltéskor](images/placeholder-map-makers-log-lines.jpg)
+![log.txt részlet a három [VTSZ-NUT] térképsorral (P, K, OM) betöltéskor](images/map-makers-log-lines.jpg)
 
 Betöltéskor a `log.txt`-ben három sort kell látnod, térképenként egyet, például `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (új térkép) vagy a végén `loaded from savegame` (betöltött mentés).
 

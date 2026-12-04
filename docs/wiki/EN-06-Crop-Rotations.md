@@ -1,8 +1,5 @@
 🇭🇺 [Magyar változat](HU-06-Vetesforgok)
 
-> [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
-
 # Crop rotations
 
 **Five worked crop rotations show where your farming takes phosphorus, potassium and organic matter over the years.**
@@ -25,7 +22,7 @@ We ran five rotations through the mod's own config, all on **loam**, starting fr
 | D | dairy farm, silage rotation, manure after every silage maize | 6 years |
 | E | dairy farm, like D but with an alfalfa break | 8 years |
 
-These are **simulations with typical yields**, not in-game measurements. They show one way to farm, not the only way: use the doses to see what to watch for, do not copy them. The `vtszSelfTest` console command checks the rules behind the numbers (removal, decomposition, yield factors) at calculation level.
+These are **simulations with typical yields**, not in-game measurements. They show one way to farm, not the only way: use the doses to see what to watch for, do not copy them.
 
 Each chart has four strips: nitrogen, phosphorus, potassium and organic matter.
 
@@ -455,13 +452,6 @@ The OM change of the example crops at one harvest, in **percentage points per ha
 <!-- /gen:omtable -->
 
 What this means in practice: one silage maize harvest takes about as much (−0.070) as the stalks of a corn harvest or chopped barley straw give back (+0.068, +0.067). Forage harvesting and mowing take everything off the field for cereals, so barley and wheat show −0.035 here instead of +0.067 and +0.088 for chopped straw. When the yield is above or below typical, the OM change follows only half of the yield difference. With `timeScale` 1 every value is one sixth (the real-world annual value).
-
-## Run the numbers yourself
-
-You can rerun the simulation yourself (you need Python 3 and the repository):
-
-- `python tools/rotation_sim/gen.py --wiki`: rebuilds the charts and tables.
-- `python tools/rotation_sim/check_config.py`: compares the simulation with the config. Until the Szalók map is updated it prints 4 `N MISMATCH` lines (nitrogen targets of canola, sunflowers, silage maize and corn).
 
 More in [Technical details](EN-08-Technical-Details).
 

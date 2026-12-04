@@ -1,8 +1,5 @@
 🇬🇧 [English version](EN-02-Phosphorus)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1).** A mod fejlesztés alatt áll, változások történhetnek. Mindig legyen biztonsági másolatod a mentésedről.
-
 # Foszfor (P₂O₅)
 
 **Minden aratás elviszi a meződ foszforját, és ha a szint a célérték alá esik, kevesebb lesz a termés.**
@@ -43,8 +40,6 @@ Minél messzebb vagy a céltól, annál kisebb a hozamtényező. A köztes ért�
 A 0,65-ös alsó határ játékegyensúlyi döntés. A hosszú távú, foszfor nélküli kísérletek 20–40 % veszteséget mutatnak, a szerveren viszont a folyamatok a valóságnál gyorsabban mennek.
 
 **A kulcsszabály:** a foszfor és a kálium közül **a szűkösebb korlátozza a hozamot** (Liebig minimumtörvénye). Ha mindkettő 0,95-ös tényezőt ad, az eredmény 0,95, nem 0,90. A szerves anyag külön szorzó. A mod csak levonni tud a hozamból, ha valami hiányzik. A Precision Farming (PF) saját hozamértéke fölé **soha nem emeli** a hozamot.
-
-Állapot: a hozamgörbét önteszt igazolja (számítási szinten), játékban még nincs végigmérve.
 
 ## Mi viszi el a foszfort
 
@@ -104,13 +99,11 @@ A gabonánál a lehordott (bálázott) szalma külön foszfort visz el. Az aprí
 
 ### Szecskázás és kaszálás
 
-Ha a gabonát egész növényként takarítod be, a szalma is lekerül a földről. A foszforvesztés ilyenkor ugyanannyi, mintha lehordott szalmával aratnál. Ezt játékban még nem ellenőriztük.
+Ha a gabonát egész növényként takarítod be, a szalma is lekerül a földről. A foszforvesztés ilyenkor ugyanannyi, mintha lehordott szalmával aratnál.
 
 ### Kimosódás nincs
 
 A foszfor nem mosódik ki, és nem bomlik le. A szintje csak kijuttatástól és betakarítástól változik. Ha egy mezőt nem használsz, a foszforszintje nem csökken.
-
-Állapot: a kaszálás és a kombájn elvonása a logban rendben van. A legtöbb növény értékét játékban még nem mértük végig.
 
 ## Így pótolhatod
 
@@ -135,8 +128,6 @@ Az alapjáték szilárd műtrágyája (FERTILIZER) alapból csak nitrogént ad, 
 
 Példa: 25 000 l/ha hígtrágya +42 kg P₂O₅/ha. A trágyák foszfortartalma kicsi, ezért foszforhiányt velük nem pótolsz.
 
-Állapot: a termékek foszfortartalmát önteszt igazolja. A kijuttatás szabályai (termékenként és menetenként egyszer) játékban működnek. A bolti termékeket játékban még nem próbáltuk ki.
-
 ## Így nézheted meg
 
 1. **Talajmintavétel.** A PF nitrogén- és pH-rétegéhez hasonlóan a foszforréteg is rejtett, amíg nem mintavételezed a mezőt. Mintavétel nélkül a térkép üres.
@@ -150,7 +141,7 @@ Példa: 25 000 l/ha hígtrágya +42 kg P₂O₅/ha. A trágyák foszfortartalma 
 
 ![Mezőinfó a foszfor sorral (távolság a céltól, „alacsony” jelzés)](images/field-info.jpg)
 
-A mintavételezés, a jelmagyarázat és a mezőinfó sorai az eredeti (abszolút) térképpel játékban ki voltak próbálva. A relatív változatot (a céltól mért távolság a mezőinfóban) játékban még nem próbáltuk végig. Részletek: [Első lépések](HU-01-Elso-lepesek).
+Részletek: [Első lépések](HU-01-Elso-lepesek).
 
 ## A foszfor különleges szabályai
 
@@ -175,8 +166,6 @@ Példa: vályogon a cél 600 kg/ha, ez a térképen a 0. pH 5,5-nél a hozamhoz 
 **Korlát.** A pH-hoz igazított célt a mod legfeljebb a lágy plafon (+300) alatt egy lépéssel, +295 kg/ha-nál vágja le, hogy a teljesen feltrágyázott mező mindig elérhesse az 1,0-s tényezőt. A Szalók talajtípusain ez nem számít: a legsavanyúbb esetben (pH 5,0) a hozamtényező mögötti igazított cél agyagos homokon 600 (a talajcélnál +180), homokos vályogon 714 (+214), iszapos agyagon 657 (+197), vályogon 857 (+257). A vályog +257 még belefér a +300-as plafonba. Ezért a plafon nem állítható +260 alá.
 
 Aratáskor a mod a gép alatti pixel pH-ját használja, ehhez nem kell talajmintavétel. A PF saját pH-hozamtényezője (a mész hatása) külön marad. A két hatást a mod mérsékli, hogy ne számoljon kétszer.
-
-Állapot: a pH-szabály számítási szinten ellenőrzött (önteszt), játékban még nem.
 
 > [!TIP]
 > Mielőtt a foszfort hibáztatod egy gyenge mezőért, nézd meg a pH-t. Savanyú vagy meszes talajon ugyanaz a foszforszint kevesebb hozamot ad, és a mezőinfó „alacsony felvehetőség (pH)” szöveget írhat.

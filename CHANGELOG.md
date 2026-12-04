@@ -4,7 +4,8 @@ Newest first. Version numbers follow `modDesc.xml`.
 
 ## 1.0.3.0 (2026-12-04)
 
-- Optional MiniMap+ (FS25_minimapPlus) support: the P2O5, K2O and OM maps join its overlay cycle (`Alt + 9` / `Ctrl + 9`), after the Precision Farming pages. MiniMap+ is not required and none of its files are changed; without it nothing happens. Not yet tried in game.
+- Added optional compatibility with [MiniMap+](https://www.farming-simulator.com/mod.php?mod_id=362556&title=fs2025) (FS25_minimapPlus). The P2O5, K2O and OM maps join its overlay cycle (`Alt + 9` / `Ctrl + 9`), after the Precision Farming pages. While MiniMap+ is active, the mod's own minimap layer switching is disabled and MiniMap+ controls the layers. Without MiniMap+ nothing changes: the layer follows the product in the sprayer tank, and `Left Alt + .` switches it as before.
+- Magyarul: Új, opcionális kompatibilitás a [MiniMap+](https://www.farming-simulator.com/mod.php?mod_id=362556&title=fs2025) (FS25_minimapPlus) moddal. A P2O5, K2O és OM térképek bekerülnek az overlay-körbe (`Alt + 9` / `Ctrl + 9`), a Precision Farming oldalak után. Amíg a MiniMap+ aktív, a mod saját minitérkép-réteg váltása ki van kapcsolva, és a rétegeket a MiniMap+ kezeli. MiniMap+ nélkül minden marad a régi: a réteg követi a permetezőtartályban lévő terméket, és a `Bal Alt + .` billentyűvel váltható, mint eddig.
 
 ## 1.0.2.1 (2026-12-02)
 

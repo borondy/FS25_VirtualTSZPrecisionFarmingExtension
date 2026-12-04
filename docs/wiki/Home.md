@@ -1,10 +1,10 @@
 🇭🇺 [Magyar változat](HU-00-Kezdolap)
 
-> [!WARNING]
-> **In development (v0.1, testing).** The mod is in development and things may change. Always keep a backup of your savegame.
+> [!NOTE]
+> Always keep a backup of your savegame before trying out a new mod version.
 
 > [!NOTE]
-> **AI disclaimer.** The mod and this documentation were made largely with Claude. The numbers are agronomic estimates, so double-check them and report any mistake you find.
+> **AI disclaimer.** The mod and this documentation were made largely with Claude. The numbers are agronomic estimates, so double-check them and [report any mistake you find](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/issues).
 
 # VirtualTSZ Precision Farming Extension
 
@@ -42,7 +42,7 @@ All three count towards the yield, and you reveal all three by soil sampling. Al
 
 Every harvest removes it, and it only comes back with fertiliser and manure. Soil pH decides how much of it the crop can take up, and the field info box shows what is still missing. Below the target value the yield drops. The map shows the deficit (minus) or the surplus (plus) in kg/ha.
 
-![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field (legend visible)](images/placeholder-home-phosphorus.jpg)
+![PF map menu, phosphorus layer on a sampled field (legend visible)](images/home-phosphorus.jpg)
 
 Details: [Phosphorus](EN-02-Phosphorus)
 
@@ -50,7 +50,7 @@ Details: [Phosphorus](EN-02-Phosphorus)
 
 Removal depends on the crop: silage, potatoes and sugar beet take a lot, grain takes little. Each crop needs its own amount over the soil type's target, and the field info box shows that target. Above the soil type's target, potassium slowly leaches out, especially on light soils.
 
-![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend visible)](images/placeholder-home-potassium.jpg)
+![PF map menu, potassium layer on a sampled field (legend visible)](images/home-potassium.jpg)
 
 Details: [Potassium](EN-03-Potassium)
 
@@ -84,23 +84,21 @@ Details: [Organic matter](EN-04-Organic-Matter)
 
 On a dedicated server the mod must be installed on the server and on every client.
 
-**Download:** https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
+**Download:** [GitHub releases](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases)
 
-## Where does it stand? (honest status)
+## Report a bug
 
-- **Tried in game, in single player:** the mod loads, the three layers appear in the PF map selector, soil sampling and the legends, the field info lines, the console commands, the spreading rules (once per product and pass), mulching catch crops, and, with slurry, the minimap layer following the product and the auto N line of the HUD.
-- **Checked at calculation level (self-test), not yet in game:** the nutrient content of the products, the yield factors, decomposition, nitrogen release. Incorporating catch crops with plough, subsoiler, disc harrow, cultivator or direct seeding is read from code, not tested in game.
-- **Not tested yet:** multiplayer and dedicated server, saving and loading, the shop products, the application rate keys, and the rest of the HUD and the minimap.
+Found a mistake or a bug? Report it here: [GitHub issues](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/issues)
 
-The full list and the limits are on [Known limitations](EN-10-Known-Limitations). Report bugs here: {{REPO_URL}}/issues
+The limits of the mod are on [Known limitations](EN-10-Known-Limitations).
 
 ## Built for the VirtualTSZ community
 
 The mod is made for the gameplay of the VirtualTSZ community on the Szalók map, and that is where it is tested and balanced. Rules that are specific to the VirtualTSZ server are labelled as such on the pages.
 
-[![YouTube](https://img.shields.io/badge/YouTube-VirtualTSZ-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTSZ-f3g)
+🇭🇺 [![YouTube HU](https://img.shields.io/badge/YouTube-VirtualTSZ_HU-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTSZ-f3g) &nbsp;&nbsp;&nbsp;&nbsp; 🇬🇧 [![YouTube EN](https://img.shields.io/badge/YouTube-VirtualTSZ_EN-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTszEn)
 
-**Other maps?** In principle the mod works on any map that meets the requirements, but other maps are **not tested**. Map makers can override targets, starting values, crop removal and products in their `map.xml`. See [For map makers](EN-07-For-Map-Makers).
+**Other maps?** In principle the mod works on any map that meets the requirements. Map makers can override targets, starting values, crop removal and products in their `map.xml`. See [For map makers](EN-07-For-Map-Makers).
 
 ## Start here
 

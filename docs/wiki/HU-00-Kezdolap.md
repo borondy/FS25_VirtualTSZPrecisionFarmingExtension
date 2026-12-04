@@ -1,10 +1,10 @@
 🇬🇧 [English version](Home)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod fejlesztés alatt áll, változások történhetnek. Mindig legyen biztonsági másolatod a mentésedről.
+> [!NOTE]
+> Mindig készíts biztonsági másolatot a mentésedről, mielőtt a mod új verzióját kipróbálod.
 
 > [!NOTE]
-> **Mesterséges intelligencia.** A mod és ez a dokumentáció jórészt Claude segítségével készült. A számok agronómiai becslések, ezért ellenőrizd őket, és jelezd, ha hibát találsz.
+> **Mesterséges intelligencia.** A mod és ez a dokumentáció jórészt Claude segítségével készült. A számok agronómiai becslések, ezért ellenőrizd őket, és [jelezd, ha hibát találsz](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/issues).
 
 # VirtualTSZ Precision Farming Extension
 
@@ -42,7 +42,7 @@ Mindhárom beleszámít a hozamba, és mindhármat mintavétellel fedheted fel. 
 
 Minden betakarítás elviszi, vissza csak műtrágyával és trágyával kerül. A talaj pH-ja dönti el, mennyit tud felvenni belőle a növény. A célérték alatt csökken a hozam. A térkép a hiányt (mínusz) vagy a többletet (plusz) mutatja kg/ha-ban.
 
-![Képernyőkép hamarosan: PF térképmenü, foszfor réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-phosphorus.jpg)
+![PF térképmenü, foszfor réteg egy mintavételezett mezőn (jelmagyarázattal)](images/home-phosphorus.jpg)
 
 Részletek: [Foszfor](HU-02-Foszfor)
 
@@ -50,7 +50,7 @@ Részletek: [Foszfor](HU-02-Foszfor)
 
 Az elvonás a növénytől függ: a siló, a burgonya és a cukorrépa sokat visz, a gabona keveset. A térkép csak a talaj állapotát mutatja a talajtípus céljához képest. A kálium célja minden növénynél ugyanaz, a növény csak azt változtatja meg, mennyit visz el egy aratás. A talajtípus célértéke fölött a kálium lassan kimosódik, főleg a könnyű talajokon.
 
-![Képernyőkép hamarosan: PF térképmenü, kálium réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-potassium.jpg)
+![PF térképmenü, kálium réteg egy mintavételezett mezőn (jelmagyarázattal)](images/home-potassium.jpg)
 
 Részletek: [Kálium](HU-03-Kalium)
 
@@ -84,23 +84,21 @@ Részletek: [Szerves anyag](HU-04-Szerves-anyag)
 
 Dedikált szerveren a modot a szerverre és minden kliensre fel kell tenni.
 
-**Letöltés:** https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
+**Letöltés:** [GitHub releases](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases)
 
-## Hol tart most? (őszinte állapot)
+## Hibajelentés
 
-- **Játékban, egyjátékos módban kipróbálva:** a mod betöltődik, a három réteg megjelenik a PF térképválasztóban, a talajmintavétel és a jelmagyarázat, a mezőinfó sorok, a konzolparancsok, a kijuttatás szabályai (termékenként és menetenként egyszer), a takarónövények mulcsozása, valamint hígtrágyával a terméket követő minitérkép-réteg és a HUD „auto N" sora.
-- **Csak számítással ellenőrizve (önteszt), játékban még nem:** a termékek tápanyagtartalma, a hozamtényezők, a lebomlás, a nitrogén-felszabadulás. A takarónövények bedolgozása ekével, ekeszárral, tárcsával, kultivátorral vagy direktvetéssel kódból olvasott, játékban nem tesztelt.
-- **Még nincs tesztelve:** multiplayer és dedikált szerver, mentés és betöltés, a bolti termékek, a mennyiségi billentyűk, a HUD és a minitérkép többi része.
+Hibát találtál, vagy valami nem stimmel? Jelezd itt: [GitHub issues](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/issues)
 
-A teljes lista és a korlátok: [Ismert korlátok](HU-10-Ismert-korlatok). Hibát itt jelezhetsz: {{REPO_URL}}/issues
+A mod korlátai: [Ismert korlátok](HU-10-Ismert-korlatok).
 
 ## A VirtualTSZ közösségnek készült
 
 A mod a VirtualTSZ közösség játékmenetére készült a Szalók térképen, itt teszteljük és itt hangoljuk. A szerver-specifikus szabályokat az oldalakon külön jelöljük.
 
-[![YouTube](https://img.shields.io/badge/YouTube-VirtualTSZ-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTSZ-f3g)
+🇭🇺 [![YouTube HU](https://img.shields.io/badge/YouTube-VirtualTSZ_HU-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTSZ-f3g) &nbsp;&nbsp;&nbsp;&nbsp; 🇬🇧 [![YouTube EN](https://img.shields.io/badge/YouTube-VirtualTSZ_EN-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTszEn)
 
-**Más térképen?** Elvileg bármely, a követelményeknek megfelelő térképen működik, de más térképen **nem teszteltük**. A térképkészítők a `map.xml`-ben felülírhatják a célértékeket, a kezdőértékeket, a növények elvonását és a termékeket. Lásd: [Térképkészítőknek](HU-07-Terkepkeszitoknek).
+**Más térképen?** Elvileg bármely, a követelményeknek megfelelő térképen működik. A térképkészítők a `map.xml`-ben felülírhatják a célértékeket, a kezdőértékeket, a növények elvonását és a termékeket. Lásd: [Térképkészítőknek](HU-07-Terkepkeszitoknek).
 
 ## Innen indulj
 

@@ -1,8 +1,5 @@
 🇭🇺 [Magyar változat](HU-04-Szerves-anyag)
 
-> [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable and changes may come. Always keep a backup of your savegame.
-
 # Organic matter (OM)
 
 ## In a nutshell
@@ -122,10 +119,10 @@ Slurry gives less OM than solid manure. Mineral fertilisers (CAN 27, NPK, Potass
 | Chopped straw: winter barley | +0.067 |
 
 **Catch crops, incorporated or mulched** (oilseed radish and mustard +0.048, flowering mix +0.042, humus-active mix +0.072 per field, once). A catch crop counts when you destroy it. These tools work:
-- *tested in game:* the mulcher (mulching gives the same as incorporating),
-- *read from code, not yet tested in game:* plough, subsoiler, disc harrow, cultivator and direct seeding.
+- the mulcher (mulching gives the same as incorporating),
+- plough, subsoiler, disc harrow, cultivator and direct seeding.
 - A pixel only counts once: residue that is already mulched gives nothing on a second mulcher pass or a later ploughing.
-- Roller, weeder, stone picker and harvesting give no OM (read from code).
+- Roller, weeder, stone picker and harvesting give no OM.
 
 The harvest values follow the yield only halfway: a poor harvest adds or removes less, but not in proportion.
 
@@ -137,8 +134,6 @@ The harvest values follow the yield only halfway: a poor harvest adds or removes
    - **green** = at or above target,
    - **yellow** ≈ −0.6 percentage points,
    - **red** ≈ −1.2 percentage points and below.
-
-   (We have not checked the yellow and red marks in game yet; see the note at the end of the page.)
 
    The legend runs from −1.4 to +0.2. The 1.8 % of a Loamy Sand and the 4.0 % of a Silty Clay are both green when they sit on their target. You get the actual percentage from the target plus the distance (on Loam, −0.5 = 2.7 %).
 
@@ -227,9 +222,7 @@ This is a game rule: in reality the humus stock can be built further, only slowl
 - **Watch the field info box before harvest.** At a yellow "low" you are already losing yield, but you can rebuild the level in the next rotation.
 
 > [!NOTE]
-> **What is tested?** In single player, the layer, the legend and the field info box work in game, and so does mulching catch crops. We read the incorporation by plough, subsoiler, disc harrow, cultivator and direct seeding from the code and have not tested it in game. We have not yet checked the yellow (about −0.6) and red (about −1.2) marks of the legend in game.
->
-> The self-test checks the products, the yield factors, the harvest values, the decomposition and the nitrogen release at calculation level, but **not yet in game**. We have not tested multiplayer and dedicated servers yet. The numbers are estimates, see [Known limitations](EN-10-Known-Limitations).
+> The numbers are estimates, see [Known limitations](EN-10-Known-Limitations).
 
 ## See also
 

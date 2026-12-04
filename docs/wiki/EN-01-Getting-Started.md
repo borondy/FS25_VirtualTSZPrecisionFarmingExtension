@@ -1,7 +1,7 @@
 🇭🇺 [Magyar változat](HU-01-Elso-lepesek)
 
-> [!WARNING]
-> **In development (v0.1).** Things may change, and the nutrient maps in your save may reset. Always keep a backup of your savegame.
+> [!NOTE]
+> Always keep a backup of your savegame before trying out a new mod version.
 
 # Getting started
 
@@ -11,19 +11,18 @@
 - On a new savegame the maps start from the starting values of each soil type.
 - You see the layers in the map menu and the field info box after soil sampling.
 - The colour in the field info box tells you how much that nutrient costs you in yield.
-- Saving and loading is not yet tested in game.
 - Next: [Products and application](EN-05-Products-and-Application)
 
 ## Install
 
-1. Download the mod: https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
+1. Download the mod: [GitHub releases](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases)
 2. Put the zip file into the game's `mods` folder. Do not unzip it.
 3. In your savegame's mod list, enable the mod **and its two requirements**:
    - Precision Farming DLC (`FS25_precisionFarming`)
    - [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`)
 4. On a dedicated server, the zip must be installed on the server **and on every client**, the same as for Precision Farming itself.
 
-In principle the mod works on other maps, but that is not tested. See [For map makers](EN-07-For-Map-Makers).
+Map makers: see [For map makers](EN-07-For-Map-Makers).
 
 ## What happens on first start
 
@@ -31,7 +30,7 @@ The mod creates three new maps (phosphorus, potassium, organic matter) at the si
 
 - **On a new savegame**, the three maps start from the starting values.
 - **On an existing savegame the mod has never been in**, the same happens: the mod finds no saved maps, so it builds them from the starting values. The earlier history of your save (past harvests, manure) does not count. The field starts as if the mod began now.
-- **On a savegame that already used the mod**, the mod loads the saved maps (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`). Phosphorus and potassium were stored in a different format (5 bit, absolute values) in earlier versions of the mod; those old files (`vtsz_pMap.grle`, `vtsz_kMap.grle`) are ignored, and the two maps start again from the starting values. Saving and loading is **not yet tested** in game (neither in single player nor in multiplayer).
+- **On a savegame that already used the mod**, the mod loads the saved maps (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`). Phosphorus and potassium were stored in a different format (5 bit, absolute values) in earlier versions of the mod; those old files (`vtsz_pMap.grle`, `vtsz_kMap.grle`) are ignored, and the two maps start again from the starting values.
 
 To check that the mod loaded, look for `[VTSZ-NUT]` lines in `log.txt` (in the game's user folder):
 
@@ -54,7 +53,7 @@ The three layers stay hidden until you take soil samples, the same as the Precis
 
 Open the Map page of the ESC menu and pick **P2O5**, **K2O** or **OM** (organic matter) in the Precision Farming layer selector. The three entries come after the seed rate layer. Each legend row shows the upper limit of its band and the approximate yield change, for example `-80 kg/ha  -4 %`. **The percentage is the value at the middle of the band, not its minimum or maximum**: a field at the edge of the band loses a bit more or less. It has no crop or pH adjustment; the field info box shows the exact figure for a field.
 
-![Screenshot coming soon: PF map menu with the Phosphorus, Potassium and Organic matter entries in the layer selector](images/placeholder-getting-started-map-menu.jpg)
+![PF map menu with the Phosphorus, Potassium and Organic matter entries in the layer selector](images/getting-started-map-menu.jpg)
 
 Colours run from red through yellow to green: red is low, green is high. In colour-blind mode the game uses Precision Farming's own colour-blind gradient. The legend window covers this range for each layer:
 
@@ -62,9 +61,9 @@ Colours run from red through yellow to green: red is low, green is high. In colo
 |---|---|
 | Phosphorus | −300 … +100 kg/ha P₂O₅ from the target |
 | Potassium | −600 … +300 kg/ha K₂O from the target (green up to +200, blue only above that, where over-fertilising starts to cost yield) |
-| Organic matter | −1.4 … +0.2 percentage points from the target (not yet checked in game on all four soil types) |
+| Organic matter | −1.4 … +0.2 percentage points from the target |
 
-**All three maps are relative**: they do not show the content of the soil itself, but how far the soil is from the target value of its soil type. `0` is exactly on the target, minus is a deficit, plus is a surplus, and the same colour means the same on every soil type. Green means "at or above target", red means far below. (For organic matter, the yellow at about −0.6 and red at about −1.2 are not yet checked in game.) More on the [Phosphorus](EN-02-Phosphorus), [Potassium](EN-03-Potassium) and [Organic matter](EN-04-Organic-Matter) pages.
+**All three maps are relative**: they do not show the content of the soil itself, but how far the soil is from the target value of its soil type. `0` is exactly on the target, minus is a deficit, plus is a surplus, and the same colour means the same on every soil type. Green means "at or above target", red means far below. More on the [Phosphorus](EN-02-Phosphorus), [Potassium](EN-03-Potassium) and [Organic matter](EN-04-Organic-Matter) pages.
 
 The map shows the **soil**. The potassium target is the same for every crop. For phosphorus, an acid or alkaline soil lowers the yield factor, and that shows in the line colour and in the field info text.
 

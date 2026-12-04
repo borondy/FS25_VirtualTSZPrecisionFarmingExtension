@@ -1,8 +1,5 @@
 🇬🇧 [English version](EN-04-Organic-Matter)
 
-> [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod instabil, változások történhetnek. Mindig legyen biztonsági másolatod a mentésedről.
-
 # Szerves anyag (OM)
 
 ## Dióhéjban
@@ -122,10 +119,10 @@ A hígtrágya kevesebb OM-et ad a trágyánál. A műtrágyák (Pétisó, NPK, K
 | Aprított szalma: őszi árpa | +0,067 |
 
 **Takarónövények bedolgozása vagy mulcsozása** (olajretek és mustár +0,048, virágos keverék +0,042, humuszaktív keverék +0,072 mezőnként, egyszer). A takarónövény akkor számít, ha megsemmisíted. Ezekkel megy:
-- *játékban kipróbálva:* a mulcsozó (a mulcsozás ugyanannyit ad, mint a bedolgozás),
-- *kódból olvasva, játékban még nem tesztelve:* eke, ekeszár (subsoiler), tárcsa, kultivátor és direktvetés.
+- a mulcsozó (a mulcsozás ugyanannyit ad, mint a bedolgozás),
+- eke, ekeszár (subsoiler), tárcsa, kultivátor és direktvetés.
 - Egy pixel csak egyszer számít: a már mulcsozott maradvány a második mulcsozó menetnél és egy későbbi szántásnál sem ad újra.
-- Henger, gyomirtó borona, kőszedő és a betakarítás nem ad OM-et (kódból olvasva).
+- Henger, gyomirtó borona, kőszedő és a betakarítás nem ad OM-et.
 
 Az aratási értékek a hozamot csak félig követik: gyenge terméssel kevesebbet adnak vagy vesznek el, de nem arányosan.
 
@@ -137,8 +134,6 @@ Az aratási értékek a hozamot csak félig követik: gyenge terméssel kevesebb
    - **zöld** = a célon vagy fölötte,
    - **sárga** ≈ −0,6 %-pont,
    - **piros** ≈ −1,2 %-pont és alatta.
-
-   (A sárga és a piros jelölést játékban még nem ellenőriztük, lásd a lap végi megjegyzést.)
 
    A jelmagyarázat −1,4 és +0,2 között fut. Az agyagos homok 1,8 %-a és az iszapos agyag 4,0 %-a is zöld, ha a célon van. A tényleges százalékot a célértékből és a távolságból számolhatod ki (vályogon −0,5 = 2,7 %).
 
@@ -227,9 +222,7 @@ Ez játékszabály: a valóságban a talaj humuszkészlete tovább is építhet�
 - **Nézd meg a mezőinfót aratás előtt.** Sárga „alacsony" jelzésnél már veszítesz a hozamból, de a szintet a következő forgóban visszaépítheted.
 
 > [!NOTE]
-> **Mi van tesztelve?** Egyjátékos módban a réteg, a jelmagyarázat és a mezőinfó játékban működik, a takarónövények mulcsozása is. Az eke, ekeszár, tárcsa, kultivátor és direktvetés általi bedolgozást kódból olvastuk, játékban nem teszteltük. A jelmagyarázat sárga (kb. −0,6) és piros (kb. −1,2) jelölését játékban még nem ellenőriztük.
->
-> A termékeket, a hozamtényezőket, az aratási értékeket, a lebomlást és a nitrogén-felszabadulást számítási szinten ellenőrizte az önteszt, de **játékban még nem**. Multiplayerben és dedikált szerveren még nem teszteltük. A számok becslések, lásd [Ismert korlátok](HU-10-Ismert-korlatok).
+> A számok becslések, lásd [Ismert korlátok](HU-10-Ismert-korlatok).
 
 ## Lásd még
 
