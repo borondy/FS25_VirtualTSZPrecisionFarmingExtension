@@ -41,6 +41,7 @@ if pf == nil then
 else
 	source(modDir .. "scripts/NutrientMap.lua")
 	source(modDir .. "scripts/VtszMinimap.lua")
+	source(modDir .. "scripts/compat/MinimapPlusCompat.lua")
 	source(modDir .. "scripts/VtszHelp.lua")
 	source(modDir .. "scripts/VtszAdminCommandEvent.lua")
 
@@ -1052,6 +1053,9 @@ end
 function VtszNutrients:update(dt)
 	if pf ~= nil and g_client ~= nil and VtszMinimap ~= nil then
 		VtszMinimap:update(dt)
+	end
+	if pf ~= nil and g_client ~= nil and VtszMinimapPlusCompat ~= nil then
+		VtszMinimapPlusCompat:update(dt)
 	end
 end
 

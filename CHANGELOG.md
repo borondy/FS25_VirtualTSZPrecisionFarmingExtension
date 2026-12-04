@@ -2,6 +2,10 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
+## Unreleased
+
+- Optional MiniMap+ (FS25_minimapPlus) support: the P2O5, K2O and OM maps join its overlay cycle (`Alt + 9` / `Ctrl + 9`), after the Precision Farming pages. MiniMap+ is not required and none of its files are changed; without it nothing happens. Not yet tried in game.
+
 ## 1.0.2.1 (2026-12-02)
 
 Translation update.
