@@ -75,23 +75,29 @@ function VtszSprayer:onLoad(savegame)
 	VtszNutrients:aliasLiquidMaterials()
 end
 
--- Sprayer sprayTypes (effects, sounds, object changes) can be limited to listed fill types, e.g. fillTypes="LIQUIDFERTILIZER HERBICIDE".
--- Our liquids are not in those lists, so the spray effect never started: add them wherever LIQUIDFERTILIZER is listed.
+-- Sprayer sprayTypes (effects, sounds, object changes, usage) can be limited to listed fill types, e.g. fillTypes="fertilizer unknown"
+-- (DLC spreaders such as the AS2100) or "LIQUIDFERTILIZER HERBICIDE". Sprayer:getActiveSprayType finds no sprayType for a fill
+-- type outside the list: no spraying at all. Add our products wherever their base fill type is listed.
 function VtszSprayer:onPostLoad(savegame)
 	local specSprayer = self.spec_sprayer
+	local families = {
+		FERTILIZER = VtszNutrients.SOLID_FILL_TYPES,
+		LIQUIDFERTILIZER = VtszNutrients.LIQUID_FILL_TYPES,
+	}
 	for _, sprayType in ipairs(specSprayer.sprayTypes or {}) do
 		local fillTypes = sprayType.fillTypes
 		if fillTypes ~= nil then
-			local hasLiquid = false
 			local present = {}
 			for _, name in ipairs(fillTypes) do
-				present[name] = true
-				hasLiquid = hasLiquid or name == "LIQUIDFERTILIZER"
+				present[name:upper()] = true
 			end
-			if hasLiquid then
-				for _, name in ipairs(VtszNutrients.LIQUID_FILL_TYPES) do
-					if not present[name] then
-						table.insert(fillTypes, name)
+			for baseName, products in pairs(families) do
+				if present[baseName] then
+					for _, name in ipairs(products) do
+						if not present[name] then
+							present[name] = true
+							table.insert(fillTypes, name)
+						end
 					end
 				end
 			end

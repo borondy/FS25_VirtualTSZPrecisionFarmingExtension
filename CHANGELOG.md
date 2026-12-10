@@ -2,6 +2,11 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
+## 1.0.4.0 (2026-12-10)
+
+- Fixed: spreaders whose spray types are limited to listed fill types (for example the AS2100 from the Highlands Fishing Pack, `fillTypes="fertilizer unknown"`) accepted the mod's solid fertilizers in the tank but did not spread them. The mod's solid products are now added to every spray type that lists `FERTILIZER`, as the liquids already were for `LIQUIDFERTILIZER`.
+- Magyarul: Javítva: a megadott terméktípusokra korlátozott szóró permetezési típusú gépek (például a Highlands Fishing Pack AS2100-asa, `fillTypes="fertilizer unknown"`) a mod szilárd műtrágyáit betöltötték a tartályba, de nem szórták ki. A mod szilárd termékei mostantól minden olyan szórástípushoz hozzáadódnak, amely a `FERTILIZER`-t felsorolja, ahogy a folyékonyak eddig is a `LIQUIDFERTILIZER`-hez.
+
 ## 1.0.3.0 (2026-12-04)
 
 - Added optional compatibility with [MiniMap+](https://www.farming-simulator.com/mod.php?mod_id=362556&title=fs2025) (FS25_minimapPlus). The P2O5, K2O and OM maps join its overlay cycle (`Alt + 9` / `Ctrl + 9`), after the Precision Farming pages. While MiniMap+ is active, the mod's own minimap layer switching is disabled and MiniMap+ controls the layers. Without MiniMap+ nothing changes: the layer follows the product in the sprayer tank, and `Left Alt + .` switches it as before.
