@@ -1061,6 +1061,7 @@ end
 
 -- Solid products: spreader hopper (fill volume) shows the base FERTILIZER fill plane layer.
 local SOLID_PRODUCTS = {"PETISO27", "KARBAMID46", "MAP11_52", "TSP46", "SSP18", "KALISO60", "PATENTKALI", "NPK15_15_15", "NPK8_24_24"}
+VtszNutrients.SOLID_FILL_TYPES = SOLID_PRODUCTS
 
 function VtszNutrients:shareFertilizerFillPlane()
 	local base = g_fillTypeManager:getFillTypeByName("FERTILIZER")
