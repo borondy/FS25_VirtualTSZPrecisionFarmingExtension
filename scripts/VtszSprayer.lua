@@ -9,6 +9,7 @@ VtszSprayer = {}
 VtszSprayer.SPEC_NAME = g_currentModName .. ".vtszSprayer"
 VtszSprayer.SPEC_TABLE_NAME = "spec_" .. VtszSprayer.SPEC_NAME
 VtszSprayer.shape = nil
+VtszSprayer.SOIL_FILL_TYPE = "SOIL" -- spread by every sprayType that lists MANURE (see onPostLoad)
 
 source(g_currentModDirectory .. "scripts/VtszSprayerRateEvent.lua")
 source(g_currentModDirectory .. "scripts/VtszSprayerAutoEvent.lua")
@@ -77,11 +78,26 @@ end
 
 -- Sprayer sprayTypes (effects, sounds, object changes) can be limited to listed fill types, e.g. fillTypes="LIQUIDFERTILIZER HERBICIDE".
 -- Our liquids are not in those lists, so the spray effect never started: add them wherever LIQUIDFERTILIZER is listed.
+-- Same for SOIL (beet tare, Szalok map) wherever MANURE is listed: a bulk tank (fillTypeCategories="BULK") accepts SOIL, but the
+-- manure sprayType stayed inactive for it, so the trailer was filled and never spread (e.g. Fliegl ASW 381).
 function VtszSprayer:onPostLoad(savegame)
 	local specSprayer = self.spec_sprayer
+	local hasSoil = g_fillTypeManager:getFillTypeIndexByName(VtszSprayer.SOIL_FILL_TYPE) ~= nil
 	for _, sprayType in ipairs(specSprayer.sprayTypes or {}) do
 		local fillTypes = sprayType.fillTypes
 		if fillTypes ~= nil then
+			if hasSoil then
+				local hasManure = false
+				local hasSoilListed = false
+				for _, name in ipairs(fillTypes) do
+					local upperName = name:upper() -- the vehicle XML often writes fillTypes="manure"
+					hasManure = hasManure or upperName == "MANURE"
+					hasSoilListed = hasSoilListed or upperName == VtszSprayer.SOIL_FILL_TYPE
+				end
+				if hasManure and not hasSoilListed then
+					table.insert(fillTypes, VtszSprayer.SOIL_FILL_TYPE)
+				end
+			end
 			local hasLiquid = false
 			local present = {}
 			for _, name in ipairs(fillTypes) do

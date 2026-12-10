@@ -2,6 +2,11 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
+## 1.0.3.1 (2026-12-04)
+
+- Fix: SOIL (beet tare) can be spread by every spreader that spreads manure. Spreaders with a bulk tank (e.g. Fliegl ASW 381) could be filled with SOIL but did not spread it, because their manure spray type did not list SOIL. The mod now adds SOIL to every spray type that lists MANURE (only on maps that have SOIL).
+- Magyarul: Javítás: a SOIL (répa melletti föld) minden olyan szóróval szórható, amely trágyát szór. Az ömlesztett tartályos szórók (pl. Fliegl ASW 381) tölthetők voltak SOIL-lal, de nem szórták, mert a trágya szórástípusuk nem sorolta fel. A mod most minden MANURE-t felsoroló szórástípushoz hozzáadja a SOIL-t (csak SOIL-lal rendelkező térképen).
+
 ## 1.0.3.0 (2026-12-04)
 
 - Added optional compatibility with [MiniMap+](https://www.farming-simulator.com/mod.php?mod_id=362556&title=fs2025) (FS25_minimapPlus). The P2O5, K2O and OM maps join its overlay cycle (`Alt + 9` / `Ctrl + 9`), after the Precision Farming pages. While MiniMap+ is active, the mod's own minimap layer switching is disabled and MiniMap+ controls the layers. Without MiniMap+ nothing changes: the layer follows the product in the sprayer tank, and `Left Alt + .` switches it as before.
