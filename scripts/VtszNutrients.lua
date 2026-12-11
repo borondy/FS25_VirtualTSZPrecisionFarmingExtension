@@ -251,8 +251,13 @@ function VtszNutrients:getNutrientsPerHa(fillTypeIndex, litersPerHa)
 	if fillType ~= nil and nitrogenMap ~= nil then
 		local amount = nitrogenMap:getNitrogenAmountFromFillType(fillTypeIndex)
 		if amount ~= nil and amount > 0 then
-			-- massPerLiter is tonnes per liter
-			nitrogen = litersPerHa * fillType.massPerLiter * 1000 * amount
+			if fillTypeIndex == FillType.LIQUIDMANURE then
+				-- PF's own slurry formula (NitrogenMap:getFertilizerUsageByNitrogenAmount): amount is kg N per liter, no density
+				nitrogen = litersPerHa * amount
+			else
+				-- massPerLiter is tonnes per liter
+				nitrogen = litersPerHa * fillType.massPerLiter * 1000 * amount
+			end
 		end
 	end
 	for _, map in ipairs(self.maps) do
@@ -446,7 +451,7 @@ function VtszNutrients:applySpray(shape, sprayTypeIndex, fillTypeIndex, litersPe
 	if self.debug then
 		local now = g_time or 0
 		if self.lastDebugTime == nil or now - self.lastDebugTime > 1000 then
-			self:debugThrottled(string.format("spray fillType=%s l/ha=%.0f width=%s P=%.2f K=%.2f OM=%.4f pixels=%s locked=%s (dosed=%s)", tostring(g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)), litersPerHa, tostring(self.debugWidth), sprayUnits[1] or 0, sprayUnits[2] or 0, sprayUnits[3] or 0, tostring(debugPixels), tostring(debugLocked), tostring((debugPixels or 0) - (debugLocked or 0))))
+			self:debugThrottled(string.format("spray fillType=%s l/ha=%.0f width=%s P=%.2f K=%.2f OM=%.4f pixels=%s locked=%s (dosed=%s)%s", tostring(g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)), litersPerHa, tostring(self.debugWidth), sprayUnits[1] or 0, sprayUnits[2] or 0, sprayUnits[3] or 0, tostring(debugPixels), tostring(debugLocked), tostring((debugPixels or 0) - (debugLocked or 0)), self.debugPf or ""))
 		end
 	end
 end
