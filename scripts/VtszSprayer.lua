@@ -642,6 +642,15 @@ function VtszSprayer:onUpdate(dt,isActiveForInput, isActiveForInputIgnoreSelecti
 		return
 	end
 	local nitrogen, phosphorus, potassium = VtszNutrients:getNutrientsPerHa(fillTypeIndex, litersPerHa)
+	if fillTypeIndex == FillType.LIQUIDMANURE then
+		-- PF scales the slurry's N per liter with its simulated quality (manure sensor offset); the N map gets
+		-- liters x that value, so show the same instead of the nominal content
+		local pfSpecName = VtszNutrients:getPFSprayerSpecTableName()
+		local pfSpec = pfSpecName ~= nil and self[pfSpecName] or nil
+		if pfSpec ~= nil and (pfSpec.lastNitrogenProportion or 0) > 0 then
+			nitrogen = litersPerHa * pfSpec.lastNitrogenProportion
+		end
+	end
 	if nitrogen + phosphorus + potassium <= 0 and litersPerHa > 0 then
 		return -- product without nutrients
 	end
@@ -766,6 +775,12 @@ function VtszSprayer:vtszApplyNutrients(workArea, dt)
 	local hectarePerSecond = totalWidth * (speed / 3.6) / 10000
 	local litersPerHa = litersPerSecond / hectarePerSecond
 	VtszNutrients.debugWidth = totalWidth
+	if VtszNutrients.debug then
+		-- PF auto mode inputs, to compare the HUD need with the N the sprayer is asked for
+		local pfSpecName = VtszNutrients:getPFSprayerSpecTableName()
+		local pfSpec = pfSpecName ~= nil and self[pfSpecName] or nil
+		VtszNutrients.debugPf = pfSpec ~= nil and string.format(" | PF auto=%s nTarget=%s nActual=%s N/ha=%.1f", tostring(pfSpec.sprayAmountAutoMode), tostring(pfSpec.nTargetValue), tostring(pfSpec.nActualValue), litersPerHa * (pfSpec.lastNitrogenProportion or 0)) or nil
+	end
 
 	local sx, _, sz = getWorldTranslation(workArea.start)
 	local wx, _, wz = getWorldTranslation(workArea.width)
