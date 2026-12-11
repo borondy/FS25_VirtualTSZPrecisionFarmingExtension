@@ -1,5 +1,5 @@
 -- VirtualTSZ Precision Farming Extension: P2O5, K2O and organic matter maps for Precision Farming.
--- Entry point (extraSourceFiles). Runs after FS25_precisionFarming and FS25_0_TRPFConfigurator (dependencies).
+-- Entry point (extraSourceFiles). Runs after FS25_precisionFarming (dependency). Works with or without FS25_0_TRPFConfigurator: fill types it (or any other mod) already registered with PF are skipped.
 
 VtszConfig = {
 	inputScale = 1,
@@ -102,6 +102,80 @@ else
 		end
 		oldFinalizeTypes(self, ...)
 	end
+
+	---------------------------------------------------------------------------------------------
+	-- 3. Register the nitrogen data (application rates, N mass fraction) of the shop products with the PF nitrogen map,
+	--    right after PF loaded it (PrecisionFarming:loadMap -> NitrogenMap:loadFromXML, server and client).
+	---------------------------------------------------------------------------------------------
+	local nitrogenMap = pf.nitrogenMap
+	if nitrogenMap ~= nil then
+		local oldLoadFromXML = nitrogenMap.loadFromXML
+		nitrogenMap.loadFromXML = function(self, ...)
+			local result = oldLoadFromXML(self, ...)
+			VtszNutrients:registerNitrogenProducts()
+			return result
+		end
+	else
+		logError("Precision Farming nitrogen map not found, the shop products get no nitrogen data")
+	end
+end
+
+-- Adds the N application rates and N amounts of config/NitrogenProducts.xml to the PF nitrogen map, in the structure PF's
+-- NitrogenMap:loadApplicationRatesFromXML / loadFertilizerUsageFromXML build. Fill types already known to the map
+-- (registered by FS25_0_TRPFConfigurator or another mod) are left alone, so the mod works with or without TR.
+function VtszNutrients:registerNitrogenProducts()
+	local nitrogenMap = pf ~= nil and pf.nitrogenMap or nil
+	if nitrogenMap == nil or nitrogenMap.applicationRates == nil or nitrogenMap.fertilizerUsage == nil then
+		return
+	end
+	local xmlFile = loadXMLFile("VtszNitrogenProducts", modDir .. "config/NitrogenProducts.xml")
+	if xmlFile == nil or xmlFile == 0 then
+		logError("config/NitrogenProducts.xml could not be loaded")
+		return
+	end
+	local added, skipped = 0, 0
+	local i = 0
+	while true do
+		local key = string.format("vtszNitrogenProducts.product(%d)", i)
+		if not hasXMLProperty(xmlFile, key) then
+			break
+		end
+		i = i + 1
+		local name = getXMLString(xmlFile, key .. "#fillType")
+		local fillTypeIndex = name ~= nil and g_fillTypeManager:getFillTypeIndexByName(name) or nil
+		if fillTypeIndex == nil or fillTypeIndex == FillType.UNKNOWN then
+			logError("nitrogen product '%s': unknown fill type", tostring(name))
+		elseif nitrogenMap.fertilizerFillTypes ~= nil and nitrogenMap.fertilizerFillTypes[fillTypeIndex] ~= nil then
+			skipped = skipped + 1
+		else
+			local applicationRate = {
+				fillTypeIndex = fillTypeIndex,
+				autoAdjustToFruit = Utils.getNoNil(getXMLBool(xmlFile, key .. "#autoAdjustToFruit"), false),
+				regularRate = getXMLFloat(xmlFile, key .. "#regularRate"),
+				ratesBySoilType = {},
+			}
+			local j = 0
+			while true do
+				local soilKey = string.format("%s.soil(%d)", key, j)
+				if not hasXMLProperty(xmlFile, soilKey) then
+					break
+				end
+				table.insert(applicationRate.ratesBySoilType, {
+					soilTypeIndex = getXMLInt(xmlFile, soilKey .. "#soilTypeIndex") or 1,
+					rate = (getXMLInt(xmlFile, soilKey .. "#rate") or 5) / nitrogenMap.amountPerState,
+				})
+				j = j + 1
+			end
+			table.insert(nitrogenMap.applicationRates, applicationRate)
+			table.insert(nitrogenMap.fertilizerUsage.nAmounts, { fillTypeIndex = fillTypeIndex, amount = getXMLFloat(xmlFile, key .. "#nitrogen") or 1 })
+			if nitrogenMap.fertilizerFillTypes ~= nil then
+				nitrogenMap.fertilizerFillTypes[fillTypeIndex] = fillTypeIndex
+			end
+			added = added + 1
+		end
+	end
+	delete(xmlFile)
+	logInfo("nitrogen products registered: %d added, %d already known", added, skipped)
 end
 
 ----------------------------------------------------------------------------------------------------

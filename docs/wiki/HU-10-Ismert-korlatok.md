@@ -43,7 +43,7 @@ A térképeknek felső határa van, ami fölött a többlet elvész: a P térké
 ## Kijuttatás és termékek
 
 ### Miért nem szór semmit az automatikus mennyiség egy nitrogénben gazdag terméknél?
-A P/K alapú automatikus mennyiség sosem juttat ki több nitrogént, mint amennyit a PF saját automatája az adott helyen kijuttatna. Ha a nitrogéncél már teljesül, a mennyiség 0-ra esik és a szóró nem szór, akkor sem, ha a P vagy a K hiányzik. Ilyenkor nitrogénmentes vagy P/K-dús terméket használj. Részletek: [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
+A P/K alapú automatikus mennyiség sosem juttat ki több nitrogént, mint amennyit a PF saját automatája az adott helyen kijuttatna. Ha a nitrogéncél már teljesül, a mennyiség 0-ra esik és a szóró nem szór, akkor sem, ha a P vagy a K hiányzik. Ilyenkor nitrogénmentes vagy P/K-dús terméket használj. Részletek: [Automata adagolás](HU-13-Automata-adagolas), [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
 
 ### Miért nem látszik a második termék nitrogénje a nitrogéntérképen?
 A PF nitrogéntérképe a talaj spray típusa szerint zár, és a bolti termékek mind ugyanazt a típust (`FERTILIZER`) használják. Ezt az állapotot kell keresned az Easy Development Controls modban. Ha két nitrogént tartalmazó terméket szórsz ugyanarra a pixelre művelés nélkül, a másodiké várhatóan nem kerül a PF nitrogéntérképére. A mod saját P, K és OM térképein viszont mindkét termék számít. Ezt szándékosan nem oldottuk meg: minden termékhez külön talajtípus sokat rontana a játék futásán.

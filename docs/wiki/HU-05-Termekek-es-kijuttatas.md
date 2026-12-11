@@ -6,7 +6,7 @@
 
 - 9 szilárd és 2 folyékony termék, nitrogénnel, foszforral és káliummal.
 - A nitrogén nélküli termékeknél a mennyiséget te állítod be (`Bal Alt + K` és `Bal Alt + M`).
-- A foszfor és a kálium automatikus mennyiségét a mod számolja a felfedett térképből: pontosan a célig hiányzó mennyiséget juttatja ki.
+- A foszfor és a kálium automatikus mennyiségét a mod számolja a felfedett térképből: pontosan a célig hiányzó mennyiséget juttatja ki. Rövid útmutató a billentyűkkel: [Automata adagolás](HU-13-Automata-adagolas).
 - Ugyanaz a termék ugyanarra a pixelre egy menetben számít, ezért egyben szórd ki a teljes mennyiséget.
 - A HUD, a minitérkép és a súgó megmutatja, mi kerül a talajba.
 - Ha még nem vettél talajmintát: [Első lépések](HU-01-Elso-lepesek)
@@ -104,6 +104,8 @@ Az alapértékek kb. 250 kg/ha terméknek felelnek meg. Billentyűk: `Bal Alt + 
 
 ## Automatikus mennyiség P-re és K-ra
 
+Rövid változat a billentyűkombinációkkal: [Automata adagolás](HU-13-Automata-adagolas).
+
 A Precision Farming automatikus adagolója csak a nitrogénre figyel. A mod ezt kiegészíti: kiszámolja a szükséges l/ha mennyiséget a felfedett P vagy K térképből.
 
 ### Alap tápanyag
@@ -179,5 +181,6 @@ Mind átköthető a játék billentyűbeállításaiban. A mod saját akciókat 
 - [Foszfor](HU-02-Foszfor) és [Kálium](HU-03-Kalium): mit okoz a hiány
 - [Szerves anyag](HU-04-Szerves-anyag): a trágyák hatása a humuszra
 - [Vetésforgók](HU-06-Vetesforgok): példák a termékek használatára
+- [Automata adagolás](HU-13-Automata-adagolas): melyik termék, melyik billentyű, a nitrogénkorlát
 - [Minden termék tápanyagtartalma](HU-12-Tapanyag-osszesito): egy táblázat az összes termékről
 - [Ismert korlátok](HU-10-Ismert-korlatok)

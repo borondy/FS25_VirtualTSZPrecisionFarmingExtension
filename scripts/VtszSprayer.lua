@@ -9,6 +9,7 @@ VtszSprayer = {}
 VtszSprayer.SPEC_NAME = g_currentModName .. ".vtszSprayer"
 VtszSprayer.SPEC_TABLE_NAME = "spec_" .. VtszSprayer.SPEC_NAME
 VtszSprayer.shape = nil
+VtszSprayer.MANURE_EXTRA_FILL_TYPES = { "SOIL", "COMPOST", "SEPARATED_MANURE" } -- spread by every sprayType that lists MANURE (see vtszExtendFillTypes), those the map defines
 
 source(g_currentModDirectory .. "scripts/VtszSprayerRateEvent.lua")
 source(g_currentModDirectory .. "scripts/VtszSprayerAutoEvent.lua")
@@ -53,7 +54,6 @@ end
 
 function VtszSprayer.registerEventListeners(vehicleType)
 	SpecializationUtil.registerEventListener(vehicleType, "onLoad", VtszSprayer)
-	SpecializationUtil.registerEventListener(vehicleType, "onPostLoad", VtszSprayer)
 	SpecializationUtil.registerEventListener(vehicleType, "onDelete", VtszSprayer)
 	SpecializationUtil.registerEventListener(vehicleType, "onReadStream", VtszSprayer)
 	SpecializationUtil.registerEventListener(vehicleType, "onWriteStream", VtszSprayer)
@@ -73,18 +73,51 @@ function VtszSprayer:onLoad(savegame)
 	spec.autoRate = nil -- l/ha of the current update, nil = no data (rate as set by hand)
 	spec.autoRateValid = false -- implement off: autoRate is the last sample and is kept (see vtszUpdateAutoRate)
 	VtszNutrients:aliasLiquidMaterials()
+	VtszSprayer.vtszExtendFillTypes(self)
 end
 
--- Sprayer sprayTypes (effects, sounds, object changes, usage) can be limited to listed fill types, e.g. fillTypes="fertilizer unknown"
--- (DLC spreaders such as the AS2100) or "LIQUIDFERTILIZER HERBICIDE". Sprayer:getActiveSprayType finds no sprayType for a fill
--- type outside the list: no spraying at all. Add our products wherever their base fill type is listed.
-function VtszSprayer:onPostLoad(savegame)
-	local specSprayer = self.spec_sprayer
+-- Our fill types are accepted wherever their base fill type is: tanks (fillUnits) and spray types.
+-- Must run in onLoad, not onPostLoad: FillUnit:onPostLoad restores the saved fill levels and drops fill types the unit does not
+-- support yet, so a reloaded savegame lost the products (or COMPOST in a manure spreader). Sprayer:onLoad has built the
+-- sprayTypes by then.
+--   FERTILIZER / LIQUIDFERTILIZER: our solid / liquid products. Tanks list fill types explicitly (fillTypes="fertilizer",
+--     "seeds fertilizer": spreaders, seeders), only the sprayer category is extended by xml/fillTypes.xml. Sprayer sprayTypes
+--     (effects, sounds, usage) can be limited to listed fill types too, e.g. fillTypes="fertilizer unknown" (DLC AS2100):
+--     Sprayer:getActiveSprayType finds no sprayType for a fill type outside the list, so nothing is sprayed.
+--   MANURE: SOIL (beet tare, Szalok map), COMPOST, SEPARATED_MANURE, those the savegame defines. A bulk tank
+--     (fillTypeCategories="BULK") accepts SOIL, but the manure sprayType stayed inactive for it (e.g. Fliegl ASW 381).
+function VtszSprayer:vtszExtendFillTypes()
+	local manureExtras = {}
+	for _, name in ipairs(VtszSprayer.MANURE_EXTRA_FILL_TYPES) do
+		if g_fillTypeManager:getFillTypeIndexByName(name) ~= nil then
+			table.insert(manureExtras, name)
+		end
+	end
 	local families = {
 		FERTILIZER = VtszNutrients.SOLID_FILL_TYPES,
 		LIQUIDFERTILIZER = VtszNutrients.LIQUID_FILL_TYPES,
+		MANURE = manureExtras,
 	}
-	for _, sprayType in ipairs(specSprayer.sprayTypes or {}) do
+
+	for _, fillUnit in ipairs(self.spec_fillUnit ~= nil and self.spec_fillUnit.fillUnits or {}) do
+		local supported = fillUnit.supportedFillTypes
+		if supported ~= nil then
+			for baseName, products in pairs(families) do
+				local baseIndex = g_fillTypeManager:getFillTypeIndexByName(baseName)
+				if baseIndex ~= nil and supported[baseIndex] then
+					for _, name in ipairs(products) do
+						local index = g_fillTypeManager:getFillTypeIndexByName(name)
+						if index ~= nil then
+							supported[index] = true
+						end
+					end
+				end
+			end
+		end
+	end
+
+	local specSprayer = self.spec_sprayer
+	for _, sprayType in ipairs(specSprayer ~= nil and specSprayer.sprayTypes or {}) do
 		local fillTypes = sprayType.fillTypes
 		if fillTypes ~= nil then
 			local present = {}
@@ -279,12 +312,14 @@ function VtszSprayer:vtszUpdateAutoRate()
 			active = spec.autoOn
 		else
 			local pfSpec = self:vtszGetPFSpec()
-			-- turned on, PF's lastLitersPerHectar is the real rate
-			active = not turnedOn and pfSpec ~= nil and pfSpec.sprayAmountAutoMode and pfSpec.isFertilizing == true
+			-- turned on, PF's lastLitersPerHectar is the real rate (the HUD shows it); the sample still runs so the nitrogen
+			-- limit note (autoNLimited) is also shown while spreading
+			active = pfSpec ~= nil and pfSpec.sprayAmountAutoMode and pfSpec.isFertilizing == true
 		end
 	end
 	if not active then
 		spec.autoRate = nil
+		spec.autoNLimited = false
 		spec.autoRateValid = false
 		return
 	end
@@ -296,6 +331,7 @@ function VtszSprayer:vtszUpdateAutoRate()
 		end
 	end
 	spec.autoRate = nil
+	spec.autoNLimited = false -- true when the nitrogen cap below cut the P / K rate (shown on the HUD)
 	spec.autoRateValid = true
 	spec.autoRateFillType = fillTypeIndex
 	spec.autoRateX = posX
@@ -323,6 +359,9 @@ function VtszSprayer:vtszUpdateAutoRate()
 				-- PF product: the N it carries along must not exceed what PF's auto mode wants here
 				local nLimit = VtszNutrients:getNitrogenNeedLiters(fillTypeIndex, x, z)
 				if nLimit ~= nil then
+					if nLimit < rate then
+						spec.autoNLimited = true
+					end
 					rate = math.min(rate, nLimit)
 				end
 			end
@@ -619,6 +658,11 @@ function VtszSprayer:onUpdate(dt,isActiveForInput, isActiveForInputIgnoreSelecti
 		autoNote .. string.format(VtszNutrients:getText("vtsz_hud_rate", "%s: %d l/ha"), fillType.title, litersPerHa),
 		string.format(VtszNutrients:getText("vtsz_hud_npk", "N %d | P2O5 %d | K2O %d kg/ha"), nitrogen, phosphorus, potassium)
 	}
+	-- P / K based automatic rate of a product with nitrogen, cut by the nitrogen cap: say why the gap is not filled
+	local spec = self[VtszSprayer.SPEC_TABLE_NAME]
+	if baseId ~= nil and not noData and spec.autoNLimited and not VtszNutrients:isRateControlled(fillTypeIndex) then
+		table.insert(self.vtszHudLines, VtszNutrients:getText("vtsz_hud_nlimit", "Limited by nitrogen: use a nitrogen-free product for the rest"))
+	end
 	local inputHelp = g_currentMission.hud.inputHelp
 	if inputHelp:getVisible() then
 		-- help menu open: lines go into its extra text area

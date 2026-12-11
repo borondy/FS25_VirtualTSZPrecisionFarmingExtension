@@ -69,6 +69,7 @@ Részletek: [Szerves anyag](HU-04-Szerves-anyag)
 ## Még a modban
 
 - 11 bolti termék valósághű NPK-tartalommal: [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas)
+- Automata adagolás a térképből, a billentyűkkel: [Automata adagolás](HU-13-Automata-adagolas)
 - Automatikus kijuttatási mennyiség foszforra és káliumra (a Precision Farming saját automatája csak a nitrogént kezeli).
 - HUD, amely hektáronként mutatja a kijuttatott N, P₂O₅ és K₂O mennyiséget.
 - Minitérkép-réteg, amely a permetezőben lévő terméket követi.
@@ -80,7 +81,7 @@ Részletek: [Szerves anyag](HU-04-Szerves-anyag)
 | Mire van szükség | Megjegyzés |
 |---|---|
 | Precision Farming DLC (`FS25_precisionFarming`) | |
-| [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`) | 2048 × 2048-as térképek |
+| [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`) | Nem kötelező. 2048 × 2048-as térképeket ad; nélküle a mod saját szórástípusokat és N-mennyiségeket regisztrál |
 
 Dedikált szerveren a modot a szerverre és minden kliensre fel kell tenni.
 

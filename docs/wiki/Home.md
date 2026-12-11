@@ -69,6 +69,7 @@ Details: [Organic matter](EN-04-Organic-Matter)
 ## Also in the mod
 
 - 11 shop products with realistic NPK contents: [Products and application](EN-05-Products-and-Application)
+- Automatic rate from the map, with the keys: [Automatic rate](EN-13-Automatic-Rate)
 - Automatic application rate for phosphorus and potassium (Precision Farming's own automatic rate only handles nitrogen).
 - A HUD that shows the N, P₂O₅ and K₂O you apply per hectare.
 - A minimap layer that follows the product in the sprayer.
@@ -80,7 +81,7 @@ Details: [Organic matter](EN-04-Organic-Matter)
 | What you need | Note |
 |---|---|
 | Precision Farming DLC (`FS25_precisionFarming`) | |
-| [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`) | 2048 × 2048 maps |
+| [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`) | Optional. Provides 2048 × 2048 maps; without it the mod registers its own spray types and N rates |
 
 On a dedicated server the mod must be installed on the server and on every client.
 

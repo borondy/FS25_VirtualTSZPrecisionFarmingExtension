@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="108">
     <author>VirtualTSZ,</author>
-    <version>1.0.4.0</version>
+    <version>1.1.0.0</version>
     <cedits>Grzesiek2202 for Polish translation</cedits>
     <title>
 		<pl>Rozszerzenie VirtualTSZ do rolnictwa precyzyjnego</pl>
@@ -9,22 +9,25 @@
         <hu>VirtualTSZ Precision Farming kiegészítő</hu>
         <fr>VirtualTSZ Precision Farming Extension</fr>
         <de>VirtualTSZ Precision Farming Erweiterung</de>
+        <cz>Rozšíření VirtualTSZ pro Precision Farming</cz>
     </title>
     <description>
-		<pl><![CDATA[Rozszerza zakres rolnictwa precyzyjnego o fosfor (P), potas (K) oraz organiczny materiał. Rozrzucanie obornika, gnojowicy, pofermentu oraz nawozów uzupełnia zasoby składników w warstwach gleby, zbiory powodują ich usunięcie, a niski poziom tych składników prowadzi do spadku plonów (nigdy wiecej, na co pozwala rolnictwo precyzyjne). Wymaga dodatku Precyzyjne Rolnictwo oraz [TR] Konfigurator Rolnictwa Precyzyjnego (2048 x 2048 maps).]]></pl>
-        <en><![CDATA[Extends Precision Farming with phosphorus (P), potassium (K) and organic matter maps. Spreading manure, slurry, digestate and fertilizers updates the layers, harvest removes nutrients, and a low level lowers the yield (never above what Precision Farming allows). Requires Precision Farming and the [TR] Precision Farming Configurator (2048 x 2048 maps).]]></en>
-        <hu><![CDATA[A Precision Farming-et foszfor (P), kálium (K) és szervesanyag térképekkel bővíti. A trágya, hígtrágya, biogáz-iszap és műtrágyák kijuttatása frissíti a rétegeket, a betakarítás tápanyagot von el, az alacsony szint pedig csökkenti a termést (a Precision Farming által engedett érték fölé soha nem megy). Kell hozzá a Precision Farming és a [TR] Precision Farming Configurator (2048 x 2048 térképek).]]></hu>
-        <fr><![CDATA[Étend Precision Farming avec des cartes du phosphore (P), du potassium (K) et de la matière organique. L'épandage de fumier, de lisier, de digestat et d'engrais met à jour les couches, la récolte exporte des éléments nutritifs, et un niveau trop bas diminue le rendement (jamais au-delà de ce que Precision Farming autorise). Nécessite Precision Farming et le [TR] Precision Farming Configurator (cartes 2048 x 2048).]]></fr>
-        <de><![CDATA[Erweitert Precision Farming um Karten für Phosphor (P), Kalium (K) und organische Substanz. Das Ausbringen von Mist, Gülle, Gärrest und Düngern aktualisiert die Ebenen, die Ernte entzieht Nährstoffe, und ein niedriger Gehalt senkt den Ertrag (nie höher, als Precision Farming es zulässt). Erfordert Precision Farming und den [TR] Precision Farming Configurator (2048 x 2048 Karten).]]></de>
+		<pl><![CDATA[Rozszerza zakres rolnictwa precyzyjnego o fosfor (P), potas (K) oraz organiczny materiał. Rozrzucanie obornika, gnojowicy, pofermentu oraz nawozów uzupełnia zasoby składników w warstwach gleby, zbiory powodują ich usunięcie, a niski poziom tych składników prowadzi do spadku plonów (nigdy wiecej, na co pozwala rolnictwo precyzyjne). Wymaga dodatku Precyzyjne Rolnictwo.]]></pl>
+        <en><![CDATA[Extends Precision Farming with phosphorus (P), potassium (K) and organic matter maps. Spreading manure, slurry, digestate and fertilizers updates the layers, harvest removes nutrients, and a low level lowers the yield (never above what Precision Farming allows). Requires Precision Farming.]]></en>
+        <hu><![CDATA[A Precision Farming-et foszfor (P), kálium (K) és szervesanyag térképekkel bővíti. A trágya, hígtrágya, biogáz-iszap és műtrágyák kijuttatása frissíti a rétegeket, a betakarítás tápanyagot von el, az alacsony szint pedig csökkenti a termést (a Precision Farming által engedett érték fölé soha nem megy). Kell hozzá a Precision Farming.]]></hu>
+        <fr><![CDATA[Étend Precision Farming avec des cartes du phosphore (P), du potassium (K) et de la matière organique. L'épandage de fumier, de lisier, de digestat et d'engrais met à jour les couches, la récolte exporte des éléments nutritifs, et un niveau trop bas diminue le rendement (jamais au-delà de ce que Precision Farming autorise). Nécessite Precision Farming.]]></fr>
+        <de><![CDATA[Erweitert Precision Farming um Karten für Phosphor (P), Kalium (K) und organische Substanz. Das Ausbringen von Mist, Gülle, Gärrest und Düngern aktualisiert die Ebenen, die Ernte entzieht Nährstoffe, und ein niedriger Gehalt senkt den Ertrag (nie höher, als Precision Farming es zulässt). Erfordert Precision Farming.]]></de>
+        <cz><![CDATA[Rozšiřuje Precision Farming o mapy fosforu (P), draslíku (K) a organické hmoty. Rozmetání chlévské mrvy, kejdy, digestátu a hnojiv aktualizuje vrstvy, sklizeň odebírá živiny a nízká úroveň snižuje výnos (nikdy nad hodnotu, kterou Precision Farming dovoluje). Vyžaduje Precision Farming.]]></cz>
     </description>
     <iconFilename>icon.dds</iconFilename>
     <multiplayer supported="true"/>
     <dependencies>
         <dependency>FS25_precisionFarming</dependency>
-        <dependency>FS25_0_TRPFConfigurator</dependency>
     </dependencies>
     <l10n filenamePrefix="l10n/l10n"/>
     <fillTypes filename="xml/fillTypes.xml"/>
+    <!-- plain base-game spray types; the Precision Farming nitrogen data is registered by scripts/VtszNutrients.lua from config/NitrogenProducts.xml -->
+    <sprayTypes filename="xml/sprayTypes.xml"/>
     <!-- spreader particle effect for the solid products (base FERTILIZER effect) -->
     <motionPathEffects filename="xml/motionPathEffects.xml"/>
 
@@ -52,108 +55,6 @@
         <storeItem xmlFilename="shop/ibc_ELESZTOVINASZ.xml"/>
         <storeItem xmlFilename="shop/multiPurchase_ibc_ELESZTOVINASZ.xml"/>
     </storeItems>
-
-    <!-- TR Configurator registers the spray types and hands them to Precision Farming; solids go to spreaders, liquids to sprayers -->
-    <thPFConfig>
-        <sprayTypes>
-            <sprayType name="PETISO27" type="FERTILIZER" litersPerSecond="0.0048" sprayGroundType="FERTILIZER">
-                <applicationRate autoAdjustToFruit="true" regularRate="100">
-                    <soil soilTypeIndex="1" rate="40"/>
-                    <soil soilTypeIndex="2" rate="60"/>
-                    <soil soilTypeIndex="3" rate="80"/>
-                    <soil soilTypeIndex="4" rate="60"/>
-                </applicationRate>
-                <fertilizerUsage>
-                    <nitrogen amount="0.27"/>
-                </fertilizerUsage>
-                <mapping group="FERTILIZER" isLiquid="false"/>
-            </sprayType>
-            <sprayType name="KARBAMID46" type="FERTILIZER" litersPerSecond="0.0064" sprayGroundType="FERTILIZER">
-                <applicationRate autoAdjustToFruit="true" regularRate="100">
-                    <soil soilTypeIndex="1" rate="40"/>
-                    <soil soilTypeIndex="2" rate="60"/>
-                    <soil soilTypeIndex="3" rate="80"/>
-                    <soil soilTypeIndex="4" rate="60"/>
-                </applicationRate>
-                <fertilizerUsage>
-                    <nitrogen amount="0.46"/>
-                </fertilizerUsage>
-                <mapping group="FERTILIZER" isLiquid="false"/>
-            </sprayType>
-            <sprayType name="MAP11_52" type="FERTILIZER" litersPerSecond="0.005" sprayGroundType="FERTILIZER">
-                <applicationRate autoAdjustToFruit="true" regularRate="40">
-                    <soil soilTypeIndex="1" rate="16"/>
-                    <soil soilTypeIndex="2" rate="24"/>
-                    <soil soilTypeIndex="3" rate="32"/>
-                    <soil soilTypeIndex="4" rate="24"/>
-                </applicationRate>
-                <fertilizerUsage>
-                    <nitrogen amount="0.11"/>
-                </fertilizerUsage>
-                <mapping group="FERTILIZER" isLiquid="false"/>
-            </sprayType>
-            <sprayType name="TSP46" type="FERTILIZER" litersPerSecond="0.004364" sprayGroundType="FERTILIZER">
-                <mapping group="FERTILIZER" isLiquid="false"/>
-            </sprayType>
-            <sprayType name="SSP18" type="FERTILIZER" litersPerSecond="0.004571" sprayGroundType="FERTILIZER">
-                <mapping group="FERTILIZER" isLiquid="false"/>
-            </sprayType>
-            <sprayType name="KALISO60" type="FERTILIZER" litersPerSecond="0.004364" sprayGroundType="FERTILIZER">
-                <mapping group="FERTILIZER" isLiquid="false"/>
-            </sprayType>
-            <sprayType name="PATENTKALI" type="FERTILIZER" litersPerSecond="0.004034" sprayGroundType="FERTILIZER">
-                <mapping group="FERTILIZER" isLiquid="false"/>
-            </sprayType>
-            <sprayType name="NPK15_15_15" type="FERTILIZER" litersPerSecond="0.004571" sprayGroundType="FERTILIZER">
-                <applicationRate autoAdjustToFruit="true" regularRate="100">
-                    <soil soilTypeIndex="1" rate="40"/>
-                    <soil soilTypeIndex="2" rate="60"/>
-                    <soil soilTypeIndex="3" rate="80"/>
-                    <soil soilTypeIndex="4" rate="60"/>
-                </applicationRate>
-                <fertilizerUsage>
-                    <nitrogen amount="0.15"/>
-                </fertilizerUsage>
-                <mapping group="FERTILIZER" isLiquid="false"/>
-            </sprayType>
-            <sprayType name="NPK8_24_24" type="FERTILIZER" litersPerSecond="0.004571" sprayGroundType="FERTILIZER">
-                <applicationRate autoAdjustToFruit="true" regularRate="40">
-                    <soil soilTypeIndex="1" rate="16"/>
-                    <soil soilTypeIndex="2" rate="24"/>
-                    <soil soilTypeIndex="3" rate="32"/>
-                    <soil soilTypeIndex="4" rate="24"/>
-                </applicationRate>
-                <fertilizerUsage>
-                    <nitrogen amount="0.08"/>
-                </fertilizerUsage>
-                <mapping group="FERTILIZER" isLiquid="false"/>
-            </sprayType>
-            <sprayType name="NITROSOL30" type="FERTILIZER" litersPerSecond="0.0081" sprayGroundType="FERTILIZER">
-                <applicationRate autoAdjustToFruit="true" regularRate="100">
-                    <soil soilTypeIndex="1" rate="40"/>
-                    <soil soilTypeIndex="2" rate="60"/>
-                    <soil soilTypeIndex="3" rate="80"/>
-                    <soil soilTypeIndex="4" rate="60"/>
-                </applicationRate>
-                <fertilizerUsage>
-                    <nitrogen amount="0.3"/>
-                </fertilizerUsage>
-                <mapping group="FERTILIZER" isLiquid="true"/>
-            </sprayType>
-            <sprayType name="ELESZTOVINASZ" type="FERTILIZER" litersPerSecond="0.0081" sprayGroundType="FERTILIZER">
-                <applicationRate autoAdjustToFruit="true" regularRate="40">
-                    <soil soilTypeIndex="1" rate="16"/>
-                    <soil soilTypeIndex="2" rate="24"/>
-                    <soil soilTypeIndex="3" rate="32"/>
-                    <soil soilTypeIndex="4" rate="24"/>
-                </applicationRate>
-                <fertilizerUsage>
-                    <nitrogen amount="0.018"/>
-                </fertilizerUsage>
-                <mapping group="FERTILIZER" isLiquid="true"/>
-            </sprayType>
-        </sprayTypes>
-    </thPFConfig>
 
     <extraSourceFiles>
         <sourceFile filename="scripts/VtszNutrients.lua"/>

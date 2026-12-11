@@ -12,7 +12,7 @@ Játékosként nem kell ismerned ezt az oldalt: a hétköznapi használathoz az 
 
 ## Használhatom a saját térképemen?
 
-A mod két másik modra épül, mindkettő kell hozzá: a **Precision Farming** (`FS25_precisionFarming`) és a **TR PF Configurator** (`FS25_0_TRPFConfigurator`). A térkép méretét a mod a PF talajtérképéből veszi, nem tartalmaz beégetett méretet. Ha a talajtérkép nem 2048 × 2048, a mod azt a méretet használja, és figyelmeztetést ír a logba (a TR-rel együtt 2048 a várt méret).
+A mod egy másik modra épül: a **Precision Farmingra** (`FS25_precisionFarming`). A **TR PF Configurator** (`FS25_0_TRPFConfigurator`) nem kötelező; nélküle a mod saját szórástípusokat és nitrogén-kijuttatási mennyiségeket regisztrál. A térkép méretét a mod a PF talajtérképéből veszi, nem tartalmaz beégetett méretet. Ha a talajtérkép nem 2048 × 2048, a mod azt a méretet használja, és figyelmeztetést ír a logba (1024 vagy 2048 a várt méret; 2048 csak akkor, ha a TR vagy a térkép biztosítja).
 
 **A mod a Szalók térképre készült és arra van hangolva.** Ami Szalók-specifikus:
 

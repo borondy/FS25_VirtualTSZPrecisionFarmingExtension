@@ -460,14 +460,14 @@ function NutrientMap:loadFromXML(xmlFile, key, baseDirectory, configFileName, ma
 	end
 	self:resolveConfig()
 
-	-- size follows PF's soil map (2048 with FS25_0_TRPFConfigurator)
+	-- size follows PF's soil map (1024 or 2048)
 	local size = self.soilMap.sizeX
 	if size == nil and self.soilMap.bitVectorMap ~= nil then
 		size = getBitVectorMapSize(self.soilMap.bitVectorMap)
 	end
 	size = size or 1024
-	if size ~= 2048 then
-		logWarning("%s: soil map size is %d (expected 2048 with FS25_0_TRPFConfigurator), using %d", self.nutrientId, size, size)
+	if size ~= 1024 and size ~= 2048 then
+		logWarning("%s: soil map size is %d (expected 1024 or 2048), using %d", self.nutrientId, size, size)
 	end
 	self.sizeX = size
 	self.sizeY = size

@@ -2,15 +2,15 @@
 
 Jelölés: `[ ]` nincs lefuttatva, `[x]` OK, `[!]` hiba (írd mellé a log sort / leírást).
 `_(auto)_` = a `vtszSelfTest` log igazolja (config és számítás szint). A valódi gépes szórás/aratás (`vtszSelfTest world`, kézi) külön marad.
-Alap: Szalók térkép, FS25_precisionFarming + FS25_0_TRPFConfigurator aktív, a mod deploy-olva (`deploy.ps1`).
+Alap: Szalók térkép, FS25_precisionFarming aktív (a FS25_0_TRPFConfigurator nem kötelező, külön tesztek: 12.12–12.14), a mod deploy-olva (`deploy.ps1`).
 Segéd: `vtszNutrientDebug on`, `vtszNutrientSet <fieldId> <P|K|OM> <távolság a céltól>` (P, K: kg/ha, OM: %-pont; −120 = 120-szal a cél alatt); log: `log.txt`, prefix `[VTSZ-NUT]`.
 A P, K és OM térkép **relatív** (TODO.23): a tárolt érték a talajtípus céljától mért távolság, a 0 minden talajtípuson a cél. Az alábbi `[ ]`-re visszaállított pontok a relatív P/K átállás miatt újratesztelendők; a `vtszSelfTest relative|config|ph|auto|ui|yield` az új számítási szintet fedi.
 
 ## 0. Előkészítés
 - [x] 0.1 Játék indul, mod listában látszik, nincs hiányzó függőség hiba
-- [ ] 0.2 Új mentés indítása Szalókon (PF + TR bekapcsolva)
+- [ ] 0.2 Új mentés indítása Szalókon (csak PF bekapcsolva; TR-rel is megismételni)
 - [x] 0.3 `vtszNutrientDebug on` fut, nincs "unknown command"
-- [ ] 0.4 Mentés nélküli PF/TR esetén (opcionális): a mod nem omlik össze, érthető hibaüzenet
+- [ ] 0.4 PF nélkül (opcionális): a mod nem omlik össze, érthető hibaüzenet
 
 ## 1. Betöltés, log
 - [ ] 1.1 Log: `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (K: 8 bit, step 5; OM: 8 bit, step 0.0243) – a térképméret a PF soilMap-jéből jön
@@ -241,8 +241,11 @@ Az alábbi OM-értékek valós idejűek (VDLUFA); a játékban az OM `timeScale`
 - [ ] 12.7 Szórási effekt/animáció megjelenik (motionPath), nincs hiányzó textúra/shape hiba
 - [ ] 12.8 Tárolás: raktárban/siló trigger elfogadja a termékeket (ha releváns)
 - [ ] 12.9 Eladás/vásárlás a piacon: nincs hiba (ha engedélyezett)
-- [ ] 12.10 Termékek TR spray típusként regisztrálva (PF N értékek helyesek: Pétisó, Karbamid, MAP, NPK-k, UAN, Élesztővinasz)
+- [ ] 12.10 A mod saját spray típusai és N kijuttatási mennyiségei regisztrálva (PF N értékek helyesek: Pétisó, Karbamid, MAP, NPK-k, UAN, Élesztővinasz)
 - [ ] 12.11 PF N szabályozás (auto rate) működik az N-es termékeknél
+- [ ] 12.12 TR nélkül: a mod betölt, nincs hiányzó függőség hiba, a log nem tartalmaz TR-re utaló hibát
+- [ ] 12.13 TR nélkül: a mod spray típusai léteznek, és az N kijuttatási mennyiségek megvannak (Pétisó/PETISO27, Karbamid/KARBAMID46, MAP/MAP11_52, NPK-k, UAN)
+- [ ] 12.14 TR-rel együtt: nincs duplikált spray típus vagy ütközés a logban, az N mennyiségek helyesek
 
 ## 13. Súgó és nyelvek
 - [ ] 13.1 Súgó oldalak (`VtszHelp`) megjelennek az ESC > Súgóban, ikonokkal
@@ -276,7 +279,7 @@ Az alábbi OM-értékek valós idejűek (VDLUFA); a játékban az OM `timeScale`
 - [ ] 16.2 `<balance removalScale>` megduplázva: elvonás ×2
 - [ ] 16.3 map.xml `<vtszNutrients>` felülírás: `target`, `fillType`, `fruitRequirement` egyedi bejegyzések cserélődnek, a többi marad
 - [ ] 16.4 Hibás XML érték (pl. szöveg szám helyett): log figyelmeztetés, alapértékre esik vissza, nincs crash
-- [ ] 16.5 Új fillType hozzáadása a konfigba (pl. TR-ből MOP) → P/K változás kijuttatáskor
+- [ ] 16.5 Új fillType hozzáadása a konfigba (pl. MOP) → P/K változás kijuttatáskor
 - [ ] 16.6 Hiányzó `rateControl` bejegyzés: PF alapviselkedés, nincs hiba
 - [ ] 16.7 map.xml `<vtszNutrients><baseFertilizer enabled="true"/>` felülírja a mod alapját (ki): FERTILIZER P/K aktív csak azon a térképen
 - [ ] 16.8 Hiányzó `<baseFertilizer>` elem: alapérték ki, nincs hiba; hibás érték (pl. `maybe`): log figyelmeztetés, ki

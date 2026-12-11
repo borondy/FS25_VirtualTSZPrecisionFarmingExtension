@@ -57,6 +57,7 @@
         <text name="vtsz_hud_auto" text="AUTO %s | "/>
         <text name="vtsz_hud_auto_nodata" text="AUTO %s (no data, manual) | "/>
         <text name="vtsz_hud_auto_nospray" text="AUTO %s (no data, no spray) | "/>
+        <text name="vtsz_hud_nlimit" text="Limited by nitrogen: use a nitrogen-free product for the rest"/>
         <text name="vtsz_minimap_layer" text="Minimap layer"/>
         <text name="vtsz_minimap_AUTO" text="Auto"/>
         <text name="vtsz_minimap_N" text="Nitrogen"/>

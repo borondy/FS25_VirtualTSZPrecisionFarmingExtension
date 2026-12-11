@@ -43,7 +43,7 @@ The maps have an upper limit, and anything above it is lost: the P map stores at
 ## Application and products
 
 ### Why does the automatic rate spread nothing on a nitrogen-rich product?
-The P/K-based automatic rate never applies more nitrogen than PF's own automatic rate would apply at that spot. Once the nitrogen target is met the rate drops to 0 and the spreader stops, even if P or K is missing. Use a nitrogen-free or P/K-rich product instead. Details: [Products and application](EN-05-Products-and-Application).
+The P/K-based automatic rate never applies more nitrogen than PF's own automatic rate would apply at that spot. Once the nitrogen target is met the rate drops to 0 and the spreader stops, even if P or K is missing. Use a nitrogen-free or P/K-rich product instead. Details: [Automatic rate](EN-13-Automatic-Rate), [Products and application](EN-05-Products-and-Application).
 
 ### Why does the second product's nitrogen not show on the nitrogen map?
 The PF nitrogen map locks by the soil's spray type, and all shop products use the same one (`FERTILIZER`). If you spread two nitrogen-containing products on the same pixel without tillage in between, the nitrogen of the second is expected not to reach the PF nitrogen map. On the mod's own P, K and OM maps both products count. We left this unsolved on purpose, because a separate spray type per product would cost a lot of performance.

@@ -16,7 +16,7 @@ A Precision Farming a nitrogént és a pH-t követi. Ez a mod a Szalók térkép
 - **Kálium:** a növényfajtól függő elvonás és cél; a cél felett lassan kimosódik.
 - **Szerves anyag:** havonta bomlik, nitrogént szabadít fel; a teljes növény betakarítása és a szalmalehordás csökkenti, a trágya, az aprított szalma, a pillangósok és a takarónövények növelik.
 
-Követelmények: Precision Farming DLC (`FS25_precisionFarming`), `FS25_0_TRPFConfigurator`; dedikált szerveren a szerveren és minden kliensen.
+Követelmények: Precision Farming DLC (`FS25_precisionFarming`). A `FS25_0_TRPFConfigurator` (TR) már nem kötelező: ha jelen van, a mod együttműködik vele; nélküle a mod saját szórástípusokat és N-kijuttatási mennyiségeket regisztrál. Dedikált szerveren a szerveren és minden kliensen.
 Letöltés: https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases
 **Teljes dokumentáció a Wikiben:** https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/wiki/HU-00-Kezdolap
 
@@ -28,7 +28,7 @@ Precision Farming tracks nitrogen and pH. This mod adds phosphorus (P₂O₅), p
 - **Potassium:** crop-dependent removal and target; above the target it slowly leaches out.
 - **Organic matter:** decomposes monthly and releases nitrogen; whole-crop harvest and baled straw lower it; manure, chopped straw, legumes and catch crops raise it.
 
-Requirements: Precision Farming DLC (`FS25_precisionFarming`), `FS25_0_TRPFConfigurator`; on a dedicated server, on the server and every client.
+Requirements: Precision Farming DLC (`FS25_precisionFarming`). `FS25_0_TRPFConfigurator` (TR) is no longer required: if present, the mod works alongside it; without it the mod registers its own spray types and N application rates. On a dedicated server, on the server and every client.
 Download: https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases
 **Full documentation in the Wiki:** https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/wiki
 

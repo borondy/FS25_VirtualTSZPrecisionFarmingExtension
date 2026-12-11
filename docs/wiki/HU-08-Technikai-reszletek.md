@@ -10,7 +10,7 @@ Fejlesztői belsőségeket (hookok, függvénynevek) csak ott írunk, ahol a já
 
 ## Térképméret, bitmélység, értéktartomány
 
-A három tápanyagtérkép **mérete mindig a Precision Farming talajtérképének mérete**, a mod nem köti fix számhoz. A Szalókon (a `FS25_0_TRPFConfigurator` mellett) ez 2048 × 2048 pixel. Ha a talajtérkép más méretű, a mod figyelmeztetést ír a logba, és igazodik hozzá.
+A három tápanyagtérkép **mérete mindig a Precision Farming talajtérképének mérete**, a mod nem köti fix számhoz. A Szalókon ez 2048 × 2048 pixel (1024 × 1024 azokon a térképeken, ahol a talajtérkép ekkora; a 2048-hoz a TR vagy a térkép adta méret kell). Ha a talajtérkép más méretű, a mod figyelmeztetést ír a logba, és igazodik hozzá.
 
 | | Foszfor (P₂O₅) | Kálium (K₂O) | Szerves anyag (OM) |
 |---|---|---|---|
