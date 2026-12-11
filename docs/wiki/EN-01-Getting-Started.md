@@ -7,7 +7,7 @@
 
 **The mod adds three new layers to Precision Farming (phosphorus, potassium, organic matter) and shows you which nutrient is holding your crops back.**
 
-- You need the Precision Farming DLC and the [TR] Precision Farming Configurator.
+- You need the Precision Farming DLC. The [TR] Precision Farming Configurator is optional.
 - On a new savegame the maps start from the starting values of each soil type.
 - You see the layers in the map menu and the field info box after soil sampling.
 - The colour in the field info box tells you how much that nutrient costs you in yield.
@@ -17,9 +17,9 @@
 
 1. Download the mod: [GitHub releases](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases)
 2. Put the zip file into the game's `mods` folder. Do not unzip it.
-3. In your savegame's mod list, enable the mod **and its two requirements**:
+3. In your savegame's mod list, enable the mod **and its requirement**:
    - Precision Farming DLC (`FS25_precisionFarming`)
-   - [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`)
+   - Optional: [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`). It is not needed; without it the mod registers its own spray types and nitrogen application rates.
 4. On a dedicated server, the zip must be installed on the server **and on every client**, the same as for Precision Farming itself.
 
 Map makers: see [For map makers](EN-07-For-Map-Makers).
@@ -104,7 +104,7 @@ On a sprayer or spreader, the HUD shows the application rate and how much N, Pâ‚
 1. **Take soil samples** on the field and look at all three layers in the map menu.
 2. **Read the field info box** in the middle of the field: which line is yellow or red, and how far below 0 is the map value? The scarcer of phosphorus and potassium limits the yield, and organic matter is a separate multiplier on top.
 3. **Pick a product.** Phosphorus shortage needs a product with phosphorus, potassium shortage one with potassium. Mineral fertiliser does not raise organic matter: that takes manure, straw, legumes or catch crops. [Products and application](EN-05-Products-and-Application) lists the products.
-4. **Use the automatic rate.** For P and K products the mod has its own automatic application rate (Precision Farming's own automatic rate only handles nitrogen).
+4. **Use the automatic rate.** For P and K products the mod has its own automatic application rate (Precision Farming's own automatic rate only handles nitrogen). Keys and product choice: [Automatic rate](EN-13-Automatic-Rate).
 5. **Harvest**, and see how much the crop took. Harvest lowers phosphorus and potassium, and organic matter as well.
 6. **Sample again next season** and compare with the last values. That shows whether your replacement was enough.
 

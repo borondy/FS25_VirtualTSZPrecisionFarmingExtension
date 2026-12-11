@@ -12,7 +12,7 @@ As a player you do not need this page: [Getting started](EN-01-Getting-Started) 
 
 ## Can I use it on my map?
 
-The mod needs two other mods, both required: **Precision Farming** (`FS25_precisionFarming`) and the **TR PF Configurator** (`FS25_0_TRPFConfigurator`). The mod takes the map size from the Precision Farming soil map and has no fixed size built in. If the soil map is not 2048 × 2048, the mod uses that size and writes a warning to the log (2048 is the expected size with TR).
+The mod needs one other mod: **Precision Farming** (`FS25_precisionFarming`). The **TR PF Configurator** (`FS25_0_TRPFConfigurator`) is optional; without it the mod registers its own spray types and nitrogen application rates. The mod takes the map size from the Precision Farming soil map and has no fixed size built in. If the soil map is not 2048 × 2048, the mod uses that size and writes a warning to the log (1024 or 2048 is expected; 2048 only when TR or the map provides it).
 
 **The mod is built and balanced for Szalók.** What is specific to Szalók:
 

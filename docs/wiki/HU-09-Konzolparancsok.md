@@ -108,7 +108,7 @@ Fejlesztői teljesítménymérő, játékosnak nem kell. A `start` becsomagolja 
 
 ## Hogyan ellenőrizd, hogy a mod működik
 
-Gyors ellenőrzés egyjátékos módban Szalókon, aktív `FS25_precisionFarming` és `FS25_0_TRPFConfigurator` mellett.
+Gyors ellenőrzés egyjátékos módban Szalókon, aktív `FS25_precisionFarming` mellett (a `FS25_0_TRPFConfigurator` nem kötelező).
 
 1. **Betöltés.** Új mentésnél a log tartalmazza a `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` sort (K: 8 bit, step 5; OM: 8 bit, step 0.0243), és nincs `Error`. Betöltött mentésnél a sor vége `, loaded from savegame`.
 2. **Térképmenü.** ESC › Térkép: a PF választóban megjelenik a Foszfor, a Kálium és a Szerves anyag. Talajmintavevővel a rétegek felfedhetők, piros-sárga-zöld jelmagyarázattal.

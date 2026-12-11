@@ -2,6 +2,11 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
+## Unreleased
+
+- Changed: `FS25_0_TRPFConfigurator` (TR) is no longer required. Without it the mod registers its own spray types (`xml/sprayTypes.xml`) and its own nitrogen application rates for the products. If TR is installed, the mod works alongside it. The map size follows the Precision Farming soil map (1024 or 2048; 2048 only when TR or the map provides it).
+- Magyarul: Változás: a `FS25_0_TRPFConfigurator` (TR) már nem kötelező. Nélküle a mod saját szórástípusokat (`xml/sprayTypes.xml`) és saját nitrogén-kijuttatási mennyiségeket regisztrál a termékekhez. Ha a TR telepítve van, a mod együttműködik vele. A térképméret a Precision Farming talajtérképét követi (1024 vagy 2048; a 2048-hoz a TR vagy a térkép biztosítása kell).
+
 ## 1.0.4.0 (2026-12-10)
 
 - Fixed: spreaders whose spray types are limited to listed fill types (for example the AS2100 from the Highlands Fishing Pack, `fillTypes="fertilizer unknown"`) accepted the mod's solid fertilizers in the tank but did not spread them. The mod's solid products are now added to every spray type that lists `FERTILIZER`, as the liquids already were for `LIQUIDFERTILIZER`.

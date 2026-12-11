@@ -57,6 +57,7 @@
         <text name="vtsz_hud_auto" text="(automatyczna %s)"/>
         <text name="vtsz_hud_auto_nodata" text="(automatyczna %s: brak danych, ręczna)"/>
         <text name="vtsz_hud_auto_nospray" text="(automatyczna %s: brak danych, nie rozpyla)"/>
+        <text name="vtsz_hud_nlimit" text="Ograniczone azotem: resztę wysiej nawozem bez azotu"/>
         <text name="vtsz_minimap_layer" text="Warstwa minimapy"/>
         <text name="vtsz_minimap_AUTO" text="automatyczna"/>
         <text name="vtsz_minimap_N" text="Azot"/>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<map>
+    <sprayTypes>
+        <sprayType name="PETISO27" litersPerSecond="0.0048" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="KARBAMID46" litersPerSecond="0.0064" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="MAP11_52" litersPerSecond="0.005" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="TSP46" litersPerSecond="0.004364" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="SSP18" litersPerSecond="0.004571" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="KALISO60" litersPerSecond="0.004364" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="PATENTKALI" litersPerSecond="0.004034" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="NPK15_15_15" litersPerSecond="0.004571" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="NPK8_24_24" litersPerSecond="0.004571" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="NITROSOL30" litersPerSecond="0.0081" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+        <sprayType name="ELESZTOVINASZ" litersPerSecond="0.0081" type="FERTILIZER" sprayGroundType="FERTILIZER" />
+    </sprayTypes>
+</map>

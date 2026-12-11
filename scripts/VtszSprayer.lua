@@ -90,6 +90,29 @@ function VtszSprayer:onPostLoad(savegame)
 	if g_fillTypeManager:getFillTypeIndexByName(VtszSprayer.SOIL_FILL_TYPE) ~= nil then
 		families.MANURE = { VtszSprayer.SOIL_FILL_TYPE }
 	end
+	-- Fill units list fill types explicitly (fillTypes="fertilizer", "seeds fertilizer", "fertilizer lime": spreaders, seeders
+	-- with a fertilizer tank), only the sprayer category is extended by xml/fillTypes.xml. Accept our products wherever the base
+	-- fill type is accepted.
+	local baseFamilies = {
+		{ base = FillType.FERTILIZER, products = VtszNutrients.SOLID_FILL_TYPES },
+		{ base = FillType.LIQUIDFERTILIZER, products = VtszNutrients.LIQUID_FILL_TYPES },
+	}
+	for _, fillUnit in ipairs(self.spec_fillUnit ~= nil and self.spec_fillUnit.fillUnits or {}) do
+		local supported = fillUnit.supportedFillTypes
+		if supported ~= nil then
+			for _, family in ipairs(baseFamilies) do
+				if family.base ~= nil and supported[family.base] then
+					for _, name in ipairs(family.products) do
+						local index = g_fillTypeManager:getFillTypeIndexByName(name)
+						if index ~= nil then
+							supported[index] = true
+						end
+					end
+				end
+			end
+		end
+	end
+
 	for _, sprayType in ipairs(specSprayer.sprayTypes or {}) do
 		local fillTypes = sprayType.fillTypes
 		if fillTypes ~= nil then
@@ -291,6 +314,7 @@ function VtszSprayer:vtszUpdateAutoRate()
 	end
 	if not active then
 		spec.autoRate = nil
+		spec.autoNLimited = false
 		spec.autoRateValid = false
 		return
 	end
@@ -302,6 +326,7 @@ function VtszSprayer:vtszUpdateAutoRate()
 		end
 	end
 	spec.autoRate = nil
+	spec.autoNLimited = false -- true when the nitrogen cap below cut the P / K rate (shown on the HUD)
 	spec.autoRateValid = true
 	spec.autoRateFillType = fillTypeIndex
 	spec.autoRateX = posX
@@ -329,6 +354,9 @@ function VtszSprayer:vtszUpdateAutoRate()
 				-- PF product: the N it carries along must not exceed what PF's auto mode wants here
 				local nLimit = VtszNutrients:getNitrogenNeedLiters(fillTypeIndex, x, z)
 				if nLimit ~= nil then
+					if nLimit < rate then
+						spec.autoNLimited = true
+					end
 					rate = math.min(rate, nLimit)
 				end
 			end
@@ -625,6 +653,11 @@ function VtszSprayer:onUpdate(dt,isActiveForInput, isActiveForInputIgnoreSelecti
 		autoNote .. string.format(VtszNutrients:getText("vtsz_hud_rate", "%s: %d l/ha"), fillType.title, litersPerHa),
 		string.format(VtszNutrients:getText("vtsz_hud_npk", "N %d | P2O5 %d | K2O %d kg/ha"), nitrogen, phosphorus, potassium)
 	}
+	-- P / K based automatic rate of a product with nitrogen, cut by the nitrogen cap: say why the gap is not filled
+	local spec = self[VtszSprayer.SPEC_TABLE_NAME]
+	if baseId ~= nil and not noData and spec.autoNLimited and not VtszNutrients:isRateControlled(fillTypeIndex) then
+		table.insert(self.vtszHudLines, VtszNutrients:getText("vtsz_hud_nlimit", "Limited by nitrogen: use a nitrogen-free product for the rest"))
+	end
 	local inputHelp = g_currentMission.hud.inputHelp
 	if inputHelp:getVisible() then
 		-- help menu open: lines go into its extra text area

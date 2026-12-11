@@ -10,7 +10,7 @@ Developer internals (hooks, function names) appear only where a player or map ma
 
 ## Map size, bit depth, value range
 
-The size of the three nutrient maps **always follows the size of the Precision Farming soil map**; it is not hard-coded. On Szalók (with `FS25_0_TRPFConfigurator`) that is 2048 × 2048 pixels. If the soil map has a different size, the mod writes a warning to the log and adapts.
+The size of the three nutrient maps **always follows the size of the Precision Farming soil map**; it is not hard-coded. On Szalók that is 2048 × 2048 pixels (1024 × 1024 on maps whose soil map has that size; 2048 needs TR or a map that provides it). If the soil map has a different size, the mod writes a warning to the log and adapts.
 
 | | Phosphorus (P₂O₅) | Potassium (K₂O) | Organic matter (OM) |
 |---|---|---|---|

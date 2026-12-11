@@ -57,6 +57,7 @@
         <text name="vtsz_hud_auto" text="AUTO %s | "/>
         <text name="vtsz_hud_auto_nodata" text="AUTO %s (keine Daten, manuell) | "/>
         <text name="vtsz_hud_auto_nospray" text="AUTO %s (keine Daten, kein Ausbringen) | "/>
+        <text name="vtsz_hud_nlimit" text="Durch Stickstoff begrenzt: für den Rest ein stickstofffreies Produkt verwenden"/>
         <text name="vtsz_minimap_layer" text="Minikarten-Ebene"/>
         <text name="vtsz_minimap_AUTO" text="Auto"/>
         <text name="vtsz_minimap_N" text="Stickstoff"/>

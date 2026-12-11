@@ -39,7 +39,7 @@ Manure, chopped straw, legumes, alfalfa and catch crops also feed the maps.
 ## Dependencies
 
 - **Precision Farming DLC** (`FS25_precisionFarming`)
-- **[TR] Precision Farming Configurator** (`FS25_0_TRPFConfigurator`) by ThundR. Download it here (free Patreon subscription to ThundRFS is enough): https://www.patreon.com/ThundRFS/posts/precision-v1-2-0-141726084?collection=1845723
+- Optional: **[TR] Precision Farming Configurator** (`FS25_0_TRPFConfigurator`) by ThundR. Download it here (free Patreon subscription to ThundRFS is enough): https://www.patreon.com/ThundRFS/posts/precision-v1-2-0-141726084?collection=1845723
 
 Made for the Szalók map; other maps should work in principle but are untested.
 

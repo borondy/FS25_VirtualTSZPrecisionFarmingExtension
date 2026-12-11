@@ -6,7 +6,7 @@
 
 - 9 solid and 2 liquid products, with nitrogen, phosphorus and potassium.
 - For nitrogen-free products you set the rate yourself (`Left Alt + K` and `Left Alt + M`).
-- The mod calculates the automatic phosphorus and potassium rate from the revealed map: it spreads exactly the gap to the target.
+- The mod calculates the automatic phosphorus and potassium rate from the revealed map: it spreads exactly the gap to the target. Short guide with the keys: [Automatic rate](EN-13-Automatic-Rate).
 - The same product counts only once per pixel in a pass, so spread the full amount in one go.
 - The HUD, the minimap and the help page show what goes into the soil.
 - No soil sample yet? Start with [Getting started](EN-01-Getting-Started).
@@ -104,6 +104,8 @@ The defaults are about 250 kg/ha of product. Keys: `Left Alt + K` raises the rat
 
 ## Automatic rate for P and K
 
+Short version with the key combinations: [Automatic rate](EN-13-Automatic-Rate).
+
 Precision Farming's automatic rate only looks at nitrogen. The mod adds to it: it calculates the l/ha you need from the revealed P or K map.
 
 ### Base nutrient
@@ -181,5 +183,6 @@ All of them can be rebound in the game's key settings. The mod uses its own acti
 - [Phosphorus](EN-02-Phosphorus) and [Potassium](EN-03-Potassium): what a shortage does
 - [Organic matter](EN-04-Organic-Matter): what manure does for humus
 - [Crop rotations](EN-06-Crop-Rotations): examples of using the products
+- [Automatic rate](EN-13-Automatic-Rate): which product, which key, the nitrogen cap
 - [Nutrient content of every product](EN-12-Nutrient-Summary): one table for all products
 - [Known limitations](EN-10-Known-Limitations)

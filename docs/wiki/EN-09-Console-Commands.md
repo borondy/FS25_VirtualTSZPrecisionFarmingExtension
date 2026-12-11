@@ -108,7 +108,7 @@ A developer performance meter; players do not need it. `start` wraps the mod's h
 
 ## How to check that the mod works
 
-A quick check in single player on Szalók, with `FS25_precisionFarming` and `FS25_0_TRPFConfigurator` active.
+A quick check in single player on Szalók, with `FS25_precisionFarming` active (`FS25_0_TRPFConfigurator` is optional).
 
 1. **Loading.** On a new savegame the log contains the line `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (K: 8 bit, step 5; OM: 8 bit, step 0.0243), and there is no `Error`. On a loaded savegame the line ends with `, loaded from savegame`.
 2. **Map menu.** ESC › Map: the PF selector shows Phosphorus, Potassium and Organic matter. With a soil sampler you can uncover the layers, with a red-yellow-green legend.

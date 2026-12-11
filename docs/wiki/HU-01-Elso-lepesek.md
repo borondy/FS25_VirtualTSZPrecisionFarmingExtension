@@ -7,7 +7,7 @@
 
 **A mod három új réteget ad a Precision Farminghez (foszfor, kálium, szerves anyag), és megmutatja, melyik tápanyag fogja vissza a terméseidet.**
 
-- Kell hozzá a Precision Farming DLC és a [TR] Precision Farming Configurator.
+- Kell hozzá a Precision Farming DLC. A [TR] Precision Farming Configurator nem kötelező.
 - Új mentésen a térképek a talajtípus kezdőértékeiről indulnak.
 - A rétegeket talajmintavétel után látod a térképmenüben és a mezőinfóban.
 - A mezőinfó színe megmondja, mennyit ront a termésen az adott tápanyag.
@@ -17,9 +17,9 @@
 
 1. Töltsd le a modot: [GitHub releases](https://github.com/borondy/FS25_VirtualTSZPrecisionFarmingExtension/releases)
 2. Tedd a zip fájlt a játék `mods` mappájába. Ne csomagold ki.
-3. Kapcsold be a mentésed mod-listáján a modot **és a két előfeltételét**:
+3. Kapcsold be a mentésed mod-listáján a modot **és az előfeltételét**:
    - Precision Farming DLC (`FS25_precisionFarming`)
-   - [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`)
+   - Nem kötelező: [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`). Nélküle is működik, a mod ilyenkor saját szórástípusokat és nitrogén-kijuttatási mennyiségeket regisztrál.
 4. Dedikált szerveren a zipet a szerverre **és minden kliensre** fel kell tenni, ahogy a Precision Farmingot is.
 
 Térképkészítőknek lásd: [Térképkészítőknek](HU-07-Terkepkeszitoknek).
@@ -105,7 +105,7 @@ A permetezőn és a szórón a HUD mutatja a kijuttatási mennyiséget, és azt,
 1. **Végezz talajmintavételt** a táblán, és nézd meg mindhárom réteget a térképmenüben.
 2. **Olvasd le a mezőinfót** a tábla közepén: melyik sor sárga vagy piros, és mennyivel van a térképi érték a 0 alatt? A hozamot a foszfor és a kálium közül a szűkösebb korlátozza, a szerves anyag ezen felül külön szorzó.
 3. **Válassz terméket.** Foszforhiányra foszfortartalmú, káliumhiányra káliumtartalmú műtrágya kell. A szerves anyagot műtrágya nem emeli: ahhoz trágya, szalma, pillangós vagy takarónövény kell. A termékeket a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldal sorolja fel.
-4. **Használd az automatikus mennyiséget.** A mod a P és K termékekhez saját automatikus kijuttatási mennyiséget ad (a Precision Farming sajátja csak a nitrogént kezeli). Pontosan a célig hiányzó mennyiséget juttatja ki.
+4. **Használd az automatikus mennyiséget.** A mod a P és K termékekhez saját automatikus kijuttatási mennyiséget ad (a Precision Farming sajátja csak a nitrogént kezeli). Pontosan a célig hiányzó mennyiséget juttatja ki. Billentyűk és terméktípusok: [Automata adagolás](HU-13-Automata-adagolas).
 5. **Takarítsd be a termést**, és nézd meg, mennyit vitt el a növény. A betakarítás csökkenti a foszfort és a káliumot, a szerves anyagot is.
 6. **A következő szezonban mintázz újra**, és hasonlítsd össze az értékeket az előzővel. Így látod, elég volt-e a pótlás.
 

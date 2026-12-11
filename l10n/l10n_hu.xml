@@ -57,6 +57,7 @@
         <text name="vtsz_hud_auto" text="AUTO %s | "/>
         <text name="vtsz_hud_auto_nodata" text="AUTO %s (nincs adat, kézi) | "/>
         <text name="vtsz_hud_auto_nospray" text="AUTO %s (nincs adat, nem szór) | "/>
+        <text name="vtsz_hud_nlimit" text="Nitrogén korlátozza: a maradékhoz nitrogénmentes terméket használj"/>
         <text name="vtsz_minimap_layer" text="Minitérkép réteg"/>
         <text name="vtsz_minimap_AUTO" text="Automatikus"/>
         <text name="vtsz_minimap_N" text="Nitrogén"/>
