@@ -2,6 +2,12 @@
 
 Newest first. Version numbers follow `modDesc.xml`.
 
+## 1.1.0.1 (2026-12-11)
+
+- Fixed: the N value on the sprayer HUD was wrong for slurry (LIQUIDMANURE). With a Manure Sensor, Precision Farming follows the real N content of the slurry (2.5 to 4.5 kgN/m³ seen) and adjusts the application rate to fill the N gap exactly, but the mod HUD used a fixed content and disagreed with the Precision Farming "Application Rate" line (for example 64 kg instead of 40 kg at 16.0 m³/ha). The HUD now uses the same N per liter as Precision Farming. P2O5 and K2O are unchanged.
+- Fixed: the slurry N on the HUD was also about 11% too low because the fill type density was applied; Precision Farming's slurry formula uses kg N per liter without density.
+- Added: with `vtszNutrientDebug on`, the spray log line also shows the Precision Farming auto mode target and actual N state and the N per ha it applies.
+
 ## 1.1.0.0 (2026-12-11)
 
 - Fixed: the mod's fertilizers (and COMPOST in manure spreaders) disappeared from planter, seeder and spreader tanks after reloading a savegame. The tanks now accept the products before the saved fill levels are restored.
