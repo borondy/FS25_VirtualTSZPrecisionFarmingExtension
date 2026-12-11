@@ -9,7 +9,7 @@
         <hu>VirtualTSZ Precision Farming kiegészítő</hu>
         <fr>VirtualTSZ Precision Farming Extension</fr>
         <de>VirtualTSZ Precision Farming Erweiterung</de>
-        <cs>Rozšíření VirtualTSZ pro Precision Farming</cs>
+        <cz>Rozšíření VirtualTSZ pro Precision Farming</cz>
     </title>
     <description>
 		<pl><![CDATA[Rozszerza zakres rolnictwa precyzyjnego o fosfor (P), potas (K) oraz organiczny materiał. Rozrzucanie obornika, gnojowicy, pofermentu oraz nawozów uzupełnia zasoby składników w warstwach gleby, zbiory powodują ich usunięcie, a niski poziom tych składników prowadzi do spadku plonów (nigdy wiecej, na co pozwala rolnictwo precyzyjne). Wymaga dodatku Precyzyjne Rolnictwo.]]></pl>
@@ -17,7 +17,7 @@
         <hu><![CDATA[A Precision Farming-et foszfor (P), kálium (K) és szervesanyag térképekkel bővíti. A trágya, hígtrágya, biogáz-iszap és műtrágyák kijuttatása frissíti a rétegeket, a betakarítás tápanyagot von el, az alacsony szint pedig csökkenti a termést (a Precision Farming által engedett érték fölé soha nem megy). Kell hozzá a Precision Farming.]]></hu>
         <fr><![CDATA[Étend Precision Farming avec des cartes du phosphore (P), du potassium (K) et de la matière organique. L'épandage de fumier, de lisier, de digestat et d'engrais met à jour les couches, la récolte exporte des éléments nutritifs, et un niveau trop bas diminue le rendement (jamais au-delà de ce que Precision Farming autorise). Nécessite Precision Farming.]]></fr>
         <de><![CDATA[Erweitert Precision Farming um Karten für Phosphor (P), Kalium (K) und organische Substanz. Das Ausbringen von Mist, Gülle, Gärrest und Düngern aktualisiert die Ebenen, die Ernte entzieht Nährstoffe, und ein niedriger Gehalt senkt den Ertrag (nie höher, als Precision Farming es zulässt). Erfordert Precision Farming.]]></de>
-        <cs><![CDATA[Rozšiřuje Precision Farming o mapy fosforu (P), draslíku (K) a organické hmoty. Rozmetání chlévské mrvy, kejdy, digestátu a hnojiv aktualizuje vrstvy, sklizeň odebírá živiny a nízká úroveň snižuje výnos (nikdy nad hodnotu, kterou Precision Farming dovoluje). Vyžaduje Precision Farming.]]></cs>
+        <cz><![CDATA[Rozšiřuje Precision Farming o mapy fosforu (P), draslíku (K) a organické hmoty. Rozmetání chlévské mrvy, kejdy, digestátu a hnojiv aktualizuje vrstvy, sklizeň odebírá živiny a nízká úroveň snižuje výnos (nikdy nad hodnotu, kterou Precision Farming dovoluje). Vyžaduje Precision Farming.]]></cz>
     </description>
     <iconFilename>icon.dds</iconFilename>
     <multiplayer supported="true"/>
