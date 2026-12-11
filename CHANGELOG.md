@@ -6,6 +6,8 @@ Newest first. Version numbers follow `modDesc.xml`.
 
 - Fixed: spreaders whose spray types are limited to listed fill types (for example the AS2100 from the Highlands Fishing Pack, `fillTypes="fertilizer unknown"`) accepted the mod's solid fertilizers in the tank but did not spread them. The mod's solid products are now added to every spray type that lists `FERTILIZER`, as the liquids already were for `LIQUIDFERTILIZER`.
 - Magyarul: Javítva: a megadott terméktípusokra korlátozott szóró permetezési típusú gépek (például a Highlands Fishing Pack AS2100-asa, `fillTypes="fertilizer unknown"`) a mod szilárd műtrágyáit betöltötték a tartályba, de nem szórták ki. A mod szilárd termékei mostantól minden olyan szórástípushoz hozzáadódnak, amely a `FERTILIZER`-t felsorolja, ahogy a folyékonyak eddig is a `LIQUIDFERTILIZER`-hez.
+- Fix: SOIL (beet tare) can be spread by every spreader that spreads manure. Spreaders with a bulk tank (e.g. Fliegl ASW 381) could be filled with SOIL but did not spread it, because their manure spray type did not list SOIL. The mod now adds SOIL to every spray type that lists MANURE (only on maps that have SOIL).
+- Magyarul: Javítás: a SOIL (répa melletti föld) minden olyan szóróval szórható, amely trágyát szór. Az ömlesztett tartályos szórók (pl. Fliegl ASW 381) tölthetők voltak SOIL-lal, de nem szórták, mert a trágya szórástípusuk nem sorolta fel. A mod most minden MANURE-t felsoroló szórástípushoz hozzáadja a SOIL-t (csak SOIL-lal rendelkező térképen).
 
 ## 1.0.3.0 (2026-12-04)
 

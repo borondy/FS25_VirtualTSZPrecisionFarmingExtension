@@ -9,6 +9,7 @@ VtszSprayer = {}
 VtszSprayer.SPEC_NAME = g_currentModName .. ".vtszSprayer"
 VtszSprayer.SPEC_TABLE_NAME = "spec_" .. VtszSprayer.SPEC_NAME
 VtszSprayer.shape = nil
+VtszSprayer.SOIL_FILL_TYPE = "SOIL" -- spread by every sprayType that lists MANURE (see onPostLoad)
 
 source(g_currentModDirectory .. "scripts/VtszSprayerRateEvent.lua")
 source(g_currentModDirectory .. "scripts/VtszSprayerAutoEvent.lua")
@@ -78,12 +79,17 @@ end
 -- Sprayer sprayTypes (effects, sounds, object changes, usage) can be limited to listed fill types, e.g. fillTypes="fertilizer unknown"
 -- (DLC spreaders such as the AS2100) or "LIQUIDFERTILIZER HERBICIDE". Sprayer:getActiveSprayType finds no sprayType for a fill
 -- type outside the list: no spraying at all. Add our products wherever their base fill type is listed.
+-- Same for SOIL (beet tare, Szalok map) wherever MANURE is listed: a bulk tank (fillTypeCategories="BULK") accepts SOIL, but the
+-- manure sprayType stayed inactive for it, so the trailer was filled and never spread (e.g. Fliegl ASW 381).
 function VtszSprayer:onPostLoad(savegame)
 	local specSprayer = self.spec_sprayer
 	local families = {
 		FERTILIZER = VtszNutrients.SOLID_FILL_TYPES,
 		LIQUIDFERTILIZER = VtszNutrients.LIQUID_FILL_TYPES,
 	}
+	if g_fillTypeManager:getFillTypeIndexByName(VtszSprayer.SOIL_FILL_TYPE) ~= nil then
+		families.MANURE = { VtszSprayer.SOIL_FILL_TYPE }
+	end
 	for _, sprayType in ipairs(specSprayer.sprayTypes or {}) do
 		local fillTypes = sprayType.fillTypes
 		if fillTypes ~= nil then
